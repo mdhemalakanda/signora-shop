@@ -6,7 +6,6 @@ window.SIGNORA_CONFIG = {
   brandNameEn: "SIGNORA",
   taglineBn: "আপনার রূপের যত্নে, ভালোবাসায়",
   taglineEn: "BEAUTY • CARE • ELEGANCE",
-  logoEmoji: "🌸",
   colors: { primary: "#B97883", maroon: "#6E1423", blush: "#F5E8E9", ivory: "#FFFCF8", cocoa: "#332724" },
   delivery: { insideDhaka: 60, outsideDhaka: 120, freeAbove: 2000, insideLabel: "ঢাকার ভিতরে", outsideLabel: "ঢাকার বাইরে" },
   coupons: { "SIGNORA10": { type: "percent", value: 10, label: "১০% ছাড়" }, "WELCOME50": { type: "fixed", value: 50, label: "৫০ টাকা ছাড়" }, "RUPMAYA20": { type: "percent", value: 20, label: "২০% ছাড়" } },

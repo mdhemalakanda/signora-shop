@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('pSku').textContent='এসকেইউ: '+CUR.sku;
   document.getElementById('pPrice').innerHTML='<span class="price" style="font-size:1.6rem">'+fmt(CUR.price)+'</span>'+(CUR.oldPrice?'<span class="old-price">'+fmt(CUR.oldPrice)+'</span> <span class="badge-sale" style="position:static">-'+bn(discountPct(CUR))+'% ছাড়</span>':'');
   document.getElementById('pShort').textContent=CUR.short;
-  document.getElementById('pStock').innerHTML=CUR.stock?'<span style="color:var(--green);font-weight:700">✓ স্টকে আছে</span>':'<span style="color:var(--red);font-weight:700">স্টক শেষ</span>';
+  document.getElementById('pStock').innerHTML=CUR.stock?'<span style="color:var(--green);font-weight:700"><i class="fa-solid fa-circle-check"></i> স্টকে আছে</span>':'<span style="color:var(--red);font-weight:700"><i class="fa-solid fa-circle-xmark"></i> স্টক শেষ</span>';
   document.getElementById('pDesc').textContent=CUR.full;
   document.getElementById('pIng').textContent=CUR.ingredients;
   document.getElementById('pHow').textContent=CUR.howTo;

@@ -1,14 +1,15 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>শপিং ব্যাগ | সিগনোরা — SIGNORA</title><meta name="description" content="আপনার কার্ট — পরিমাণ, ছাড় ও ডেলিভারি হিসাব।">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css">
 </head><body><div id="site-header"></div><main>
-<section class="page-hero"><div class="container"><h1>শপিং ব্যাগ</h1><p style="color:var(--muted)">আপনার নির্বাচিত পণ্যগুলো দেখে নিন।</p></div></section>
+<section class="page-hero"><div class="container"><h1>শপিং ব্যাগ</h1></div></section>
 <section class="section"><div class="container"><div class="row g-4"><div class="col-lg-8"><div id="cartItems"></div>
 <div class="mt-4"><h3 style="font-size:1.1rem">ডেলিভারি এলাকা</h3><label class="me-3"><input type="radio" name="shipArea" value="inside" checked> ঢাকার ভিতরে (৳৬০)</label><label><input type="radio" name="shipArea" value="outside"> ঢাকার বাইরে (৳১২০)</label></div>
-<div class="mt-3"><a class="btn btn-outline" href="shop.html">← কেনাকাটা চালিয়ে যান</a></div></div>
+<div class="mt-3"><a class="btn btn-outline" href="shop.html"><i class="fa-solid fa-arrow-left"></i> কেনাকাটা চালিয়ে যান</a></div></div>
 <div class="col-lg-4"><div class="filter-box"><h3>অর্ডার সারাংশ</h3>
 <form onsubmit="applyCoupon(event)" class="d-flex gap-2 mb-2"><input id="couponInput" class="form-control" placeholder="কুপন কোড (যেমন: SIGNORA10)"><button class="btn btn-outline btn-sm">প্রয়োগ</button></form><small id="couponMsg" style="color:var(--muted)">ডেমো কুপন: SIGNORA10, WELCOME50</small>
 <hr><div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span id="ctSub">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ছাড়</span><span id="ctDisc">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span id="ctShip">৳০</span></div><hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong id="ctTotal">৳০</strong></div>
