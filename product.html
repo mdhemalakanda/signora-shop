@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পণ্যের বিস্তারিত | সিগনোরা — SIGNORA</title><meta name="description" content="সিগনোরার পণ্যের বিস্তারিত বিবরণ, দাম ও মতামত।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css">
+</head><body><div id="site-header"></div><main>
+<section class="section"><div class="container"><nav aria-label="ব্রেডক্রাম্ব"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">হোম</a></li><li class="breadcrumb-item"><a href="shop.html">শপ</a></li><li class="breadcrumb-item active" aria-current="page">পণ্যের বিস্তারিত</li></ol></nav>
+<div class="row g-4 mt-1"><div class="col-lg-6"><img id="pMain" class="gallery-main" src="" alt=""><div class="d-flex gap-2 mt-2 flex-wrap" id="pThumbs"></div><p style="color:var(--muted);font-size:.88rem">ছবিতে ক্লিক করলে বড় করে দেখা যাবে।</p></div>
+<div class="col-lg-6"><span id="pCat" style="color:var(--muted)"></span><h1 id="pName" class="mt-1"></h1><div id="pStars" class="stars"></div><small id="pSku" style="color:var(--muted)"></small><div id="pPrice" class="my-3"></div><p id="pShort"></p><div id="pStock" class="mb-3"></div>
+<div id="variantBox" class="mb-3"></div><p id="selVariant" style="color:var(--muted);font-size:.9rem"></p>
+<div class="d-flex gap-2 align-items-center flex-wrap mb-3"><span class="qty"><button onclick="chQty(-1)">−</button><span id="qtyVal" style="min-width:42px;text-align:center;font-weight:700">১</span><button onclick="chQty(1)">+</button></span><button id="addBtn" class="btn btn-primary flex-grow-1">কার্টে যোগ করুন</button><button id="buyBtn" class="btn btn-rose flex-grow-1">এখনই কিনুন</button><button id="wishBtn" class="wish-btn" style="position:static" aria-label="পছন্দের তালিকা">♥</button></div>
+<div class="border rounded p-3" style="background:#fff"><strong>ডেলিভারি ও পেমেন্ট</strong><ul class="mb-0 mt-2" style="color:#5b4a45"><li>ঢাকার ভিতরে ডেলিভারি চার্জ ৳৬০, ঢাকার বাইরে ৳১২০। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</li><li>ক্যাশ অন ডেলিভারি, বিকাশ, নগদ ও রকেটে পেমেন্ট করা যায় (ডেমো)।</li><li>পণ্য সম্পর্কে তথ্য ডেমো ক্যাটালগের — আসল পণ্যের বিবরণ প্যাকেজিংয়ে দেখে নিন।</li></ul></div></div></div>
+<div class="mt-5"><div class="border-bottom"><button class="tab-btn active" onclick="showTab(event,'tabDesc')">বিবরণ</button><button class="tab-btn" onclick="showTab(event,'tabIng')">উপাদান</button><button class="tab-btn" onclick="showTab(event,'tabHow')">ব্যবহারবিধি</button><button class="tab-btn" onclick="showTab(event,'tabRev')">মতামত</button></div>
+<div id="tabDesc" class="tab-pane py-3"><p id="pDesc"></p></div><div id="tabIng" class="tab-pane py-3" style="display:none"><p id="pIng"></p></div><div id="tabHow" class="tab-pane py-3" style="display:none"><p id="pHow"></p><p style="color:var(--muted)">কোনো চিকিৎসা দাবি করা হয় না; ত্বকে অস্বস্তি হলে ব্যবহার বন্ধ করুন।</p></div>
+<div id="tabRev" class="tab-pane py-3" style="display:none"><div id="reviewList"></div><form onsubmit="submitReview(event)" class="border rounded p-3 mt-3" style="background:#fff"><h3 style="font-size:1.1rem">আপনার মতামত লিখুন</h3><input id="rvName" class="form-control mb-2" placeholder="আপনার নাম"><textarea id="rvText" class="form-control mb-2" rows="3" placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন"></textarea><button class="btn btn-primary btn-sm">মতামত জমা দিন</button></form></div></div>
+<h2 class="section-title mt-5">একসাথে কেনা হয়</h2><div class="row g-3" id="fbtGrid"></div>
+<h2 class="section-title mt-5">সম্পর্কিত পণ্য</h2><div class="row g-3" id="relGrid"></div>
+</div></section>
+<div class="sticky-mobile-cta"><button class="btn btn-outline" onclick="document.getElementById('addBtn').click()">কার্টে যোগ করুন</button><button class="btn btn-primary" onclick="document.getElementById('buyBtn').click()">এখনই কিনুন</button></div>
+<script>function showTab(e,id){document.querySelectorAll('.tab-pane').forEach(function(p){p.style.display='none';});document.getElementById(id).style.display='block';document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});e.target.classList.add('active');}</script>
+</main><div id="site-footer"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/common.js"></script>
+<script src="assets/js/product.js"></script>
+</body></html>
