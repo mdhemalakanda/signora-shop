@@ -127,7 +127,6 @@ img{max-width:100%}
 .blog-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;height:100%}
 .blog-card img{height:190px;width:100%;object-fit:cover}
 .blog-card .body{padding:18px}
-.gal-grid img{width:100%;height:180px;object-fit:cover;border-radius:12px}
 .newsletter{background:var(--blush);border-radius:24px;padding:44px 28px;text-align:center}
 /* top price filter widget (Unimart-style shop toolbar) */
 .price-top{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:20px;box-shadow:var(--shadow-sm)}
@@ -202,7 +201,7 @@ img{max-width:100%}
 .lightbox img{max-width:92vw;max-height:88vh;border-radius:12px}
 .lightbox button{position:absolute;top:18px;right:20px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px}
 @media(max-width:991px){.hero-img{height:340px}.section{padding:44px 0}}
-@media(max-width:767px){.hero-img{height:300px}.sticky-mobile-cta{display:flex}.gal-grid img{height:130px}body{padding-bottom:0}}
+@media(max-width:767px){.hero-img{height:300px}.sticky-mobile-cta{display:flex}body{padding-bottom:0}}
 """
 w('assets/css/style.css', CSS)
 w('assets/css/responsive.css', "/* Responsive overrides live in style.css media queries; kept for structure. */\n@media (max-width:575px){.section{padding:36px 0}.hero h1{font-size:1.9rem}}\n")
