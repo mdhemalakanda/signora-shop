@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css">
 </head><body><div id="site-header"></div><main>
 <section class="page-hero"><div class="container"><h1>পছন্দের তালিকা</h1></div></section>
-<section class="section"><div class="container"><div class="row g-3" id="wishGrid"></div></div></section>
+<section class="section"><div class="container"><div class="row g-4" id="wishGrid"></div></div></section>
 <script>window.renderWishlistPage=function(){var g=document.getElementById('wishGrid');if(!g)return;if(!SG.wish.length){g.innerHTML='<div class="col-12"><div class="empty"><div class="ic"><i class="fa-regular fa-heart"></i></div><h3>পছন্দের তালিকা খালি</h3><p>হার্ট আইকনে ক্লিক করে পণ্য সংরক্ষণ করুন।</p><a class="btn btn-primary" href="shop.html">পণ্য দেখুন</a></div></div>';return;}g.innerHTML=SG.wish.map(function(id){var p=getProduct(id);return p?'<div class="col-6 col-md-3">'+productCard(p)+'</div>':'';}).join('');};document.addEventListener('DOMContentLoaded',renderWishlistPage);</script>
 </main><div id="site-footer"></div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

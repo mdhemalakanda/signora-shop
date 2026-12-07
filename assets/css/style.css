@@ -22,8 +22,8 @@ img{max-width:100%}
 .btn-outline{background:#fff;border-color:var(--border);color:var(--cocoa)}
 .btn-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
 .btn-sm{padding:.4rem 1rem;font-size:.9rem}
-.section{padding:72px 0}
-.section-title{margin-bottom:30px}
+.section{padding:84px 0}
+.section-title{margin-bottom:38px}
 .section-title{text-align:center;font-size:clamp(1.7rem,3.4vw,2.3rem)}
 .eyebrow{text-align:center;color:var(--primary);font-weight:600;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
 /* announcement + header */
@@ -98,8 +98,9 @@ img{max-width:100%}
 .old-price{color:var(--muted);text-decoration:line-through;font-size:.9rem;font-weight:400;margin-left:6px}
 .pcard-actions{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:10px}
 .qv-actions{display:flex;flex-direction:column;gap:10px}
-.qv-actions .btn{min-height:48px;display:flex;align-items:center;justify-content:center}
-.pcard-actions .btn{width:100%;min-height:48px;padding:.68rem 1rem;font-size:.96rem;line-height:1.5;white-space:normal;display:flex;align-items:center;justify-content:center;gap:8px}
+.qv-actions .btn{min-height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.92rem;gap:6px}
+.pcard-actions .btn{width:100%;min-height:42px;padding:.5rem .6rem;font-size:.88rem;line-height:1.25;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+.pcard-actions .btn i{font-size:.85rem;flex:none}
 .quick-btn{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:999px;padding:8px;text-align:center;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;z-index:2;cursor:pointer}
 .pcard:hover .quick-btn{opacity:1;transform:none}
 /* benefits, banners */
@@ -175,6 +176,7 @@ img{max-width:100%}
 .tab-btn{border:0;background:none;font-weight:600;padding:10px 4px;margin-right:22px;color:var(--muted);border-bottom:2px solid transparent}
 .tab-btn.active{color:var(--maroon);border-color:var(--maroon)}
 .back-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--maroon);color:#fff;border:0;z-index:1040;display:none;box-shadow:var(--shadow);font-size:20px}
+.bottom-nav{display:none}
 .faq-item{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
 .faq-q{width:100%;text-align:left;background:none;border:0;padding:16px 18px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
 .faq-a{padding:0 18px 16px;color:#5b4a45;display:none}
@@ -187,5 +189,5 @@ img{max-width:100%}
 .lightbox.open{display:grid}
 .lightbox img{max-width:92vw;max-height:88vh;border-radius:12px}
 .lightbox button{position:absolute;top:18px;right:20px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px}
-@media(max-width:991px){.hero-img{height:340px}.section{padding:44px 0}}
-@media(max-width:767px){.hero-img{height:300px}.sticky-mobile-cta{display:flex}body{padding-bottom:0}}
+@media(max-width:991px){.hero-img{height:340px}.section{padding:56px 0}}
+@media(max-width:767px){.hero-img{height:300px}.section-title{margin-bottom:28px}.sticky-mobile-cta{display:flex;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 24px rgba(51,39,36,.12)}body{padding-bottom:96px}.bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1050;background:rgba(255,255,255,.98);border:1px solid var(--border);border-radius:26px;box-shadow:0 12px 32px rgba(51,39,36,.18);padding:6px 4px}.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;color:var(--muted);font-size:.72rem;font-weight:600;line-height:1.2;position:relative;border-radius:18px}.bottom-nav a i{font-size:19px;line-height:1}.bottom-nav a.active{color:var(--maroon);background:var(--blush)}.bottom-nav .count-badge{top:2px;right:calc(50% - 24px)}.back-top{bottom:108px;right:14px}.toast-wrap{bottom:110px}.pcard-body{padding:12px 11px 13px}.pcard-actions{gap:8px;padding-top:12px}.pcard-actions .btn{font-size:.78rem;min-height:40px;padding:.45rem .35rem;gap:5px}.pcard-actions .btn i{font-size:.78rem}}@media(max-width:400px){.pcard-actions .btn{font-size:.74rem}}

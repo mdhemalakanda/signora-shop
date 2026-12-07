@@ -35,8 +35,8 @@ img{max-width:100%}
 .btn-outline{background:#fff;border-color:var(--border);color:var(--cocoa)}
 .btn-outline:hover{border-color:var(--primary);color:var(--primary-dark)}
 .btn-sm{padding:.4rem 1rem;font-size:.9rem}
-.section{padding:72px 0}
-.section-title{margin-bottom:30px}
+.section{padding:84px 0}
+.section-title{margin-bottom:38px}
 .section-title{text-align:center;font-size:clamp(1.7rem,3.4vw,2.3rem)}
 .eyebrow{text-align:center;color:var(--primary);font-weight:600;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
 /* announcement + header */
@@ -111,8 +111,9 @@ img{max-width:100%}
 .old-price{color:var(--muted);text-decoration:line-through;font-size:.9rem;font-weight:400;margin-left:6px}
 .pcard-actions{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:10px}
 .qv-actions{display:flex;flex-direction:column;gap:10px}
-.qv-actions .btn{min-height:48px;display:flex;align-items:center;justify-content:center}
-.pcard-actions .btn{width:100%;min-height:48px;padding:.68rem 1rem;font-size:.96rem;line-height:1.5;white-space:normal;display:flex;align-items:center;justify-content:center;gap:8px}
+.qv-actions .btn{min-height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.92rem;gap:6px}
+.pcard-actions .btn{width:100%;min-height:42px;padding:.5rem .6rem;font-size:.88rem;line-height:1.25;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+.pcard-actions .btn i{font-size:.85rem;flex:none}
 .quick-btn{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:999px;padding:8px;text-align:center;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;z-index:2;cursor:pointer}
 .pcard:hover .quick-btn{opacity:1;transform:none}
 /* benefits, banners */
@@ -188,6 +189,7 @@ img{max-width:100%}
 .tab-btn{border:0;background:none;font-weight:600;padding:10px 4px;margin-right:22px;color:var(--muted);border-bottom:2px solid transparent}
 .tab-btn.active{color:var(--maroon);border-color:var(--maroon)}
 .back-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--maroon);color:#fff;border:0;z-index:1040;display:none;box-shadow:var(--shadow);font-size:20px}
+.bottom-nav{display:none}
 .faq-item{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
 .faq-q{width:100%;text-align:left;background:none;border:0;padding:16px 18px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
 .faq-a{padding:0 18px 16px;color:#5b4a45;display:none}
@@ -200,11 +202,11 @@ img{max-width:100%}
 .lightbox.open{display:grid}
 .lightbox img{max-width:92vw;max-height:88vh;border-radius:12px}
 .lightbox button{position:absolute;top:18px;right:20px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px}
-@media(max-width:991px){.hero-img{height:340px}.section{padding:44px 0}}
-@media(max-width:767px){.hero-img{height:300px}.sticky-mobile-cta{display:flex}body{padding-bottom:0}}
+@media(max-width:991px){.hero-img{height:340px}.section{padding:56px 0}}
+@media(max-width:767px){.hero-img{height:300px}.section-title{margin-bottom:28px}.sticky-mobile-cta{display:flex;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 24px rgba(51,39,36,.12)}body{padding-bottom:96px}.bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1050;background:rgba(255,255,255,.98);border:1px solid var(--border);border-radius:26px;box-shadow:0 12px 32px rgba(51,39,36,.18);padding:6px 4px}.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;color:var(--muted);font-size:.72rem;font-weight:600;line-height:1.2;position:relative;border-radius:18px}.bottom-nav a i{font-size:19px;line-height:1}.bottom-nav a.active{color:var(--maroon);background:var(--blush)}.bottom-nav .count-badge{top:2px;right:calc(50% - 24px)}.back-top{bottom:108px;right:14px}.toast-wrap{bottom:110px}.pcard-body{padding:12px 11px 13px}.pcard-actions{gap:8px;padding-top:12px}.pcard-actions .btn{font-size:.78rem;min-height:40px;padding:.45rem .35rem;gap:5px}.pcard-actions .btn i{font-size:.78rem}}@media(max-width:400px){.pcard-actions .btn{font-size:.74rem}}
 """
 w('assets/css/style.css', CSS)
-w('assets/css/responsive.css', "/* Responsive overrides live in style.css media queries; kept for structure. */\n@media (max-width:575px){.section{padding:36px 0}.hero h1{font-size:1.9rem}}\n")
+w('assets/css/responsive.css', "/* Responsive overrides live in style.css media queries; kept for structure. */\n@media (max-width:575px){.section{padding:52px 0}.hero h1{font-size:1.9rem}}\n")
 w('assets/css/animations.css', "/* Subtle reveal animations */\n.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}\n.reveal.visible{opacity:1;transform:none}\n@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}\n")
 
 # ---------- config ----------
@@ -367,7 +369,8 @@ function footerHTML(){
   +'<aside class="drawer drawer-left" id="mobileNav" aria-label="মোবাইল মেনু"><div class="drawer-head"><h3 class="m-0" style="font-size:1.15rem">মেনু</h3><button class="btn btn-outline btn-sm" onclick="closeDrawers()" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button></div><div class="drawer-body"><a class="d-block py-2 fw-bold" href="index.html">হোম</a><a class="d-block py-2 fw-bold" href="shop.html">সকল পণ্য</a>'+Object.keys(window.SG_CATEGORIES||{}).map(function(k){ return '<a class="d-block py-2" href="category.html?cat='+k+'">'+window.SG_CATEGORIES[k]+'</a>'; }).join('')+'<hr><a class="d-block py-2" href="wishlist.html">পছন্দের তালিকা</a><a class="d-block py-2" href="'+(SG.user?'track-order.html':'login.html')+'">'+(SG.user?'আমার অর্ডার':'লগইন')+'</a><a class="d-block py-2" href="track-order.html">অর্ডার ট্র্যাক করুন</a><a class="d-block py-2" href="blog.html">ব্লগ</a><a class="d-block py-2" href="faq.html">সচরাচর জিজ্ঞাসা</a><a class="d-block py-2" href="contact.html">যোগাযোগ</a></div></aside>'
   +'<div class="modal fade" id="quickModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px"><div class="modal-body p-3"><button type="button" class="btn-close float-end" data-bs-dismiss="modal" aria-label="বন্ধ করুন"></button><img id="qvImg" class="w-100" style="height:280px;object-fit:cover;border-radius:12px" alt=""><h3 id="qvName" class="mt-3"></h3><div id="qvStars" class="stars"></div><div id="qvPrice" class="my-2"></div><p id="qvDesc"></p><div class="d-flex gap-2 align-items-center mb-2"><span class="qty"><button type="button" onclick="qvChQty(-1)" aria-label="কমিয়ে দিন"><i class="fa-solid fa-minus"></i></button><span id="qvQtyVal" style="min-width:42px;text-align:center;font-weight:700">১</span><button type="button" onclick="qvChQty(1)" aria-label="বাড়িয়ে দিন"><i class="fa-solid fa-plus"></i></button></span><span style="color:var(--muted);font-size:.9rem">পরিমাণ</span></div><div class="qv-actions"><button id="qvAdd" class="btn btn-primary w-100"><i class="fa-solid fa-bag-shopping"></i>কার্টে যোগ করুন</button><a id="qvGo" class="btn btn-outline w-100" href="#">বিস্তারিত দেখুন</a></div></div></div></div></div>'
   +'<div class="lightbox" id="lightbox" onclick="this.classList.remove(\'open\')"><button aria-label="বন্ধ করুন" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button><img id="lbImg" src="" alt="বড় ছবি"></div>'
-  +'<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:\'smooth\'})" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>';
+  +'<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:\'smooth\'})" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>'
+  +'<nav class="bottom-nav" aria-label="নিচের মেনু"><a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i><span>হোম</span></a><a href="shop.html" data-nav="shop"><i class="fa-solid fa-store"></i><span>শপ</span></a><a href="search.html" data-nav="search"><i class="fa-solid fa-magnifying-glass"></i><span>খুঁজুন</span></a><a href="wishlist.html" data-nav="wish"><i class="fa-regular fa-heart"></i><span>পছন্দ</span><span class="count-badge" data-wish-count style="display:none">০</span></a><a href="cart.html" data-nav="bag"><i class="fa-solid fa-bag-shopping"></i><span>ব্যাগ</span><span class="count-badge" data-cart-count style="display:none">০</span></a></nav>';
 }
 window.newsletterSubmit = function(e, f){ e.preventDefault(); toast('ধন্যবাদ! সাবস্ক্রাইব সম্পন্ন হয়েছে।'); f.reset(); };
 document.addEventListener('DOMContentLoaded', function(){
@@ -379,6 +382,8 @@ document.addEventListener('DOMContentLoaded', function(){
   // active nav
   var here=location.pathname.split('/').pop()||'index.html';
   document.querySelectorAll('.main-nav .nav-link').forEach(function(a){ if(a.getAttribute('href')===here) a.classList.add('active'); });
+  var navMap={'index.html':'home','shop.html':'shop','category.html':'shop','product.html':'shop','search.html':'search','wishlist.html':'wish','cart.html':'bag','checkout.html':'bag'};
+  var navKey=navMap[here]; if(navKey){ document.querySelectorAll('.bottom-nav a').forEach(function(a){ if(a.getAttribute('data-nav')===navKey) a.classList.add('active'); }); }
   // search autocomplete
   var inp=document.getElementById('hdrSearch'); var sug=document.getElementById('hdrSuggest');
   if(inp && sug){ inp.addEventListener('input', function(){ var q=inp.value.trim(); if(q.length<2){ sug.style.display='none'; return; } var res=(window.SG_PRODUCTS||[]).filter(function(p){ return p.name.includes(q) || p.categoryBn.includes(q) || p.brand.includes(q); }).slice(0,6); if(!res.length){ sug.innerHTML='<div style="padding:12px;color:var(--muted)">কোনো পণ্য পাওয়া যায়নি</div>'; } else { sug.innerHTML=res.map(function(p){ return '<a href="product.html?id='+p.id+'"><img src="'+p.images[0]+'" alt=""><span>'+p.name+'<br><small style="color:var(--muted)">'+fmt(p.price)+'</small></span></a>'; }).join('')+'<a href="search.html?q='+encodeURIComponent(q)+'" style="justify-content:center;font-weight:700">সব ফলাফল দেখুন <i class="fa-solid fa-arrow-right"></i></a>'; } sug.style.display='block'; }); document.addEventListener('click', function(e){ if(!sug.contains(e.target) && e.target!==inp) sug.style.display='none'; }); }
@@ -604,17 +609,17 @@ index_body = f"""
 <p class="lead" style="color:var(--muted)">ত্বকের যত্ন, মেকআপ, চুলের যত্ন ও পারফিউম — মানসম্মত পণ্য, সহজ অর্ডার এবং সারা দেশে ক্যাশ অন ডেলিভারি।</p>
 <div class="d-flex gap-2 flex-wrap"><a class="btn btn-primary" href="shop.html">এখনই কেনাকাটা করুন</a><a class="btn btn-outline" href="shop.html?filter=sale">বিশেষ ছাড় দেখুন</a></div>
 <div class="d-flex gap-4 mt-4"><div><strong style="font-size:1.3rem">৩৬+</strong><br><small style="color:var(--muted)">মানসম্মত পণ্য</small></div><div><strong style="font-size:1.3rem">৪.৮ <i class="fa-solid fa-star" style="color:#E8A93D;font-size:1rem"></i></strong><br><small style="color:var(--muted)">গ্রাহক রেটিং</small></div><div><strong style="font-size:1.3rem">৬৪ জেলা</strong><br><small style="color:var(--muted)">ডেলিভারি</small></div></div></div>
-<div class="col-lg-6 position-relative"><img class="hero-img" src="{H('1596462502278-27bfdc403348')}" alt="সিগনোরা বিউটি মডেল"><div class="hero-card"><img src="{H('1620916566398-39f1143ab7be')}" alt="ভিটামিন সি সিরাম"><div><strong>ভিটামিন সি সিরাম</strong><br><span style="color:var(--maroon);font-weight:700">৳৮৯০</span> <del style="color:var(--muted)">৳১,১৫০</del></div><a class="btn btn-primary btn-sm ms-2" href="product.html?id=2">কিনুন</a></div></div>
+<div class="col-lg-6 position-relative"><img class="hero-img" src="{H('1596462502278-27bfdc403348')}" alt="সিগনোরা প্রিমিয়াম প্রসাধনী পণ্য"><div class="hero-card"><img src="{H('1620916566398-39f1143ab7be')}" alt="ভিটামিন সি সিরাম"><div><strong>ভিটামিন সি সিরাম</strong><br><span style="color:var(--maroon);font-weight:700">৳৮৯০</span> <del style="color:var(--muted)">৳১,১৫০</del></div><a class="btn btn-primary btn-sm ms-2" href="product.html?id=2">কিনুন</a></div></div>
 </div></div></section>
 
 
-<section class="section"><div class="container"><p class="eyebrow">ক্যাটাগরি</p><h2 class="section-title">ক্যাটাগরি অনুযায়ী কেনাকাটা করুন</h2><div class="row g-3" id="catGrid"></div></div></section>
+<section class="section"><div class="container"><p class="eyebrow">ক্যাটাগরি</p><h2 class="section-title">ক্যাটাগরি অনুযায়ী কেনাকাটা করুন</h2><div class="row g-4" id="catGrid"></div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">সেরা বিক্রিত</p><h2 class="section-title">সেরা বিক্রিত পণ্য</h2><div class="row g-3" id="bestGrid"></div><div class="text-center mt-4"><a class="btn btn-outline" href="shop.html?filter=best">সব সেরা বিক্রিত দেখুন</a></div></div></section>
+<section class="section pt-0"><div class="container"><p class="eyebrow">সেরা বিক্রিত</p><h2 class="section-title">সেরা বিক্রিত পণ্য</h2><div class="row g-4" id="bestGrid"></div><div class="text-center mt-4"><a class="btn btn-outline" href="shop.html?filter=best">সব সেরা বিক্রিত দেখুন</a></div></div></section>
 
 <section class="section pt-0"><div class="container"><div class="promo reveal"><div class="row align-items-center"><div class="col-lg-7"><p style="color:#F3D9A4;font-weight:700">সীমিত সময়ের অফার</p><h2>প্রথম অর্ডারে ১০% ছাড়!</h2><p>কুপন কোড <strong style="background:#fff;color:var(--maroon);padding:2px 10px;border-radius:8px">SIGNORA10</strong> ব্যবহার করুন। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</p><a class="btn mt-2" href="shop.html">অফারটি নিন</a></div><div class="col-lg-5 text-center"><img src="{H('1596462502278-27bfdc403348')}" class="rounded-4 mt-3 mt-lg-0" style="height:220px;width:100%;object-fit:cover" alt="বিশেষ ছাড়"></div></div></div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">ত্বকের সমস্যা অনুযায়ী</p><h2 class="section-title">ত্বকের যত্ন, সমস্যা অনুযায়ী</h2><div class="row g-3">
+<section class="section pt-0"><div class="container"><p class="eyebrow">ত্বকের সমস্যা অনুযায়ী</p><h2 class="section-title">ত্বকের যত্ন, সমস্যা অনুযায়ী</h2><div class="row g-4">
 <a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1556228720-195a672e8a03')}" alt="ব্রণের যত্ন"><span>ব্রণের যত্ন</span></a>
 <a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1556228720-195a672e8a03')}" alt="শুষ্ক ত্বক"><span>শুষ্ক ত্বক</span></a>
 <a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1571781926291-c477ebfd024b')}" alt="তৈলাক্ত ত্বক"><span>তৈলাক্ত ত্বক</span></a>
@@ -623,27 +628,27 @@ index_body = f"""
 <a class="col-6 col-md-4 concern-card" href="shop.html?filter=new" style="height:190px"><img src="{H('1522335789203-aabd1fc54bc9')}" alt="নতুন পণ্য"><span>নতুন পণ্য দেখুন</span></a>
 </div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">বিশেষ ছাড়</p><h2 class="section-title">বিশেষ ছাড়ের পণ্য</h2><div class="row g-3" id="saleGrid"></div></div></section>
+<section class="section pt-0"><div class="container"><p class="eyebrow">বিশেষ ছাড়</p><h2 class="section-title">বিশেষ ছাড়ের পণ্য</h2><div class="row g-4" id="saleGrid"></div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">নতুন পণ্য</p><h2 class="section-title">নতুন আগত পণ্য</h2><div class="row g-3" id="newGrid"></div>
-<div class="row g-3 mt-4"><div class="col-md-4"><a href="category.html?cat=skincare" class="concern-card" style="height:220px"><img src="{H('1556228578-8c89e6adf883')}" alt="স্কিনকেয়ার কালেকশন"><span>স্কিনকেয়ার কালেকশন</span></a></div><div class="col-md-4"><a href="category.html?cat=makeup" class="concern-card" style="height:220px"><img src="{H('1512496015851-a90fb38ba796')}" alt="মেকআপ কালেকশন"><span>মেকআপ কালেকশন</span></a></div><div class="col-md-4"><a href="category.html?cat=perfume" class="concern-card" style="height:220px"><img src="{H('1541643600914-78b084683601')}" alt="পারফিউম কালেকশন"><span>পারফিউম কালেকশন</span></a></div></div></div></section>
+<section class="section pt-0"><div class="container"><p class="eyebrow">নতুন পণ্য</p><h2 class="section-title">নতুন আগত পণ্য</h2><div class="row g-4" id="newGrid"></div>
+<div class="row g-4 mt-4"><div class="col-md-4"><a href="category.html?cat=skincare" class="concern-card" style="height:220px"><img src="{H('1556228578-8c89e6adf883')}" alt="স্কিনকেয়ার কালেকশন"><span>স্কিনকেয়ার কালেকশন</span></a></div><div class="col-md-4"><a href="category.html?cat=makeup" class="concern-card" style="height:220px"><img src="{H('1512496015851-a90fb38ba796')}" alt="মেকআপ কালেকশন"><span>মেকআপ কালেকশন</span></a></div><div class="col-md-4"><a href="category.html?cat=perfume" class="concern-card" style="height:220px"><img src="{H('1541643600914-78b084683601')}" alt="পারফিউম কালেকশন"><span>পারফিউম কালেকশন</span></a></div></div></div></section>
 
-<section class="section pt-0" id="recentSec" style="display:none"><div class="container"><h2 class="section-title">সম্প্রতি দেখা পণ্য</h2><div class="row g-3" id="recentGrid"></div></div></section>
+<section class="section pt-0" id="recentSec" style="display:none"><div class="container"><h2 class="section-title">সম্প্রতি দেখা পণ্য</h2><div class="row g-4" id="recentGrid"></div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">গ্রাহকের মতামত</p><h2 class="section-title">গ্রাহকরা যা বলছেন</h2><div class="row g-3">
+<section class="section pt-0"><div class="container"><p class="eyebrow">গ্রাহকের মতামত</p><h2 class="section-title">গ্রাহকরা যা বলছেন</h2><div class="row g-4">
 <div class="col-md-4"><div class="testi reveal"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>“পণ্যের মান খুব ভালো, প্যাকেজিংও যত্নে করা। ডেলিভারি পেয়েছি দুই দিনে।”</p><strong>— তানিয়া আহমেদ, ঢাকা</strong></div></div>
 <div class="col-md-4"><div class="testi reveal"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p>“সিরামটা আমার ত্বকে দারুণ মানিয়েছে। ক্যাশ অন ডেলিভারি থাকায় নিশ্চিন্তে অর্ডার করেছি।”</p><strong>— নুসরাত জাহান, চট্টগ্রাম</strong></div></div>
 <div class="col-md-4"><div class="testi reveal"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><p>“দাম অনুযায়ী মান ভালো। গ্রাহক সেবা থেকে দ্রুত উত্তর পেয়েছি।”</p><strong>— ফারহানা রহমান, সিলেট</strong></div></div>
 </div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">বিউটি টিপস</p><h2 class="section-title">বিউটি টিপস ও ব্লগ</h2><div class="row g-3">
+<section class="section pt-0"><div class="container"><p class="eyebrow">বিউটি টিপস</p><h2 class="section-title">বিউটি টিপস ও ব্লগ</h2><div class="row g-4">
 {blog_card(1,'শীতকালে ত্বকের যত্নের সহজ রুটিন','৭ ডিসেম্বর, ২০২৬')}
 {blog_card(4,'ভিটামিন সি সিরাম ব্যবহারের সঠিক নিয়ম','৫ ডিসেম্বর, ২০২৬')}
 {blog_card(7,'প্রতিদিনের মেকআপে যে ভুলগুলো এড়াবেন','২ ডিসেম্বর, ২০২৬')}
 </div></div></section>
 
 
-<section class="section pt-0"><div class="container"><div class="newsletter reveal"><h2>নতুন অফার ও পণ্যের খবর পান</h2><p style="color:var(--muted)">ইমেইল দিন — নতুন পণ্য ও ছাড়ের খবর সবার আগে পৌঁছে যাবে।</p><form class="d-flex gap-2 justify-content-center flex-wrap" onsubmit="newsletterSubmit(event,this)"><input class="form-control" style="max-width:340px" type="email" required placeholder="আপনার ইমেইল ঠিকানা"><button class="btn btn-primary">সাবস্ক্রাইব করুন</button></form></div></div></section>
+<section class="section pt-0"><div class="container"><div class="newsletter reveal"><h2>নতুন অফার ও পণ্যের খবর পান</h2><form class="d-flex gap-2 justify-content-center flex-wrap" onsubmit="newsletterSubmit(event,this)"><input class="form-control" style="max-width:340px" type="email" required placeholder="আপনার ইমেইল ঠিকানা"><button class="btn btn-primary">সাবস্ক্রাইব করুন</button></form></div></div></section>
 """
 page('index.html','হোম — প্রিমিয়াম প্রসাধনী অনলাইন শপ','সিগনোরা — বাংলাদেশের প্রিমিয়াম প্রসাধনী অনলাইন শপ। ত্বকের যত্ন, মেকআপ, চুলের যত্ন ও পারফিউম।', index_body, '<script src="assets/js/app.js"></script>')
 
@@ -664,7 +669,7 @@ def shop_layout(title_id='shopTitle', show_search=False):
 <div class="col-lg-9"><div class="price-top"><div class="d-flex flex-wrap align-items-end gap-3"><div><label class="form-label mb-1">দামের সীমা (৳)</label><div class="d-flex align-items-center gap-2"><input id="tpMin" type="number" class="form-control" style="width:110px" value="0" min="0" max="2500"><span>—</span><input id="tpMax" type="number" class="form-control" style="width:110px" value="2500" min="0" max="2500"></div></div><div class="flex-grow-1" style="min-width:200px"><input id="tpRange" type="range" class="form-range w-100" min="0" max="2500" step="50" value="2500" aria-label="সর্বোচ্চ দাম"><div class="d-flex justify-content-between" style="color:var(--muted);font-size:.85rem"><span>৳০</span><span id="tpLabel">সর্বোচ্চ ৳২,৫০০</span><span>৳২,৫০০</span></div></div><button class="btn btn-primary" id="tpApply" type="button">দাম প্রয়োগ করুন</button></div></div>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><span id="prodCount" style="font-weight:600"></span><select id="sortSel" class="form-select" style="width:auto"><option value="popular">জনপ্রিয়তা অনুযায়ী</option><option value="low">দাম: কম থেকে বেশি</option><option value="high">দাম: বেশি থেকে কম</option><option value="rating">রেটিং অনুযায়ী</option><option value="newest">নতুন আগে</option></select></div>
 <div id="activeChips" class="d-flex flex-wrap gap-2 mb-3"></div>
-<div class="row g-3" id="shopGrid"></div>
+<div class="row g-4" id="shopGrid"></div>
 <div class="text-center mt-4"><button class="btn btn-primary" id="loadMore">আরও পণ্য দেখুন</button></div></div>
 </div></div></section>
 """
@@ -685,8 +690,8 @@ prod_body = """
 <div class="mt-5"><div class="border-bottom"><button class="tab-btn active" onclick="showTab(event,'tabDesc')">বিবরণ</button><button class="tab-btn" onclick="showTab(event,'tabIng')">উপাদান</button><button class="tab-btn" onclick="showTab(event,'tabHow')">ব্যবহারবিধি</button><button class="tab-btn" onclick="showTab(event,'tabRev')">মতামত</button></div>
 <div id="tabDesc" class="tab-pane py-3"><p id="pDesc"></p></div><div id="tabIng" class="tab-pane py-3" style="display:none"><p id="pIng"></p></div><div id="tabHow" class="tab-pane py-3" style="display:none"><p id="pHow"></p><p style="color:var(--muted)">কোনো চিকিৎসা দাবি করা হয় না; ত্বকে অস্বস্তি হলে ব্যবহার বন্ধ করুন।</p></div>
 <div id="tabRev" class="tab-pane py-3" style="display:none"><div id="reviewList"></div><form onsubmit="submitReview(event)" class="border rounded p-3 mt-3" style="background:#fff"><h3 style="font-size:1.1rem">আপনার মতামত লিখুন</h3><input id="rvName" class="form-control mb-2" placeholder="আপনার নাম"><textarea id="rvText" class="form-control mb-2" rows="3" placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন"></textarea><button class="btn btn-primary btn-sm">মতামত জমা দিন</button></form></div></div>
-<h2 class="section-title mt-5">একসাথে কেনা হয়</h2><div class="row g-3" id="fbtGrid"></div>
-<h2 class="section-title mt-5">সম্পর্কিত পণ্য</h2><div class="row g-3" id="relGrid"></div>
+<h2 class="section-title mt-5">একসাথে কেনা হয়</h2><div class="row g-4" id="fbtGrid"></div>
+<h2 class="section-title mt-5">সম্পর্কিত পণ্য</h2><div class="row g-4" id="relGrid"></div>
 </div></section>
 <div class="sticky-mobile-cta"><button class="btn btn-outline" onclick="document.getElementById('addBtn').click()">কার্টে যোগ করুন</button><button class="btn btn-primary" onclick="document.getElementById('buyBtn').click()">এখনই কিনুন</button></div>
 <script>function showTab(e,id){document.querySelectorAll('.tab-pane').forEach(function(p){p.style.display='none';});document.getElementById(id).style.display='block';document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});e.target.classList.add('active');}</script>
@@ -703,7 +708,7 @@ cart_body = """
 <form onsubmit="applyCoupon(event)" class="d-flex gap-2 mb-2"><input id="couponInput" class="form-control" placeholder="কুপন কোড (যেমন: SIGNORA10)"><button class="btn btn-outline btn-sm">প্রয়োগ</button></form><small id="couponMsg" style="color:var(--muted)">ডেমো কুপন: SIGNORA10, WELCOME50</small>
 <hr><div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span id="ctSub">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ছাড়</span><span id="ctDisc">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span id="ctShip">৳০</span></div><hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong id="ctTotal">৳০</strong></div>
 <a class="btn btn-primary w-100 mt-3" href="checkout.html">অর্ডার সম্পন্ন করুন</a></div></div></div>
-<h2 class="section-title mt-5">আপনার পছন্দ হতে পারে</h2><div class="row g-3" id="suggGrid"></div></div></section>
+<h2 class="section-title mt-5">আপনার পছন্দ হতে পারে</h2><div class="row g-4" id="suggGrid"></div></div></section>
 <script>document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('suggGrid');if(n)n.innerHTML=SG_PRODUCTS.slice(8,12).map(function(p){return '<div class="col-6 col-md-3">'+productCard(p)+'</div>';}).join('');});</script>
 """
 page('cart.html','শপিং ব্যাগ','আপনার কার্ট — পরিমাণ, ছাড় ও ডেলিভারি হিসাব।', cart_body, '<script src="assets/js/cart.js"></script>')
@@ -747,7 +752,7 @@ succ_body = """
 page('order-success.html','অর্ডার সফল হয়েছে','আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে (ডেমো)।', succ_body)
 wish_body = """
 <section class="page-hero"><div class="container"><h1>পছন্দের তালিকা</h1></div></section>
-<section class="section"><div class="container"><div class="row g-3" id="wishGrid"></div></div></section>
+<section class="section"><div class="container"><div class="row g-4" id="wishGrid"></div></div></section>
 <script>window.renderWishlistPage=function(){var g=document.getElementById('wishGrid');if(!g)return;if(!SG.wish.length){g.innerHTML='<div class="col-12"><div class="empty"><div class="ic"><i class="fa-regular fa-heart"></i></div><h3>পছন্দের তালিকা খালি</h3><p>হার্ট আইকনে ক্লিক করে পণ্য সংরক্ষণ করুন।</p><a class="btn btn-primary" href="shop.html">পণ্য দেখুন</a></div></div>';return;}g.innerHTML=SG.wish.map(function(id){var p=getProduct(id);return p?'<div class="col-6 col-md-3">'+productCard(p)+'</div>':'';}).join('');};document.addEventListener('DOMContentLoaded',renderWishlistPage);</script>
 """
 page('wishlist.html','পছন্দের তালিকা','আপনার পছন্দের পণ্যের তালিকা।', wish_body)
@@ -792,7 +797,7 @@ page('contact.html','যোগাযোগ','সিগনোরার সাথ�
 
 blog_body = f"""
 <section class="page-hero"><div class="container"><h1>বিউটি ব্লগ</h1></div></section>
-<section class="section"><div class="container"><div class="row g-3">
+<section class="section"><div class="container"><div class="row g-4">
 {blog_card(1,'শীতকালে ত্বকের যত্নের সহজ রুটিন','৭ ডিসেম্বর, ২০২৬')}
 {blog_card(4,'ভিটামিন সি সিরাম ব্যবহারের সঠিক নিয়ম','৫ ডিসেম্বর, ২০২৬')}
 {blog_card(7,'প্রতিদিনের মেকআপে যে ভুলগুলো এড়াবেন','২ ডিসেম্বর, ২০২৬')}
@@ -858,6 +863,7 @@ shipping-return, privacy-policy, terms-conditions, blog, blog-details, 404
 - পণ্য ডেটা: ৩৬টি পণ্য, ১১ ক্যাটাগরি, দাম/ছবি/স্টক যাচাই পাস; Unsplash-এর ২৬টি distinct ছবি সব HTTP 200 (প্রতিটি পণ্যে ২টি ছবি, পুল থেকে চক্রাকারে)।
 - লাইভ-ব্রাউজার ক্লিক-থ্রু (২০২৬-১২-০৭ ২৩:৩১–২৩:৩৩): শপ ফিল্টার/সর্ট, ভ্যারিয়েন্ট, কার্ট, উইশলিস্ট, কুপন SIGNORA10, চেকআউট COD, ডেমো অর্ডার SG-20261207-8054 (মোট ৳৯৯৬), ট্র্যাকিং — সব পাস। ~৩৯০px মোবাইল ভিউপোর্ট যাচাই হয়নি — আসল ফোনে দেখে নিতে হবে।
 - v2 (২০২৬-১২-০৭): Font Awesome আইকন, আসল লোগো, সেরিফ টাইপোগ্রাফি, বেনিফিট/গ্যালারি/সেকশন-সাবটাইটেল সরানো, ভার্টিকাল কার্ড অ্যাকশন, শপে উপরে দামের ফিল্টার, কুইক ভিউয়ে পরিমাণ স্টেপার, account.html সরানো।
+- v3 (২০২৬-১২-০৮): মোবাইলে ভাসমান রাউন্ডেড বটম ন্যাভিগেশন (হোম/শপ/খুঁজুন/পছন্দ/ব্যাগ, লাইভ ব্যাজ), সেকশন স্পেসিং বাড়ানো (৮৪px ডেস্কটপ / ৫৬px ট্যাবলেট / ৫২px মোবাইল, গ্রিড গ্যাপ g-4), কার্ড অ্যাকশন বোতাম এক লাইনে কমপ্যাক্ট (nowrap, ছোট ফন্ট/প্যাডিং), নিউজলেটার সাবটাইটেল ও হিরো alt ঠিক করা।
 - ছবি নীতি: সাইটে কোনো নারীর ছবি/মডেল/মুখ নেই — সব ছবি পণ্য-মাত্র (প্যাকেজিং, ফ্ল্যাট-লে, বোতল/জার)। ২০২৬-১২-০৭-এ ২৬টি ছবি চোখে দেখে যাচাই করে নারী/হাত/মুখ আছে এমন ৭টি সরানো হয়েছে।
 
 ## ডিজাইন রেফারেন্স

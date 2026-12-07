@@ -15,8 +15,8 @@
 <div class="mt-5"><div class="border-bottom"><button class="tab-btn active" onclick="showTab(event,'tabDesc')">বিবরণ</button><button class="tab-btn" onclick="showTab(event,'tabIng')">উপাদান</button><button class="tab-btn" onclick="showTab(event,'tabHow')">ব্যবহারবিধি</button><button class="tab-btn" onclick="showTab(event,'tabRev')">মতামত</button></div>
 <div id="tabDesc" class="tab-pane py-3"><p id="pDesc"></p></div><div id="tabIng" class="tab-pane py-3" style="display:none"><p id="pIng"></p></div><div id="tabHow" class="tab-pane py-3" style="display:none"><p id="pHow"></p><p style="color:var(--muted)">কোনো চিকিৎসা দাবি করা হয় না; ত্বকে অস্বস্তি হলে ব্যবহার বন্ধ করুন।</p></div>
 <div id="tabRev" class="tab-pane py-3" style="display:none"><div id="reviewList"></div><form onsubmit="submitReview(event)" class="border rounded p-3 mt-3" style="background:#fff"><h3 style="font-size:1.1rem">আপনার মতামত লিখুন</h3><input id="rvName" class="form-control mb-2" placeholder="আপনার নাম"><textarea id="rvText" class="form-control mb-2" rows="3" placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন"></textarea><button class="btn btn-primary btn-sm">মতামত জমা দিন</button></form></div></div>
-<h2 class="section-title mt-5">একসাথে কেনা হয়</h2><div class="row g-3" id="fbtGrid"></div>
-<h2 class="section-title mt-5">সম্পর্কিত পণ্য</h2><div class="row g-3" id="relGrid"></div>
+<h2 class="section-title mt-5">একসাথে কেনা হয়</h2><div class="row g-4" id="fbtGrid"></div>
+<h2 class="section-title mt-5">সম্পর্কিত পণ্য</h2><div class="row g-4" id="relGrid"></div>
 </div></section>
 <div class="sticky-mobile-cta"><button class="btn btn-outline" onclick="document.getElementById('addBtn').click()">কার্টে যোগ করুন</button><button class="btn btn-primary" onclick="document.getElementById('buyBtn').click()">এখনই কিনুন</button></div>
 <script>function showTab(e,id){document.querySelectorAll('.tab-pane').forEach(function(p){p.style.display='none';});document.getElementById(id).style.display='block';document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});e.target.classList.add('active');}</script>

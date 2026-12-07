@@ -14,7 +14,7 @@
 <form onsubmit="applyCoupon(event)" class="d-flex gap-2 mb-2"><input id="couponInput" class="form-control" placeholder="কুপন কোড (যেমন: SIGNORA10)"><button class="btn btn-outline btn-sm">প্রয়োগ</button></form><small id="couponMsg" style="color:var(--muted)">ডেমো কুপন: SIGNORA10, WELCOME50</small>
 <hr><div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span id="ctSub">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ছাড়</span><span id="ctDisc">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span id="ctShip">৳০</span></div><hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong id="ctTotal">৳০</strong></div>
 <a class="btn btn-primary w-100 mt-3" href="checkout.html">অর্ডার সম্পন্ন করুন</a></div></div></div>
-<h2 class="section-title mt-5">আপনার পছন্দ হতে পারে</h2><div class="row g-3" id="suggGrid"></div></div></section>
+<h2 class="section-title mt-5">আপনার পছন্দ হতে পারে</h2><div class="row g-4" id="suggGrid"></div></div></section>
 <script>document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('suggGrid');if(n)n.innerHTML=SG_PRODUCTS.slice(8,12).map(function(p){return '<div class="col-6 col-md-3">'+productCard(p)+'</div>';}).join('');});</script>
 </main><div id="site-footer"></div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
