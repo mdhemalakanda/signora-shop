@@ -3,9 +3,10 @@
 window.renderHomeGrids=function(){
   var P = window.SG_PRODUCTS||[];
   function grid(el, list){ var n=document.getElementById(el); if(n) n.innerHTML=list.map(function(p){ return '<div class="col-6 col-md-4 col-lg-3">'+productCard(p)+'</div>'; }).join(''); }
-  grid('bestGrid', P.filter(function(p){return p.bestSeller;}).slice(0,8));
-  grid('newGrid', P.filter(function(p){return p.new;}).slice(0,4));
-  grid('saleGrid', P.filter(function(p){return p.sale;}).slice(0,8));
+  function topDisc(list,n){ return list.slice().sort(function(a,b){ return ((b.oldPrice-b.price)/Math.max(1,b.oldPrice||b.price))-((a.oldPrice-a.price)/Math.max(1,a.oldPrice||a.price)); }).slice(0,n); }
+  var best=P.filter(function(p){return p.bestSeller;}); if(!best.length) best=topDisc(P,8); grid('bestGrid', best.slice(0,8));
+  var nw=P.filter(function(p){return p.new;}); if(!nw.length) nw=P.slice().sort(function(a,b){return b.id-a.id;}).slice(0,4); grid('newGrid', nw.slice(0,4));
+  grid('saleGrid', topDisc(P.filter(function(p){return p.sale;}),8));
   grid('freqGrid', P.slice(0,4));
   var cg=document.getElementById('catGrid');
   if(cg){ var imgs={skincare:0,facewash:1,serum:5,moisturizer:3,sunscreen:4,makeup:8,lipstick:7,foundation:9,bodycare:13,haircare:14,perfume:18};
