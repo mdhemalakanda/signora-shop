@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>অর্ডার সম্পন্ন করুন | সিগনোরা — SIGNORA</title><meta name="description" content="সিগনোরা চেকআউট — ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট।">
+<title>অর্ডার সম্পন্ন করুন | সিগনোরা শপ — SIGNORA SHOP</title><meta name="description" content="সিগনোরা শপ চেকআউট — ক্যাশ অন ডেলিভারি।">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css">
 </head><body><div id="site-header"></div><main>
-<section class="page-hero"><div class="container"><h1>অর্ডার সম্পন্ন করুন</h1><p style="color:var(--muted)">তথ্য দিন — এটি একটি ডেমো চেকআউট, কোনো আসল পেমেন্ট নেওয়া হয় না।</p></div></section>
+<section class="page-hero"><div class="container"><h1>অর্ডার সম্পন্ন করুন</h1><p style="color:var(--muted)">তথ্য দিন — অর্ডারটি সরাসরি আমাদের সার্ভারে পাঠানো হবে। পেমেন্ট শুধু ক্যাশ অন ডেলিভারি।</p></div></section>
 <section class="section"><div class="container"><form onsubmit="submitOrder(event)" novalidate><div class="row g-4">
 <div class="col-lg-7"><div class="filter-box"><h3>গ্রাহকের তথ্য</h3>
 <div class="mb-3"><label class="form-label">পূর্ণ নাম *</label><input id="fName" class="form-control" placeholder="যেমন: আয়েশা সিদ্দিকা"><small class="invalid-feedback" id="eName"></small></div>
@@ -19,21 +19,15 @@
 <div class="filter-box"><h3>ডেলিভারি</h3><label class="d-block"><input type="radio" name="delivery" value="inside" checked> ঢাকার ভিতরে — ৳৬০</label><label class="d-block"><input type="radio" name="delivery" value="outside"> ঢাকার বাইরে — ৳১২০</label><small style="color:var(--muted)">২০০০ টাকার বেশি অর্ডারে ডেলিভারি ফ্রি।</small></div>
 <div class="filter-box"><h3>পেমেন্ট মাধ্যম</h3>
 <label class="d-block"><input type="radio" name="payment" value="cod" checked> ক্যাশ অন ডেলিভারি</label>
-<label class="d-block"><input type="radio" name="payment" value="bkash"> বিকাশ</label>
-<label class="d-block"><input type="radio" name="payment" value="nagad"> নগদ</label>
-<label class="d-block"><input type="radio" name="payment" value="rocket"> রকেট</label>
-<div class="pay-fields mt-3" id="pay-bkash" style="display:none"><label class="form-label">বিকাশ নম্বর (ডেমো)</label><input id="payNum" class="form-control" placeholder="০১XXXXXXXXX"></div>
-<div class="pay-fields mt-3" id="pay-nagad" style="display:none"><label class="form-label">নগদ নম্বর (ডেমো)</label><input class="form-control" placeholder="০১XXXXXXXXX"></div>
-<div class="pay-fields mt-3" id="pay-rocket" style="display:none"><label class="form-label">রকেট নম্বর (ডেমো)</label><input class="form-control" placeholder="০১XXXXXXXXX"></div>
-<p class="mt-2" style="color:var(--muted);font-size:.9rem">ডেমো চেকআউট — কোনো আসল পেমেন্ট গেটওয়ের সাথে সংযুক্ত নয়।</p></div></div>
+<div class="cod-note mt-3">পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।</div></div></div>
 <div class="col-lg-5"><div class="filter-box"><h3>অর্ডার সারাংশ</h3><div id="orderItems"></div><hr>
 <div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span id="coSub">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ছাড়</span><span id="coDisc">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span id="coShip">৳০</span></div><hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong id="coTotal">৳০</strong></div>
-<button class="btn btn-primary w-100 mt-3" type="submit">অর্ডারটি সম্পন্ন করুন</button><a class="btn btn-outline w-100 mt-2" href="cart.html">কার্টে ফিরে যান</a></div></div>
+<div id="coError" class="alert alert-danger mt-3" style="display:none" role="alert"></div><button id="coSubmit" class="btn btn-primary w-100 mt-3" type="submit">অর্ডারটি সম্পন্ন করুন</button><a class="btn btn-outline w-100 mt-2" href="cart.html">কার্টে ফিরে যান</a></div></div>
 </div></form></div></section>
 </main><div id="site-footer"></div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/common.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/api.js"></script><script src="assets/js/common.js"></script>
 <script src="assets/js/checkout.js"></script>
 </body></html>

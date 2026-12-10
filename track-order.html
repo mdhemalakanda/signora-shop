@@ -1,19 +1,79 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>অর্ডার ট্র্যাক করুন | সিগনোরা — SIGNORA</title><meta name="description" content="আপনার অর্ডারের অবস্থা জানুন।">
+<title>অর্ডার ট্র্যাক করুন | সিগনোরা শপ — SIGNORA SHOP</title><meta name="description" content="আপনার অর্ডারের অবস্থা জানুন।">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css">
 </head><body><div id="site-header"></div><main>
+
 <section class="page-hero"><div class="container"><h1>অর্ডার ট্র্যাক করুন</h1></div></section>
-<section class="section"><div class="container" style="max-width:640px"><form class="filter-box" onsubmit="trackSubmit(event)"><label class="form-label">অর্ডার নম্বর</label><input id="tId" class="form-control mb-3" placeholder="যেমন: SG-20261207-1234"><label class="form-label">মোবাইল নম্বর</label><input id="tMob" class="form-control mb-3" placeholder="০১XXXXXXXXX"><button class="btn btn-primary w-100">খুঁজুন</button></form>
+<section class="section"><div class="container" style="max-width:640px"><div id="myOrders" class="mb-4"></div><form class="filter-box" onsubmit="trackSubmit(event)"><label class="form-label">অর্ডার নম্বর</label><input id="tId" class="form-control mb-3" placeholder="যেমন: SG-20261207-1234"><label class="form-label">মোবাইল নম্বর</label><input id="tMob" class="form-control mb-3" placeholder="০১XXXXXXXXX"><button class="btn btn-primary w-100">খুঁজুন</button></form>
 <div id="trackResult" class="mt-4"></div></div></section>
-<script>function trackSubmit(e){e.preventDefault();var id=document.getElementById('tId').value.trim();var o=(SG.orders||[]).find(function(x){return x.id===id;});var box=document.getElementById('trackResult');var steps=['অর্ডার গৃহীত হয়েছে','প্রস্তুত করা হচ্ছে','পাঠানো হয়েছে','ডেলিভারি সম্পন্ন'];var idx=o?1:1;box.innerHTML='<div class="filter-box"><h3>'+(o?o.id:id||'ডেমো অর্ডার')+'</h3><ul class="timeline">'+steps.map(function(s,i){return '<li class="'+(i<=idx?'done':'')+'"><strong>'+s+'</strong><br><small style="color:var(--muted)">'+(i<=idx?'সম্পন্ন':'অপেক্ষমাণ')+'</small></li>';}).join('')+'</ul><p style="color:var(--muted)">'+(o?'এই অর্ডারটি আপনার ব্রাউজারে সংরক্ষিত ডেমো অর্ডার।':'ডেমো স্ট্যাটাস দেখানো হচ্ছে — এই নম্বরের কোনো সংরক্ষিত অর্ডার পাওয়া যায়নি।')+'</p></div>';}document.addEventListener('DOMContentLoaded',function(){var id=new URLSearchParams(location.search).get('id');if(id){document.getElementById('tId').value=id;trackSubmit(new Event('submit'));}});</script>
+<script>
+function renderTrack(d, mob){
+  var box=document.getElementById('trackResult');
+  var steps=['received','confirmed','processing','shipped','delivered'];
+  var hist=d.statusHistory||[];
+  var curIdx=steps.indexOf(d.status);
+  var tl='';
+  if(hist.length){
+    tl=hist.map(function(h){
+      return '<li class="done"><strong>'+orderStatusBn(h.status)+'</strong><br><small style="color:var(--muted)">'+(h.note||'')+' '+(h.changedAt?('— '+new Date(h.changedAt).toLocaleString('bn-BD',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})):'')+'</small></li>';
+    }).join('');
+  } else {
+    tl=steps.map(function(s,i){ return '<li class="'+(i<=curIdx?'done':'')+'"><strong>'+orderStatusBn(s)+'</strong><br><small style="color:var(--muted)">'+(i<=curIdx?'সম্পন্ন':'অপেক্ষমাণ')+'</small></li>'; }).join('');
+  }
+  var items=(d.items||[]).map(function(it){
+    return '<div class="d-flex justify-content-between py-1"><span>'+it.productName+' × '+bn(it.quantity)+'</span><span>'+fmt(it.lineTotal)+'</span></div>';
+  }).join('');
+  var canCancel=(d.status!=='cancelled' && d.status!=='delivered');
+  box.innerHTML='<div class="filter-box"><h3>'+d.orderNumber+'</h3><p>অবস্থা: <strong>'+orderStatusBn(d.status)+'</strong></p><ul class="timeline">'+tl+'</ul><hr>'+items
+    +'<div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span>'+fmt(d.subtotal)+'</span></div>'
+    +'<div class="d-flex justify-content-between py-1"><span>ছাড়</span><span>− '+fmt(d.discount||0)+'</span></div>'
+    +'<div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span>'+fmt(d.deliveryCharge||0)+'</span></div><hr>'
+    +'<div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong>'+fmt(d.total)+'</strong></div>'
+    +'<p class="cod-note mt-3">'+(d.paymentNote||SG_API.COD_NOTE)+'</p>'
+    +(canCancel?'<button class="btn btn-outline mt-2" onclick="cancelTrackedOrder(''+d.orderNumber+'',''+mob+'')">অর্ডার বাতিল করুন</button>':'')
+    +'</div>';
+}
+function trackSubmit(e){
+  e.preventDefault();
+  var id=document.getElementById('tId').value.trim();
+  var mob=document.getElementById('tMob').value.trim().replace(/[^0-9]/g,'');
+  var box=document.getElementById('trackResult');
+  if(!id||!mob){ box.innerHTML='<div class="alert alert-warning">অর্ডার নম্বর ও মোবাইল নম্বর দিন।</div>'; return; }
+  box.innerHTML='<p style="color:var(--muted)">খোঁজা হচ্ছে…</p>';
+  if(!window.SG_API){ box.innerHTML='<div class="alert alert-danger">সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — পরে আবার চেষ্টা করুন।</div>'; return; }
+  SG_API.ready.then(function(ok){
+    if(!ok){ box.innerHTML='<div class="alert alert-danger">সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — পরে আবার চেষ্টা করুন।</div>'; return null; }
+    return SG_API.trackOrder(id, mob);
+  }).then(function(res){
+    if(!res) return;
+    renderTrack(res.data, mob);
+  }).catch(function(){
+    box.innerHTML='<div class="alert alert-warning">অর্ডার পাওয়া যায়নি।</div>';
+  });
+}
+function cancelTrackedOrder(num, mob){
+  if(!confirm('অর্ডারটি বাতিল করতে চান?')) return;
+  SG_API.cancelOrder(num, mob).then(function(res){
+    toast('অর্ডারটি বাতিল করা হয়েছে');
+    renderTrack(res.data, mob);
+  }).catch(function(err){ toast(err && err.message ? err.message : 'বাতিল করা যায়নি — আবার চেষ্টা করুন।'); });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMyOrders) renderMyOrders();
+  var id=new URLSearchParams(location.search).get('id');
+  if(id){ document.getElementById('tId').value=id; }
+});
+</script>
+
+
 </main><div id="site-footer"></div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/common.js"></script>
-
+<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/api.js"></script><script src="assets/js/common.js"></script>
+<script src="assets/js/account.js"></script>
 </body></html>

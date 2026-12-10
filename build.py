@@ -165,6 +165,8 @@ img{max-width:100%}
 .toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(480px,92vw)}
 .toast-msg{background:var(--cocoa);color:#fff;padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);font-weight:600;text-align:center;animation:toastIn .3s}
 @keyframes toastIn{from{opacity:0;transform:translateY(10px)}}
+.api-offline-banner{background:#6E1423;color:#fff;text-align:center;padding:10px 14px;font-weight:600;position:sticky;top:0;z-index:1200}
+.cod-note{background:var(--blush);border:1px solid var(--champagne);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--maroon)}
 /* misc */
 .breadcrumb{background:none;padding:0;margin:0}
 .breadcrumb a{color:var(--muted)}
@@ -211,18 +213,18 @@ w('assets/css/animations.css', "/* Subtle reveal animations */\n.reveal{opacity:
 
 # ---------- config ----------
 CONFIG = r"""
-/* সিগনোরা — কেন্দ্রীয় কনফিগারেশন। ব্র্যান্ড / দাম / যোগাযোগ বদলাতে শুধু এই ফাইলটি সম্পাদনা করুন।
+/* সিগনোরা শপ — কেন্দ্রীয় কনফিগারেশন। ব্র্যান্ড / দাম / যোগাযোগ বদলাতে শুধু এই ফাইলটি সম্পাদনা করুন।
    Change brand, delivery charges, coupons and contact details ONLY here. */
 window.SIGNORA_CONFIG = {
-  brandNameBn: "সিগনোরা",
-  brandNameEn: "SIGNORA",
+  brandNameBn: "সিগনোরা শপ",
+  brandNameEn: "SIGNORA SHOP",
   taglineBn: "আপনার রূপের যত্নে, ভালোবাসায়",
   taglineEn: "BEAUTY • CARE • ELEGANCE",
   colors: { primary: "#B97883", maroon: "#6E1423", blush: "#F5E8E9", ivory: "#FFFCF8", cocoa: "#332724" },
   delivery: { insideDhaka: 60, outsideDhaka: 120, freeAbove: 2000, insideLabel: "ঢাকার ভিতরে", outsideLabel: "ঢাকার বাইরে" },
-  coupons: { "SIGNORA10": { type: "percent", value: 10, label: "১০% ছাড়" }, "WELCOME50": { type: "fixed", value: 50, label: "৫০ টাকা ছাড়" }, "RUPMAYA20": { type: "percent", value: 20, label: "২০% ছাড়" } },
+  coupons: {}, /* কুপন সার্ভার (Strapi) থেকে যাচাই করা হয় — এখানে কোনো ছাড়ের হিসাব নেই। */
   contact: { phone: "০১৭০০-০০০০০০", email: "hello@signora.com.bd", address: "ঢাকা, বাংলাদেশ", hours: "সকাল ৯টা — রাত ৯টা (প্রতিদিন)", facebook: "#", instagram: "#", youtube: "#" },
-  demo: { note: "এটি একটি ফ্রন্টএন্ড ডেমো — কোনো আসল অর্ডার বা পেমেন্ট পাঠানো হয় না।", demoEmail: "demo@signora.com.bd", demoPassword: "demo1234" },
+  demo: { note: "স্থানীয় Strapi ব্যাকএন্ডের সাথে সংযুক্ত — অর্ডার আসলভাবে পাঠানো হয়। পেমেন্ট শুধু ক্যাশ অন ডেলিভারি।" },
   announcement: "সারা দেশে ক্যাশ অন ডেলিভারি • ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি"
 };
 """
@@ -286,9 +288,236 @@ for i,(name,cat,brand,price,old,rating,rc,stock,skin,concern,tags,fl) in enumera
     if cat in ("skincare","serum","moisturizer","bodycare","haircare"):
         variants=[{"type":"সাইজ","options":["৫০ মি.লি.","১০০ মি.লি.","২০০ মি.লি."]}]
     products.append({"id":i,"name":name,"slug":f"p{i}","category":cat,"categoryBn":CATS[cat],"brand":brand,"short":f"{name} — দৈনন্দিন যত্নের জন্য হালকা ও আরামদায়ক ফর্মুলা। ত্বকে সহজে মিশে যায় এবং সারাদিন সতেজ অনুভূতি দেয়।","full":f"{name} আপনার দৈনন্দিন রূপচর্চার রুটিনে সহজে যুক্ত করা যায়। নিয়মিত ব্যবহারে ত্বক থাকে পরিষ্কার, কোমল ও সতেজ। পণ্যটি ডেমো ক্যাটালগের অংশ — উপাদান ও ব্যবহারবিধি প্যাকেজিংয়ে দেওয়া তথ্য অনুযায়ী দেখে নিন।","price":price,"oldPrice":old,"images":[im(i),im2(i)],"rating":rating,"reviewCount":rc,"sku":f"SG-{1000+i}","stock":stock,"skinType":skin,"concern":concern,"tags":tags,"featured":bool(fl.get("featured")),"bestSeller":bool(fl.get("bestSeller")),"new":bool(fl.get("new")),"sale":bool(fl.get("sale")),"variants":variants,"ingredients":"পানি, গ্লিসারিন, প্রাকৃতিক নির্যাস ও ত্বক-বান্ধব উপাদান (ডেমো তালিকা — প্যাকেজ দেখুন)।","howTo":"পরিষ্কার ত্বকে প্রয়োজনমতো পরিমাণ নিয়ে আলতোভাবে লাগান। প্রতিদিন সকাল ও রাতে ব্যবহার করুন।"})
-prod_js = "/* সিগনোরা পণ্য ক্যাটালগ — ডেমো ডেটা। দাম/স্টক/বিবরণ বদলাতে এখানে সম্পাদনা করুন। */\nwindow.SG_CATEGORIES=" + json.dumps(CATS, ensure_ascii=False) + ";\nwindow.SG_PRODUCTS=" + json.dumps(products, ensure_ascii=False, indent=1) + ";\n"
+prod_js = "/* সিগনোরা পণ্য ক্যাটালগ — লোকাল ফলব্যাক ডেটা। সার্ভার (Strapi, 127.0.0.1:1337) চালু থাকলে API-এর আসল দাম/স্টক ব্যবহৃত হয়; সার্ভার না পেলে এই ডেটায় শুধু ব্রাউজ করা যায়, অর্ডার করা যায় না। */\nwindow.SG_CATEGORIES=" + json.dumps(CATS, ensure_ascii=False) + ";\nwindow.SG_PRODUCTS=" + json.dumps(products, ensure_ascii=False, indent=1) + ";\n"
 w('assets/js/products.js', prod_js)
 print("products", len(products))
+
+API_JS = r'''
+/* Signora API — local Strapi 5 backend (http://127.0.0.1:1337).
+   Frontend is served from http://127.0.0.1:8000 (CORS allows only 8000).
+   All prices/stock/discounts/totals come from the server. If the server is
+   unreachable, the local products.js data is used for BROWSING ONLY and
+   checkout stays blocked (see the offline banner). COD only. */
+(function(){
+"use strict";
+var API_ORIGIN = 'http://127.0.0.1:1337';
+var API_BASE = API_ORIGIN + '/api';
+var COD_NOTE = 'পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।';
+
+function req(method, path, body, auth){
+  var ctrl = null, timer = null;
+  try { ctrl = new AbortController(); timer = setTimeout(function(){ ctrl.abort(); }, 8000); }
+  catch(e){ ctrl = null; }
+  var headers = { 'Content-Type': 'application/json' };
+  var tok = null;
+  try { tok = localStorage.getItem('sg_token'); } catch(e){}
+  if(auth !== false && tok) headers['Authorization'] = 'Bearer ' + tok;
+  var opts = { method: method, headers: headers };
+  if(ctrl) opts.signal = ctrl.signal;
+  if(body !== undefined && body !== null) opts.body = JSON.stringify(body);
+  return fetch(API_BASE + path, opts).then(function(r){
+    if(timer) clearTimeout(timer);
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok){
+        var m = (j && j.error && j.error.message) || ('সার্ভার ত্রুটি (' + r.status + ')');
+        var err = new Error(m); err.status = r.status; throw err;
+      }
+      return j;
+    });
+  }).catch(function(e){
+    if(timer) clearTimeout(timer);
+    if(e && e.name === 'AbortError') throw new Error('সার্ভারের উত্তর পেতে দেরি হচ্ছে — আবার চেষ্টা করুন।');
+    if(e && e.status) throw e;
+    var ne = new Error('NETWORK'); ne.cause = e; throw ne;
+  });
+}
+function apiGet(path){ return req('GET', path); }
+function apiPost(path, body, auth){ return req('POST', path, body, auth); }
+
+function absUrl(u){
+  if(!u) return null;
+  if(/^https?:\/\//.test(u)) return u;
+  return API_ORIGIN + u;
+}
+function mapProduct(p){
+  var media = (p.images || []).map(function(im){ return absUrl(im.url); }).filter(Boolean);
+  var imgs = media.length ? media : (p.imageUrls || []).slice();
+  if(!imgs.length) imgs = [window.FALLBACK_IMG || ''];
+  var variants = (p.variants || []).map(function(v){
+    return { id: v.id, type: v.type, label: v.label,
+      price: (v.price != null ? v.price : p.price),
+      stock: (v.stock != null ? v.stock : 0) };
+  });
+  var grouped = {}, order = [];
+  variants.forEach(function(v){
+    if(!grouped[v.type]){ grouped[v.type] = { type: v.type, options: [] }; order.push(grouped[v.type]); }
+    var opt = v.label;
+    if(opt.indexOf(v.type + ': ') === 0) opt = opt.slice(v.type.length + 2);
+    grouped[v.type].options.push(opt);
+  });
+  var rows = {};
+  variants.forEach(function(v){ rows[v.label] = { price: v.price, stock: v.stock, type: v.type }; });
+  var cat = p.category || {}, br = p.brandRef || {};
+  // Product-level stock decides the "out of stock" display. Note: the seed has
+  // p11/p33 with product stock 0 but variant stock 50, while the order endpoint
+  // only checks variant stock — the frontend follows the product stock flag
+  // (as in the original catalogue) and the backend still enforces per-variant
+  // stock at order time.
+  var stock = (p.stock || 0);
+  return {
+    id: (p.legacyId != null ? p.legacyId : p.id),
+    documentId: p.documentId,
+    name: p.name, slug: p.slug,
+    category: cat.slug || 'skincare', categoryBn: cat.name || '',
+    brand: br.name || p.brand || 'সিগনোরা',
+    short: p.shortDescription || '', full: p.description || p.shortDescription || '',
+    price: p.price, oldPrice: p.oldPrice || 0,
+    images: imgs, rating: null, reviewCount: 0,
+    sku: p.sku || '', stock: stock,
+    skinType: p.skinType || '', concern: p.concern || '',
+    tags: p.tags || [],
+    featured: !!p.isFeatured, bestSeller: !!p.isBestSeller,
+    new: !!p.isNew, sale: !!p.isOnSale,
+    variants: order, variantRows: rows,
+    ingredients: p.ingredients || '', howTo: p.howTo || ''
+  };
+}
+function applySiteSetting(s){
+  if(!s || !window.SIGNORA_CONFIG) return;
+  var c = window.SIGNORA_CONFIG;
+  if(s.deliveryInsideDhaka != null && s.deliveryOutsideDhaka != null && s.freeDeliveryAbove != null){
+    c.delivery = { insideDhaka: s.deliveryInsideDhaka, outsideDhaka: s.deliveryOutsideDhaka,
+      freeAbove: s.freeDeliveryAbove, insideLabel: 'ঢাকার ভিতরে', outsideLabel: 'ঢাকার বাইরে' };
+  }
+  if(s.announcement) c.announcement = s.announcement;
+  if(s.brandNameBn) c.brandNameBn = s.brandNameBn;
+  if(s.brandNameEn) c.brandNameEn = s.brandNameEn;
+  if(s.taglineBn) c.taglineBn = s.taglineBn;
+  if(s.phone || s.email || s.address || s.hours){
+    c.contact = c.contact || {};
+    if(s.phone) c.contact.phone = s.phone;
+    if(s.email) c.contact.email = s.email;
+    if(s.address) c.contact.address = s.address;
+    if(s.hours) c.contact.hours = s.hours;
+  }
+}
+function showOfflineBanner(){
+  if(document.querySelector('.api-offline-banner')) return;
+  if(!document.body) return;
+  var d = document.createElement('div');
+  d.className = 'api-offline-banner';
+  d.textContent = 'সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — এখন দেখানো দাম ও স্টক যাচাই করা হয়নি (ডেমো ডেটা)। ব্রাউজ করা যাবে, কিন্তু অর্ডার করা যাবে না।';
+  document.body.insertBefore(d, document.body.firstChild);
+}
+
+var API = {
+  BASE: API_BASE, ORIGIN: API_ORIGIN, COD_NOTE: COD_NOTE,
+  online: null, ready: null,
+  showOfflineBanner: showOfflineBanner,
+  variantRow: function(p, label){ if(!p || !p.variantRows) return null; return p.variantRows[label] || null; },
+  variantPrice: function(p, label){ var r = API.variantRow(p, label); return r ? r.price : null; },
+  get: apiGet, post: apiPost,
+  validateCoupon: function(code, subtotal){ return apiPost('/coupons/validate', { code: code, subtotal: subtotal }, false); },
+  createOrder: function(payload){ return apiPost('/orders', { data: payload }, false); },
+  trackOrder: function(num, phone){ return apiGet('/orders/track?orderNumber=' + encodeURIComponent(num) + '&phone=' + encodeURIComponent(phone)); },
+  cancelOrder: function(num, phone){ return apiPost('/orders/' + encodeURIComponent(num) + '/cancel', { data: { phone: phone } }, false); },
+  getReviews: function(slug){ return apiGet('/products/' + encodeURIComponent(slug) + '/reviews'); },
+  submitReview: function(d){ return apiPost('/reviews', { data: d }, false); },
+  subscribe: function(email){ return apiPost('/newsletter-subscribers/subscribe', { data: { email: email } }, false); },
+  sendContact: function(d){ return apiPost('/contact-messages', { data: d }, false); },
+  login: function(identifier, password){ return apiPost('/auth/local', { identifier: identifier, password: password }, false); },
+  register: function(username, email, password){ return apiPost('/auth/local/register', { username: username, email: email, password: password }, false); },
+  myOrders: function(){ return apiGet('/orders/mine'); },
+  getBlogPosts: function(){ return apiGet('/blog-posts?populate=featuredImage&pagination%5BpageSize%5D=50&sort=publishedAt:desc'); },
+  getBlogPostBySlug: function(slug){ return apiGet('/blog-posts?populate=featuredImage&filters%5Bslug%5D%5B%24eq%5D=' + encodeURIComponent(slug)); },
+  blogImg: function(p){
+    var f = p && p.featuredImage;
+    var u = null;
+    if(f){
+      if(typeof f === 'string') u = f;
+      else u = f.url || (f.data && (f.data.url || (f.data.attributes && f.data.attributes.url))) || (f.attributes && f.attributes.url) || null;
+    }
+    if(!u) return window.FALLBACK_IMG || '';
+    return absUrl(u);
+  },
+  blogDate: function(p){
+    try { return new Date(p.publishedAt || p.createdAt).toLocaleDateString('bn-BD', {day:'numeric', month:'long', year:'numeric'}); }
+    catch(e){ return ''; }
+  },
+  blogCardHTML: function(p){
+    var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+    return '<div class="col-md-4"><article class="blog-card reveal visible"><img loading="lazy" src="' + esc(API.blogImg(p)) + '" alt="' + esc(p.title || '') + '"><div class="body"><small style="color:var(--muted)">' + esc(API.blogDate(p)) + '</small><h3 style="font-size:1.1rem;margin-top:6px">' + esc(p.title || '') + '</h3><p style="color:var(--muted)">' + esc(p.summary || '') + '</p><a href="blog-details.html?slug=' + encodeURIComponent(p.slug || '') + '" class="fw-bold" style="color:var(--maroon)">আরও পড়ুন <i class="fa-solid fa-arrow-right"></i></a></div></article></div>';
+  },
+  richtextToHTML: function(blocks){
+    var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    var inline = function(children){
+      return (children || []).map(function(n){
+        if(n.type === 'link') return '<a href="' + esc(n.url || '#') + '">' + inline(n.children) + '</a>';
+        var t = esc(n.text == null ? '' : n.text);
+        if(n.bold) t = '<strong>' + t + '</strong>';
+        if(n.italic) t = '<em>' + t + '</em>';
+        if(n.underline) t = '<u>' + t + '</u>';
+        if(n.strikethrough) t = '<del>' + t + '</del>';
+        if(n.code) t = '<code>' + t + '</code>';
+        return t;
+      }).join('');
+    };
+    if(typeof blocks === 'string'){
+      if(/<[a-z][\s\S]*>/i.test(blocks)) return blocks;
+      return blocks.split(/\n\s*\n/).filter(function(s){ return s.trim(); }).map(function(s){ return '<p>' + esc(s) + '</p>'; }).join('');
+    }
+    if(!Array.isArray(blocks)) return '';
+    return blocks.map(function(b){
+      if(!b || !b.type) return '';
+      if(b.type === 'paragraph') return '<p>' + inline(b.children) + '</p>';
+      if(b.type === 'heading') return '<h' + (b.level || 2) + '>' + inline(b.children) + '</h' + (b.level || 2) + '>';
+      if(b.type === 'quote') return '<blockquote>' + inline(b.children) + '</blockquote>';
+      if(b.type === 'code') return '<pre><code>' + inline(b.children) + '</code></pre>';
+      if(b.type === 'list'){
+        var tag = (b.format === 'ordered') ? 'ol' : 'ul';
+        var items = (b.children || []).map(function(li){ return '<li>' + inline(li.children) + '</li>'; }).join('');
+        return '<' + tag + '>' + items + '</' + tag + '>';
+      }
+      if(b.type === 'image'){
+        var im = b.image || {};
+        return '<p><img src="' + esc(absUrl(im.url || '')) + '" alt="' + esc(im.alternativeText || '') + '" class="img-fluid rounded-4"></p>';
+      }
+      return '';
+    }).join('');
+  }
+};
+
+function init(){
+  return Promise.all([
+    req('GET', '/products?pagination%5BpageSize%5D=100&populate=category,brandRef,images,variants', null, false),
+    req('GET', '/categories?pagination%5BpageSize%5D=50&sort=sortOrder:asc', null, false).catch(function(){ return null; }),
+    req('GET', '/site-setting', null, false).catch(function(){ return null; })
+  ]).then(function(res){
+    var prods = res[0];
+    if(!prods || !Array.isArray(prods.data)) throw new Error('no products');
+    window.SG_PRODUCTS = prods.data.map(mapProduct);
+    if(res[1] && Array.isArray(res[1].data) && res[1].data.length){
+      var cats = {};
+      res[1].data.forEach(function(c){ if(c.slug) cats[c.slug] = c.name; });
+      window.SG_CATEGORIES = cats;
+    }
+    if(res[2] && res[2].data) applySiteSetting(res[2].data);
+    API.online = true;
+    try { document.dispatchEvent(new CustomEvent('sg-api-ready')); } catch(e){}
+    if(window.SG_rerenderAll) window.SG_rerenderAll();
+    return true;
+  }).catch(function(){
+    API.online = false;
+    showOfflineBanner();
+    try { document.dispatchEvent(new CustomEvent('sg-api-offline')); } catch(e){}
+    return false;
+  });
+}
+API.ready = init();
+window.SG_API = API;
+})();
+'''
+w('assets/js/api.js', API_JS)
 
 # ---------- common.js ----------
 COMMON = r"""
@@ -310,28 +539,31 @@ window.SG = {
   get recent(){ return store('sg_recent', []); }, set recent(v){ save('sg_recent', v); },
   get orders(){ return store('sg_orders', []); }, set orders(v){ save('sg_orders', v); },
   get user(){ return store('sg_user', null); }, set user(v){ save('sg_user', v); },
-  get coupon(){ return store('sg_coupon', null); }, set coupon(v){ save('sg_coupon', v); }
+  get coupon(){ return store('sg_coupon', null); }, set coupon(v){ save('sg_coupon', v); },
+  get token(){ try{ return localStorage.getItem('sg_token'); }catch(e){ return null; } }, set token(v){ if(v) localStorage.setItem('sg_token', v); else localStorage.removeItem('sg_token'); }
 };
 window.getProduct = function(id){ return (window.SG_PRODUCTS||[]).find(function(p){ return p.id===Number(id); }); };
 window.stars = function(r){ var s=''; for(var i=1;i<=5;i++){ s += i<=Math.round(r)?'<i class="fa-solid fa-star"></i>':'<i class="fa-regular fa-star"></i>'; } return s; };
 window.discountPct = function(p){ return p.oldPrice && p.oldPrice>p.price ? Math.round((1-p.price/p.oldPrice)*100) : 0; };
+window.orderStatusBn = function(s){ var m={received:'অর্ডার গৃহীত হয়েছে',confirmed:'নিশ্চিত করা হয়েছে',processing:'প্রস্তুত করা হচ্ছে',shipped:'পাঠানো হয়েছে',delivered:'ডেলিভারি সম্পন্ন',cancelled:'বাতিল করা হয়েছে'}; return m[s]||s; };
 window.toast = function(msg){ var w=document.querySelector('.toast-wrap'); if(!w){ w=document.createElement('div'); w.className='toast-wrap'; document.body.appendChild(w); } var t=document.createElement('div'); t.className='toast-msg'; t.innerHTML=msg; w.appendChild(t); setTimeout(function(){ t.remove(); }, 3200); };
 window.cartCount = function(){ return SG.cart.reduce(function(a,c){ return a+c.qty; },0); };
-window.cartSubtotal = function(){ return SG.cart.reduce(function(a,c){ var p=getProduct(c.id); return a + (p?p.price*c.qty:0); },0); };
+window.unitPrice = function(p, item){ if(!p) return 0; var v=(item&&item.variant)?(window.SG_API?SG_API.variantPrice(p,item.variant):null):null; return (v!=null?v:p.price); };
+window.cartSubtotal = function(){ return SG.cart.reduce(function(a,c){ var p=getProduct(c.id); return a + unitPrice(p,c)*c.qty; },0); };
 window.updateBadges = function(){ document.querySelectorAll('[data-cart-count]').forEach(function(el){ el.textContent=bn(cartCount()); el.style.display=cartCount()?'grid':'none'; }); document.querySelectorAll('[data-wish-count]').forEach(function(el){ el.textContent=bn(SG.wish.length); el.style.display=SG.wish.length?'grid':'none'; }); };
-window.addToCart = function(id, qty, variant){ qty=qty||1; var cart=SG.cart; var key=variant||''; var ex=cart.find(function(c){ return c.id===Number(id) && (c.variant||'')===key; }); if(ex){ ex.qty+=qty; } else { cart.push({id:Number(id), qty:qty, variant:key}); } SG.cart=cart; updateBadges(); renderMiniCart(); toast('কার্টে যোগ হয়েছে'); openDrawer('mini'); };
+window.addToCart = function(id, qty, variant){ qty=qty||1; var p=getProduct(id); if(!p) return false; if(!variant && p.variants && p.variants.length){ variant=p.variants[0].type+': '+p.variants[0].options[0]; } if(!p.stock){ toast('দুঃখিত, পণ্যটি স্টকে নেই'); return false; } var vr=variant?(window.SG_API?SG_API.variantRow(p,variant):null):null; if(vr && (vr.stock||0)<=0){ toast('দুঃখিত, এই ভ্যারিয়েন্টটি স্টকে নেই'); return false; } var avail=vr?vr.stock:p.stock; var cart=SG.cart; var key=variant||''; var ex=cart.find(function(c){ return c.id===Number(id) && (c.variant||'')===key; }); if(((ex?ex.qty:0)+qty)>avail){ toast('স্টকে আছে মাত্র '+bn(avail)+'টি'); return false; } if(ex){ ex.qty+=qty; } else { cart.push({id:Number(id), qty:qty, variant:key}); } SG.cart=cart; updateBadges(); renderMiniCart(); toast('কার্টে যোগ হয়েছে'); openDrawer('mini'); return true; };
 window.toggleWish = function(id){ var w=SG.wish; var i=w.indexOf(Number(id)); if(i>=0){ w.splice(i,1); toast('পছন্দের তালিকা থেকে সরানো হয়েছে'); } else { w.push(Number(id)); toast('পছন্দের তালিকায় যোগ হয়েছে'); } SG.wish=w; updateBadges(); document.querySelectorAll('[data-wish-btn="'+id+'"]').forEach(function(b){ b.classList.toggle('active', SG.wish.includes(Number(id))); }); if(window.renderWishlistPage) renderWishlistPage(); };
 window.productCard = function(p){
   var pct=discountPct(p); var badge = pct? '<span class="badge-sale">-'+bn(pct)+'% ছাড়</span>' : (p.new?'<span class="badge-new">নতুন</span>':'');
   var best = p.bestSeller? '<span class="badge-best">সেরা বিক্রিত</span>':'';
   var wished = SG.wish.includes(p.id)?' active':'';
-  return '<article class="pcard reveal visible"><div class="pcard-img"><a href="product.html?id='+p.id+'"><img loading="lazy" src="'+p.images[0]+'" alt="'+p.name+'"><img loading="lazy" class="img2" src="'+(p.images[1]||p.images[0])+'" alt=""></a>'+badge+best+'<button class="wish-btn'+wished+'" data-wish-btn="'+p.id+'" onclick="toggleWish('+p.id+')" aria-label="পছন্দের তালিকায় যোগ করুন"><i class="fa-regular fa-heart"></i></button><button class="quick-btn" onclick="quickView('+p.id+')">দ্রুত দেখুন</button></div><div class="pcard-body"><span class="pcard-cat">'+p.categoryBn+' • '+p.brand+'</span><h3 class="pcard-name"><a href="product.html?id='+p.id+'">'+p.name+'</a></h3><div class="stars">'+stars(p.rating)+' <span style="color:var(--muted)">('+bn(p.reviewCount)+')</span></div><div style="margin-top:6px"><span class="price">'+fmt(p.price)+'</span>'+(p.oldPrice?'<span class="old-price">'+fmt(p.oldPrice)+'</span>':'')+'</div>'+(p.stock?'':'<div style="color:var(--red);font-size:.88rem">স্টক শেষ</div>')+'<div class="pcard-actions"><button class="btn btn-primary" '+(p.stock?'':'disabled')+' onclick="addToCart('+p.id+',1)"><i class="fa-solid fa-bag-shopping"></i>কার্টে যোগ করুন</button><a class="btn btn-outline" href="product.html?id='+p.id+'"><i class="fa-solid fa-eye"></i>বিস্তারিত</a></div></div></article>';
+  return '<article class="pcard reveal visible"><div class="pcard-img"><a href="product.html?id='+p.id+'"><img loading="lazy" src="'+p.images[0]+'" alt="'+p.name+'"><img loading="lazy" class="img2" src="'+(p.images[1]||p.images[0])+'" alt=""></a>'+badge+best+'<button class="wish-btn'+wished+'" data-wish-btn="'+p.id+'" onclick="toggleWish('+p.id+')" aria-label="পছন্দের তালিকায় যোগ করুন"><i class="fa-regular fa-heart"></i></button><button class="quick-btn" onclick="quickView('+p.id+')">দ্রুত দেখুন</button></div><div class="pcard-body"><span class="pcard-cat">'+p.categoryBn+' • '+p.brand+'</span><h3 class="pcard-name"><a href="product.html?id='+p.id+'">'+p.name+'</a></h3><div class="stars">'+(p.rating?stars(p.rating)+' <span style="color:var(--muted)">('+bn(p.reviewCount)+')</span>':'<span style="color:var(--muted)">মতামত নেই</span>')+'</div><div style="margin-top:6px"><span class="price">'+fmt(p.price)+'</span>'+(p.oldPrice?'<span class="old-price">'+fmt(p.oldPrice)+'</span>':'')+'</div>'+(p.stock?'':'<div style="color:var(--red);font-size:.88rem">স্টক শেষ</div>')+'<div class="pcard-actions"><button class="btn btn-primary" '+(p.stock?'':'disabled')+' onclick="addToCart('+p.id+',1)"><i class="fa-solid fa-bag-shopping"></i>কার্টে যোগ করুন</button><a class="btn btn-outline" href="product.html?id='+p.id+'"><i class="fa-solid fa-eye"></i>বিস্তারিত</a></div></div></article>';
 };
-window.quickView = function(id){ var p=getProduct(id); if(!p) return; var m=document.getElementById('quickModal'); if(!m) return; document.getElementById('qvImg').src=p.images[0]; document.getElementById('qvImg').alt=p.name; document.getElementById('qvName').textContent=p.name; document.getElementById('qvPrice').innerHTML='<span class="price">'+fmt(p.price)+'</span>'+(p.oldPrice?'<span class="old-price">'+fmt(p.oldPrice)+'</span>':''); document.getElementById('qvDesc').textContent=p.short; document.getElementById('qvStars').innerHTML=stars(p.rating)+' ('+bn(p.reviewCount)+'টি মতামত)'; window._qvQty=1; var qv=document.getElementById('qvQtyVal'); if(qv) qv.textContent=bn(1); document.getElementById('qvAdd').onclick=function(){ addToCart(p.id, window._qvQty||1); }; document.getElementById('qvGo').href='product.html?id='+p.id; new bootstrap.Modal(m).show(); };
+window.quickView = function(id){ var p=getProduct(id); if(!p) return; var m=document.getElementById('quickModal'); if(!m) return; document.getElementById('qvImg').src=p.images[0]; document.getElementById('qvImg').alt=p.name; document.getElementById('qvName').textContent=p.name; document.getElementById('qvPrice').innerHTML='<span class="price">'+fmt(p.price)+'</span>'+(p.oldPrice?'<span class="old-price">'+fmt(p.oldPrice)+'</span>':''); document.getElementById('qvDesc').textContent=p.short; document.getElementById('qvStars').innerHTML=p.rating?stars(p.rating)+' ('+bn(p.reviewCount)+'টি মতামত)':'মতামত নেই'; window._qvQty=1; var qv=document.getElementById('qvQtyVal'); if(qv) qv.textContent=bn(1); document.getElementById('qvAdd').onclick=function(){ addToCart(p.id, window._qvQty||1); }; document.getElementById('qvGo').href='product.html?id='+p.id; new bootstrap.Modal(m).show(); };
 window.qvChQty=function(d){ window._qvQty=Math.max(1,Math.min(10,(window._qvQty||1)+d)); var q=document.getElementById('qvQtyVal'); if(q) q.textContent=bn(window._qvQty); };
 window.openDrawer = function(which){ document.getElementById('overlay').classList.add('show'); document.getElementById(which==='mini'?'miniCart':which).classList.add('open'); };
 window.closeDrawers = function(){ document.querySelectorAll('.drawer').forEach(function(d){ d.classList.remove('open'); }); var o=document.getElementById('overlay'); if(o) o.classList.remove('show'); };
-window.renderMiniCart = function(){ var box=document.getElementById('miniItems'); if(!box) return; var cart=SG.cart; if(!cart.length){ box.innerHTML='<div class="empty"><div class="ic"><i class="fa-solid fa-bag-shopping"></i></div><p>আপনার শপিং ব্যাগ খালি।</p><a class="btn btn-primary btn-sm" href="shop.html">কেনাকাটা শুরু করুন</a></div>'; } else { box.innerHTML=cart.map(function(c){ var p=getProduct(c.id); if(!p) return ''; return '<div class="mini-item"><img src="'+p.images[0]+'" alt="'+p.name+'"><div style="flex:1"><strong>'+p.name+'</strong>'+(c.variant?'<div style="font-size:.85rem;color:var(--muted)">'+c.variant+'</div>':'')+'<div>'+bn(c.qty)+' × '+fmt(p.price)+'</div></div><button class="btn btn-sm btn-outline" onclick="removeFromCart('+p.id+',\''+(c.variant||'').replace(/'/g,'')+'\')" aria-label="সরান"><i class="fa-solid fa-xmark"></i></button></div>'; }).join(''); } var st=document.getElementById('miniSubtotal'); if(st) st.textContent=fmt(cartSubtotal()); };
+window.renderMiniCart = function(){ var box=document.getElementById('miniItems'); if(!box) return; var cart=SG.cart; if(!cart.length){ box.innerHTML='<div class="empty"><div class="ic"><i class="fa-solid fa-bag-shopping"></i></div><p>আপনার শপিং ব্যাগ খালি।</p><a class="btn btn-primary btn-sm" href="shop.html">কেনাকাটা শুরু করুন</a></div>'; } else { box.innerHTML=cart.map(function(c){ var p=getProduct(c.id); if(!p) return ''; return '<div class="mini-item"><img src="'+p.images[0]+'" alt="'+p.name+'"><div style="flex:1"><strong>'+p.name+'</strong>'+(c.variant?'<div style="font-size:.85rem;color:var(--muted)">'+c.variant+'</div>':'')+'<div>'+bn(c.qty)+' × '+fmt(unitPrice(p,c))+'</div></div><button class="btn btn-sm btn-outline" onclick="removeFromCart('+p.id+',\''+(c.variant||'').replace(/'/g,'')+'\')" aria-label="সরান"><i class="fa-solid fa-xmark"></i></button></div>'; }).join(''); } var st=document.getElementById('miniSubtotal'); if(st) st.textContent=fmt(cartSubtotal()); };
 window.removeFromCart = function(id, variant){ SG.cart=SG.cart.filter(function(c){ return !(c.id===Number(id) && (c.variant||'')===(variant||'')); }); updateBadges(); renderMiniCart(); if(window.renderCartPage) renderCartPage(); toast('পণ্যটি সরানো হয়েছে'); };
 window.addRecent = function(id){ var r=SG.recent.filter(function(x){ return x!==Number(id); }); r.unshift(Number(id)); SG.recent=r.slice(0,8); };
 
@@ -342,7 +574,7 @@ function headerHTML(){
   return '<div class="announce">'+(c.announcement||'')+'</div>'
   +'<header class="site-header" id="siteHeader"><div class="container"><div class="d-flex align-items-center gap-3 py-2 flex-wrap">'
   +'<button class="header-icon d-lg-none" onclick="openDrawer(\'mobileNav\')" aria-label="মেনু"><i class="fa-solid fa-bars"></i></button>'
-  +'<a class="brand" href="index.html"><img class="logo-img" src="assets/images/logo-header.jpg" alt="সিগনোরা — SIGNORA" width="1000" height="512"></a>'
+  +'<a class="brand" href="index.html"><img class="logo-img" src="assets/images/logo-header.jpg" alt="সিগনোরা শপ — SIGNORA SHOP" width="1000" height="512"></a>'
   +'<div class="search-box flex-grow-1 d-none d-md-block"><form action="search.html" method="get" onsubmit="return true"><input id="hdrSearch" name="q" type="search" placeholder="পণ্য খুঁজুন… যেমন: সিরাম, লিপস্টিক" autocomplete="off"><button type="submit" aria-label="খুঁজুন"><i class="fa-solid fa-magnifying-glass"></i></button></form><div class="search-suggest" id="hdrSuggest"></div></div>'
   +'<div class="d-flex align-items-center gap-2 ms-auto">'
   +'<a class="header-icon" href="'+(user?'track-order.html':'login.html')+'" aria-label="আমার অ্যাকাউন্ট" title="আমার অ্যাকাউন্ট"><i class="fa-regular fa-user"></i></a>'
@@ -358,12 +590,12 @@ function headerHTML(){
 function footerHTML(){
   var c=CFG, ct=c.contact||{};
   return '<footer class="site-footer"><div class="container py-5"><div class="row g-4">'
-  +'<div class="col-md-4"><a href="index.html"><img class="footer-logo" src="assets/images/logo-signora.jpg" alt="সিগনোরা — SIGNORA" width="1200" height="800"></a><p class="mt-3" style="color:#D8C6BF">'+(c.taglineBn||'')+' — মানসম্মত প্রসাধনী, সহজ অনলাইন কেনাকাটা এবং সারা দেশে ক্যাশ অন ডেলিভারি।</p><p><i class="fa-solid fa-phone"></i> '+ct.phone+'<br><i class="fa-solid fa-envelope"></i> '+ct.email+'<br><i class="fa-solid fa-location-dot"></i> '+ct.address+'</p><div class="d-flex gap-2 mt-2"><a class="social-icon" href="'+(ct.facebook||'#')+'" aria-label="ফেসবুক"><i class="fa-brands fa-facebook-f"></i></a><a class="social-icon" href="'+(ct.instagram||'#')+'" aria-label="ইনস্টাগ্রাম"><i class="fa-brands fa-instagram"></i></a><a class="social-icon" href="'+(ct.youtube||'#')+'" aria-label="ইউটিউব"><i class="fa-brands fa-youtube"></i></a></div></div>'
+  +'<div class="col-md-4"><a href="index.html"><img class="footer-logo" src="assets/images/logo-signora.jpg" alt="সিগনোরা শপ — SIGNORA SHOP" width="1200" height="800"></a><p class="mt-3" style="color:#D8C6BF">'+(c.taglineBn||'')+' — মানসম্মত প্রসাধনী, সহজ অনলাইন কেনাকাটা এবং সারা দেশে ক্যাশ অন ডেলিভারি।</p><p><i class="fa-solid fa-phone"></i> '+ct.phone+'<br><i class="fa-solid fa-envelope"></i> '+ct.email+'<br><i class="fa-solid fa-location-dot"></i> '+ct.address+'</p><div class="d-flex gap-2 mt-2"><a class="social-icon" href="'+(ct.facebook||'#')+'" aria-label="ফেসবুক"><i class="fa-brands fa-facebook-f"></i></a><a class="social-icon" href="'+(ct.instagram||'#')+'" aria-label="ইনস্টাগ্রাম"><i class="fa-brands fa-instagram"></i></a><a class="social-icon" href="'+(ct.youtube||'#')+'" aria-label="ইউটিউব"><i class="fa-brands fa-youtube"></i></a></div></div>'
   +'<div class="col-6 col-md-2"><h5>দ্রুত লিংক</h5><a class="d-block py-1" href="index.html">হোম</a><a class="d-block py-1" href="shop.html">সকল পণ্য</a><a class="d-block py-1" href="blog.html">বিউটি ব্লগ</a><a class="d-block py-1" href="about.html">আমাদের সম্পর্কে</a><a class="d-block py-1" href="contact.html">যোগাযোগ</a></div>'
   +'<div class="col-6 col-md-2"><h5>কেনাকাটা</h5><a class="d-block py-1" href="category.html?cat=skincare">ত্বকের যত্ন</a><a class="d-block py-1" href="category.html?cat=makeup">মেকআপ</a><a class="d-block py-1" href="category.html?cat=haircare">চুলের যত্ন</a><a class="d-block py-1" href="category.html?cat=perfume">পারফিউম</a><a class="d-block py-1" href="track-order.html">অর্ডার ট্র্যাক করুন</a></div>'
   +'<div class="col-6 col-md-2"><h5>গ্রাহক সেবা</h5><a class="d-block py-1" href="faq.html">সচরাচর জিজ্ঞাসা</a><a class="d-block py-1" href="shipping-return.html">ডেলিভারি ও রিটার্ন</a><a class="d-block py-1" href="privacy-policy.html">গোপনীয়তা নীতি</a><a class="d-block py-1" href="terms-conditions.html">শর্তাবলি</a><a class="d-block py-1" href="track-order.html">অর্ডার ট্র্যাক করুন</a></div>'
   +'<div class="col-md-2"><h5>নিউজলেটার</h5><p style="color:#D8C6BF;font-size:.92rem">নতুন পণ্য ও ছাড়ের খবর পেতে সাবস্ক্রাইব করুন।</p><form onsubmit="newsletterSubmit(event,this)"><input class="form-control mb-2" type="email" required placeholder="আপনার ইমেইল"><button class="btn btn-rose w-100 btn-sm">সাবস্ক্রাইব করুন</button></form></div>'
-  +'</div><hr style="border-color:#4a3530"><div class="d-flex flex-wrap justify-content-between gap-2 small"><span>© '+bn(new Date().getFullYear())+' '+(c.brandNameBn||'সিগনোরা')+' — সর্বস্বত্ব সংরক্ষিত।</span><span>'+(c.demo&&c.demo.note||'')+'</span><span>পেমেন্ট: ক্যাশ অন ডেলিভারি • বিকাশ • নগদ • রকেট</span></div></div></footer>'
+  +'</div><hr style="border-color:#4a3530"><div class="d-flex flex-wrap justify-content-between gap-2 small"><span>© '+bn(new Date().getFullYear())+' '+(c.brandNameBn||'সিগনোরা শপ')+' — সর্বস্বত্ব সংরক্ষিত।</span><span>'+(c.demo&&c.demo.note||'')+'</span><span>পেমেন্ট: ক্যাশ অন ডেলিভারি — পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।</span></div></div></footer>'
   +'<div class="overlay" id="overlay" onclick="closeDrawers()"></div>'
   +'<aside class="drawer" id="miniCart" aria-label="শপিং ব্যাগ"><div class="drawer-head"><h3 class="m-0" style="font-size:1.15rem">শপিং ব্যাগ</h3><button class="btn btn-outline btn-sm" onclick="closeDrawers()"><i class="fa-solid fa-xmark"></i> বন্ধ করুন</button></div><div class="drawer-body" id="miniItems"></div><div class="drawer-foot"><div class="d-flex justify-content-between mb-3"><strong>মোট:</strong><strong id="miniSubtotal">৳০</strong></div><a class="btn btn-primary w-100 mb-2" href="checkout.html">অর্ডার সম্পন্ন করুন</a><a class="btn btn-outline w-100" href="cart.html">কার্ট দেখুন</a></div></aside>'
   +'<aside class="drawer drawer-left" id="mobileNav" aria-label="মোবাইল মেনু"><div class="drawer-head"><h3 class="m-0" style="font-size:1.15rem">মেনু</h3><button class="btn btn-outline btn-sm" onclick="closeDrawers()" aria-label="বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button></div><div class="drawer-body"><a class="d-block py-2 fw-bold" href="index.html">হোম</a><a class="d-block py-2 fw-bold" href="shop.html">সকল পণ্য</a>'+Object.keys(window.SG_CATEGORIES||{}).map(function(k){ return '<a class="d-block py-2" href="category.html?cat='+k+'">'+window.SG_CATEGORIES[k]+'</a>'; }).join('')+'<hr><a class="d-block py-2" href="wishlist.html">পছন্দের তালিকা</a><a class="d-block py-2" href="'+(SG.user?'track-order.html':'login.html')+'">'+(SG.user?'আমার অর্ডার':'লগইন')+'</a><a class="d-block py-2" href="track-order.html">অর্ডার ট্র্যাক করুন</a><a class="d-block py-2" href="blog.html">ব্লগ</a><a class="d-block py-2" href="faq.html">সচরাচর জিজ্ঞাসা</a><a class="d-block py-2" href="contact.html">যোগাযোগ</a></div></aside>'
@@ -372,11 +604,31 @@ function footerHTML(){
   +'<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:\'smooth\'})" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>'
   +'<nav class="bottom-nav" aria-label="নিচের মেনু"><a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i><span>হোম</span></a><a href="shop.html" data-nav="shop"><i class="fa-solid fa-store"></i><span>শপ</span></a><a href="search.html" data-nav="search"><i class="fa-solid fa-magnifying-glass"></i><span>খুঁজুন</span></a><a href="wishlist.html" data-nav="wish"><i class="fa-regular fa-heart"></i><span>পছন্দ</span><span class="count-badge" data-wish-count style="display:none">০</span></a><a href="cart.html" data-nav="bag"><i class="fa-solid fa-bag-shopping"></i><span>ব্যাগ</span><span class="count-badge" data-cart-count style="display:none">০</span></a></nav>';
 }
-window.newsletterSubmit = function(e, f){ e.preventDefault(); toast('ধন্যবাদ! সাবস্ক্রাইব সম্পন্ন হয়েছে।'); f.reset(); };
+window.newsletterSubmit = function(e, f){ e.preventDefault(); var em=f.querySelector('input[type=email]'); var email=em?em.value.trim():''; if(!email){ toast('সঠিক ইমেইল ঠিকানা দিন'); return; } if(!window.SG_API){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return; } SG_API.ready.then(function(ok){ if(!ok){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return null; } return SG_API.subscribe(email); }).then(function(res){ if(!res) return; toast(res.data && res.data.alreadySubscribed ? 'এই ইমেইলটি আগেই সাবস্ক্রাইব করা আছে।' : 'ধন্যবাদ! সাবস্ক্রাইব সম্পন্ন হয়েছে।'); f.reset(); }).catch(function(err){ toast(err && err.message ? err.message : 'সাবস্ক্রাইব করা যায়নি — আবার চেষ্টা করুন।'); }); };
+window.SG_logout = function(){ SG.token=null; SG.user=null; toast('লগআউট সম্পন্ন হয়েছে'); location.href='index.html'; };
+window.SG_bindHeaderSearch = function(){
+  var inp=document.getElementById('hdrSearch'); var sug=document.getElementById('hdrSuggest');
+  if(inp && sug){ inp.addEventListener('input', function(){ var q=inp.value.trim(); if(q.length<2){ sug.style.display='none'; return; } var res=(window.SG_PRODUCTS||[]).filter(function(p){ return p.name.includes(q) || p.categoryBn.includes(q) || p.brand.includes(q); }).slice(0,6); if(!res.length){ sug.innerHTML='<div style="padding:12px;color:var(--muted)">কোনো পণ্য পাওয়া যায়নি</div>'; } else { sug.innerHTML=res.map(function(p){ return '<a href="product.html?id='+p.id+'"><img src="'+p.images[0]+'" alt=""><span>'+p.name+'<br><small style="color:var(--muted)">'+fmt(p.price)+'</small></span></a>'; }).join('')+'<a href="search.html?q='+encodeURIComponent(q)+'" style="justify-content:center;font-weight:700">সব ফলাফল দেখুন <i class="fa-solid fa-arrow-right"></i></a>'; } sug.style.display='block'; }); document.addEventListener('click', function(e){ if(!sug.contains(e.target) && e.target!==inp) sug.style.display='none'; }); }
+};
+window.SG_rerenderAll = function(){
+  var h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
+  var f=document.getElementById('site-footer'); if(f) f.innerHTML=footerHTML();
+  SG_bindHeaderSearch(); updateBadges(); renderMiniCart();
+  if(window.renderHomeGrids) renderHomeGrids();
+  if(window.renderShop) renderShop();
+  if(window.rebuildCatList) rebuildCatList();
+  if(window.renderCartPage) renderCartPage();
+  if(window.renderWishlistPage) renderWishlistPage();
+  if(window.renderProductDetail) renderProductDetail();
+  if(window.updateSummary) updateSummary();
+};
+document.addEventListener('sg-api-ready', function(){ SG_rerenderAll(); });
+document.addEventListener('sg-api-offline', function(){ if(window.SG_API) SG_API.showOfflineBanner(); });
 document.addEventListener('DOMContentLoaded', function(){
   var h=document.getElementById('site-header'); if(h) h.innerHTML=headerHTML();
   var f=document.getElementById('site-footer'); if(f) f.innerHTML=footerHTML();
   updateBadges(); renderMiniCart();
+  if(window.SG_API){ if(SG_API.online===false) SG_API.showOfflineBanner(); else if(SG_API.online===true) SG_rerenderAll(); }
   var hdr=document.getElementById('siteHeader');
   window.addEventListener('scroll', function(){ if(hdr) hdr.classList.toggle('scrolled', window.scrollY>10); var b=document.getElementById('backTop'); if(b) b.style.display=window.scrollY>400?'block':'none'; });
   // active nav
@@ -384,9 +636,7 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('.main-nav .nav-link').forEach(function(a){ if(a.getAttribute('href')===here) a.classList.add('active'); });
   var navMap={'index.html':'home','shop.html':'shop','category.html':'shop','product.html':'shop','search.html':'search','wishlist.html':'wish','cart.html':'bag','checkout.html':'bag'};
   var navKey=navMap[here]; if(navKey){ document.querySelectorAll('.bottom-nav a').forEach(function(a){ if(a.getAttribute('data-nav')===navKey) a.classList.add('active'); }); }
-  // search autocomplete
-  var inp=document.getElementById('hdrSearch'); var sug=document.getElementById('hdrSuggest');
-  if(inp && sug){ inp.addEventListener('input', function(){ var q=inp.value.trim(); if(q.length<2){ sug.style.display='none'; return; } var res=(window.SG_PRODUCTS||[]).filter(function(p){ return p.name.includes(q) || p.categoryBn.includes(q) || p.brand.includes(q); }).slice(0,6); if(!res.length){ sug.innerHTML='<div style="padding:12px;color:var(--muted)">কোনো পণ্য পাওয়া যায়নি</div>'; } else { sug.innerHTML=res.map(function(p){ return '<a href="product.html?id='+p.id+'"><img src="'+p.images[0]+'" alt=""><span>'+p.name+'<br><small style="color:var(--muted)">'+fmt(p.price)+'</small></span></a>'; }).join('')+'<a href="search.html?q='+encodeURIComponent(q)+'" style="justify-content:center;font-weight:700">সব ফলাফল দেখুন <i class="fa-solid fa-arrow-right"></i></a>'; } sug.style.display='block'; }); document.addEventListener('click', function(e){ if(!sug.contains(e.target) && e.target!==inp) sug.style.display='none'; }); }
+  SG_bindHeaderSearch();
   // reveal on scroll
   var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); } }); }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
@@ -399,7 +649,7 @@ print("common done")
 # ---------- page JS ----------
 w('assets/js/app.js', r"""
 /* Homepage rendering */
-document.addEventListener('DOMContentLoaded', function(){
+window.renderHomeGrids=function(){
   var P = window.SG_PRODUCTS||[];
   function grid(el, list){ var n=document.getElementById(el); if(n) n.innerHTML=list.map(function(p){ return '<div class="col-6 col-md-4 col-lg-3">'+productCard(p)+'</div>'; }).join(''); }
   grid('bestGrid', P.filter(function(p){return p.bestSeller;}).slice(0,8));
@@ -411,8 +661,9 @@ document.addEventListener('DOMContentLoaded', function(){
     cg.innerHTML=Object.keys(SG_CATEGORIES).map(function(k){ var ps=P.filter(function(p){return p.category===k;}); return '<div class="col-6 col-md-4 col-lg-3"><a class="cat-card d-block" href="category.html?cat='+k+'"><img loading="lazy" src="'+(ps[0]?ps[0].images[0]:FALLBACK_IMG)+'" alt="'+SG_CATEGORIES[k]+'"><h3>'+SG_CATEGORIES[k]+'</h3><p>'+bn(ps.length)+'টি পণ্য</p></a></div>'; }).join(''); }
   var rg=document.getElementById('recentGrid');
   if(rg && SG.recent.length){ rg.innerHTML=SG.recent.map(function(id){ var p=getProduct(id); return p?'<div class="col-6 col-md-3">'+productCard(p)+'</div>':''; }).join(''); document.getElementById('recentSec').style.display='block'; }
-  if(window.Swiper && document.querySelector('.heroSwiper')){ new Swiper('.heroSwiper',{loop:true,autoplay:{delay:5000},pagination:{el:'.swiper-pagination',clickable:true}}); }
-});
+  if(window.Swiper && document.querySelector('.heroSwiper') && !window._swiperInit){ window._swiperInit=true; new Swiper('.heroSwiper',{loop:true,autoplay:{delay:5000},pagination:{el:'.swiper-pagination',clickable:true}}); }
+};
+document.addEventListener('DOMContentLoaded', function(){ renderHomeGrids(); });
 """)
 w('assets/js/shop.js', r"""
 /* Shop / category / search shared filtering */
@@ -432,7 +683,7 @@ function filtered(){
   list=list.filter(function(p){ return p.price>=SG_STATE.min && p.price<=SG_STATE.max; });
   if(SG_STATE.sort==='low') list.sort(function(a,b){ return a.price-b.price; });
   if(SG_STATE.sort==='high') list.sort(function(a,b){ return b.price-a.price; });
-  if(SG_STATE.sort==='rating') list.sort(function(a,b){ return b.rating-a.rating; });
+  if(SG_STATE.sort==='rating') list.sort(function(a,b){ return (b.rating||0)-(a.rating||0); });
   if(SG_STATE.sort==='newest') list.sort(function(a,b){ return (b.new?1:0)-(a.new?1:0) || b.id-a.id; });
   if(SG_STATE.sort==='popular') list.sort(function(a,b){ return b.reviewCount-a.reviewCount; });
   return list;
@@ -447,6 +698,7 @@ function renderShop(){
   var more=document.getElementById('loadMore'); if(more) more.style.display = (SG_STATE.page*SG_STATE.per < total)?'inline-block':'none';
   var chips=document.getElementById('activeChips'); if(chips){ var c=[]; if(SG_STATE.cat) c.push(['ক্যাটাগরি: '+SG_CATEGORIES[SG_STATE.cat],'cat']); if(SG_STATE.brand) c.push(['ব্র্যান্ড: '+SG_STATE.brand,'brand']); if(SG_STATE.skin) c.push([SG_STATE.skin,'skin']); if(SG_STATE.concern) c.push([SG_STATE.concern,'concern']); if(SG_STATE.discount) c.push(['ছাড় আছে','discount']); if(SG_STATE.q) c.push(['খোঁজা: '+SG_STATE.q,'q']); chips.innerHTML=c.map(function(x){ return '<span class="chip">'+x[0]+'<button onclick="clearOne(\''+x[1]+'\')" aria-label="মুছুন" aria-label="সরান"><i class="fa-solid fa-xmark"></i></button></span>'; }).join(''); }
 }
+window.rebuildCatList=function(){ var sb=document.getElementById('catList'); if(!sb) return; sb.innerHTML=Object.keys(SG_CATEGORIES).map(function(k){ var n=SG_PRODUCTS.filter(function(p){return p.category===k;}).length; return '<label><input type="radio" name="catf" data-filter="cat" value="'+k+'" '+(SG_STATE.cat===k?'checked':'')+'> '+SG_CATEGORIES[k]+' <span style="color:var(--muted)">('+bn(n)+')</span></label>'; }).join('')+'<label><input type="radio" name="catf" data-filter="cat" value="" '+(SG_STATE.cat?'':'checked')+'> সব ক্যাটাগরি</label>'; sb.querySelectorAll('input').forEach(function(el){ el.addEventListener('change', function(){ SG_STATE.cat=el.value; SG_STATE.page=1; renderShop(); }); }); };
 window.clearOne=function(k){ if(k==='cat') SG_STATE.cat=''; if(k==='brand') SG_STATE.brand=''; if(k==='skin') SG_STATE.skin=''; if(k==='concern') SG_STATE.concern=''; if(k==='discount') SG_STATE.discount=false; if(k==='q') SG_STATE.q=''; SG_STATE.page=1; syncFilterUI(); renderShop(); };
 window.clearFilters=function(){ SG_STATE.brand='';SG_STATE.skin='';SG_STATE.concern='';SG_STATE.discount=false;SG_STATE.rating=0;SG_STATE.avail='';SG_STATE.min=0;SG_STATE.max=2500;SG_STATE.page=1; syncFilterUI(); renderShop(); toast('সব ফিল্টার মুছে ফেলা হয়েছে'); };
 function syncFilterUI(){ ['brand','skin','concern','avail','rating'].forEach(function(k){ var els=document.querySelectorAll('[data-filter="'+k+'"]'); els.forEach(function(el){ if(el.type==='checkbox') el.checked = (k==='discount')? SG_STATE.discount : false; else el.checked = (SG_STATE[k]==el.value && el.value!==''); if(el.tagName==='SELECT') el.value=SG_STATE[k]||''; }); }); var mn=document.getElementById('minPrice'); if(mn) mn.value=SG_STATE.min; var mx=document.getElementById('maxPrice'); if(mx) mx.value=SG_STATE.max; var s=document.getElementById('sortSel'); if(s) s.value=SG_STATE.sort; var dc=document.getElementById('discountChk'); if(dc) dc.checked=SG_STATE.discount; var tpR=document.getElementById('tpRange'); if(tpR) tpR.value=SG_STATE.max; var tpMn=document.getElementById('tpMin'); if(tpMn) tpMn.value=SG_STATE.min; var tpMx=document.getElementById('tpMax'); if(tpMx) tpMx.value=SG_STATE.max; var tpL=document.getElementById('tpLabel'); if(tpL) tpL.textContent='সর্বোচ্চ '+fmt(SG_STATE.max); }
@@ -462,26 +714,28 @@ document.addEventListener('DOMContentLoaded', function(){
   var tpR=document.getElementById('tpRange'), tpMn=document.getElementById('tpMin'), tpMx=document.getElementById('tpMax'), tpA=document.getElementById('tpApply');
   if(tpR) tpR.addEventListener('input', function(){ SG_STATE.max=Number(tpR.value)||2500; if(tpMx) tpMx.value=SG_STATE.max; var l=document.getElementById('tpLabel'); if(l) l.textContent='সর্বোচ্চ '+fmt(SG_STATE.max); SG_STATE.page=1; renderShop(); });
   if(tpA) tpA.addEventListener('click', function(){ SG_STATE.min=Number(tpMn&&tpMn.value)||0; SG_STATE.max=Number(tpMx&&tpMx.value)||2500; if(SG_STATE.max<SG_STATE.min){ var t=SG_STATE.min; SG_STATE.min=SG_STATE.max; SG_STATE.max=t; } SG_STATE.page=1; syncFilterUI(); renderShop(); });
-  // category sidebar counts
-  var sb=document.getElementById('catList'); if(sb){ sb.innerHTML=Object.keys(SG_CATEGORIES).map(function(k){ var n=SG_PRODUCTS.filter(function(p){return p.category===k;}).length; return '<label><input type="radio" name="catf" data-filter="cat" value="'+k+'" '+(SG_STATE.cat===k?'checked':'')+'> '+SG_CATEGORIES[k]+' <span style="color:var(--muted)">('+bn(n)+')</span></label>'; }).join('')+'<label><input type="radio" name="catf" data-filter="cat" value="" '+(SG_STATE.cat?'':'checked')+'> সব ক্যাটাগরি</label>'; sb.querySelectorAll('input').forEach(function(el){ el.addEventListener('change', function(){ SG_STATE.cat=el.value; SG_STATE.page=1; renderShop(); }); }); }
+  rebuildCatList();
   var title=document.getElementById('shopTitle'); if(title && SG_STATE.cat) title.textContent=SG_CATEGORIES[SG_STATE.cat];
   var qEl=document.getElementById('searchKeyword'); if(qEl && SG_STATE.q) qEl.textContent='“'+SG_STATE.q+'”';
   syncFilterUI(); renderShop();
 });
 """)
 w('assets/js/product.js', r"""
-/* Product detail */
+
+/* Product detail — catalogue data from the Strapi API (via window.SG_PRODUCTS);
+   approved reviews are loaded from the API; new reviews are submitted to the API
+   and appear only after moderation. Prices/stock come from the server. */
 var CUR=null, SEL={variant:'', qty:1};
-document.addEventListener('DOMContentLoaded', function(){
-  var id=new URLSearchParams(location.search).get('id')||'1'; CUR=getProduct(id)||SG_PRODUCTS[0];
+window.renderProductDetail=function(){
+  var id=new URLSearchParams(location.search).get('id')||'1';
+  CUR=getProduct(id)||window.SG_PRODUCTS[0];
+  if(!CUR) return;
   addRecent(CUR.id);
   document.getElementById('pName').textContent=CUR.name;
   document.getElementById('pCat').textContent=CUR.categoryBn+' • '+CUR.brand;
-  document.getElementById('pStars').innerHTML=stars(CUR.rating)+' '+bn(CUR.rating)+' ('+bn(CUR.reviewCount)+'টি মতামত)';
+  document.getElementById('pStars').innerHTML=CUR.rating?stars(CUR.rating)+' '+bn(CUR.rating)+' ('+bn(CUR.reviewCount)+'টি মতামত)':'মতামত নেই';
   document.getElementById('pSku').textContent='এসকেইউ: '+CUR.sku;
-  document.getElementById('pPrice').innerHTML='<span class="price" style="font-size:1.6rem">'+fmt(CUR.price)+'</span>'+(CUR.oldPrice?'<span class="old-price">'+fmt(CUR.oldPrice)+'</span> <span class="badge-sale" style="position:static">-'+bn(discountPct(CUR))+'% ছাড়</span>':'');
   document.getElementById('pShort').textContent=CUR.short;
-  document.getElementById('pStock').innerHTML=CUR.stock?'<span style="color:var(--green);font-weight:700"><i class="fa-solid fa-circle-check"></i> স্টকে আছে</span>':'<span style="color:var(--red);font-weight:700"><i class="fa-solid fa-circle-xmark"></i> স্টক শেষ</span>';
   document.getElementById('pDesc').textContent=CUR.full;
   document.getElementById('pIng').textContent=CUR.ingredients;
   document.getElementById('pHow').textContent=CUR.howTo;
@@ -492,69 +746,172 @@ document.addEventListener('DOMContentLoaded', function(){
   var vb=document.getElementById('variantBox');
   if(CUR.variants && CUR.variants.length){ var v=CUR.variants[0]; SEL.variant=v.type+': '+v.options[0];
     vb.innerHTML='<label class="form-label">'+v.type+' নির্বাচন করুন</label><div class="d-flex gap-2 flex-wrap">'+v.options.map(function(o,i){ return '<button type="button" class="size-pill'+(i===0?' active':'')+'" onclick="pickVariant(this,\''+v.type+': '+o+'\')">'+o+'</button>'; }).join('')+'</div>'; }
-  else { vb.innerHTML='<p style="color:var(--muted)">এই পণ্যের কোনো ভিন্ন শেড/সাইজ নেই।</p>'; }
-  document.getElementById('wishBtn').classList.toggle('active', SG.wish.includes(CUR.id));
-  document.getElementById('wishBtn').onclick=function(){ toggleWish(CUR.id); this.classList.toggle('active', SG.wish.includes(CUR.id)); };
+  else { SEL.variant=''; vb.innerHTML='<p style="color:var(--muted)">এই পণ্যের কোনো ভিন্ন শেড/সাইজ নেই।</p>'; }
+  document.getElementById('selVariant').textContent=SEL.variant?('নির্বাচিত: '+SEL.variant):'';
+  var wb=document.getElementById('wishBtn');
+  wb.classList.toggle('active', SG.wish.includes(CUR.id));
+  wb.onclick=function(){ toggleWish(CUR.id); this.classList.toggle('active', SG.wish.includes(CUR.id)); };
   document.getElementById('addBtn').onclick=function(){ if(!CUR.stock){ toast('দুঃখিত, পণ্যটি স্টকে নেই'); return; } addToCart(CUR.id, SEL.qty, SEL.variant); };
   document.getElementById('buyBtn').onclick=function(){ if(!CUR.stock){ toast('দুঃখিত, পণ্যটি স্টকে নেই'); return; } addToCartSilent(CUR.id, SEL.qty, SEL.variant); location.href='checkout.html'; };
   var rel=document.getElementById('relGrid'); if(rel) rel.innerHTML=SG_PRODUCTS.filter(function(p){ return p.category===CUR.category && p.id!==CUR.id; }).slice(0,4).map(function(p){ return '<div class="col-6 col-md-3">'+productCard(p)+'</div>'; }).join('') || SG_PRODUCTS.filter(function(p){return p.id!==CUR.id;}).slice(0,4).map(function(p){ return '<div class="col-6 col-md-3">'+productCard(p)+'</div>'; }).join('');
   var fbt=document.getElementById('fbtGrid'); if(fbt) fbt.innerHTML=SG_PRODUCTS.filter(function(p){ return p.id!==CUR.id; }).slice(0,3).map(function(p){ return '<div class="col-6 col-md-4">'+productCard(p)+'</div>'; }).join('');
-  renderReviews();
-});
-window.addToCartSilent=function(id,qty,variant){ var cart=SG.cart; var ex=cart.find(function(c){ return c.id===Number(id)&&(c.variant||'')===(variant||''); }); if(ex) ex.qty+=qty; else cart.push({id:Number(id),qty:qty,variant:variant||''}); SG.cart=cart; updateBadges(); renderMiniCart(); };
-window.setMain=function(el,i){ window._mi=i; document.getElementById('pMain').src=CUR.images[i]; document.querySelectorAll('.thumb').forEach(function(t){ t.classList.remove('active'); }); el.classList.add('active'); };
-window.pickVariant=function(el,v){ SEL.variant=v; document.querySelectorAll('#variantBox .size-pill').forEach(function(b){ b.classList.remove('active'); }); el.classList.add('active'); document.getElementById('selVariant').textContent='নির্বাচিত: '+v; };
-window.chQty=function(d){ SEL.qty=Math.max(1, Math.min(10, SEL.qty+d)); document.getElementById('qtyVal').textContent=bn(SEL.qty); };
-function renderReviews(){
-  var box=document.getElementById('reviewList'); if(!box) return;
-  var saved=JSON.parse(localStorage.getItem('sg_reviews_'+CUR.id)||'[]');
-  var demo=[{n:'তানিয়া আহমেদ',r:5,t:'খুব ভালো পণ্য, প্যাকেজিংও সুন্দর। ডেলিভারি দ্রুত পেয়েছি।'},{n:'নুসরাত জাহান',r:4,t:'দাম অনুযায়ী মান ভালো। নিয়মিত ব্যবহার করছি।'}];
-  var all=demo.concat(saved);
-  box.innerHTML=all.map(function(r){ return '<div class="border rounded p-3 mb-2"><div class="stars">'+stars(r.r)+'</div><strong>'+r.n+'</strong><p class="mb-0">'+r.t+'</p></div>'; }).join('');
+  updatePriceStock();
+  loadReviews();
+};
+function updatePriceStock(){
+  if(!CUR) return;
+  var vr=SEL.variant?(window.SG_API?SG_API.variantRow(CUR,SEL.variant):null):null;
+  var price=vr?vr.price:CUR.price;
+  document.getElementById('pPrice').innerHTML='<span class="price" style="font-size:1.6rem">'+fmt(price)+'</span>'+(CUR.oldPrice?'<span class="old-price">'+fmt(CUR.oldPrice)+'</span> <span class="badge-sale" style="position:static">-'+bn(discountPct(CUR))+'% ছাড়</span>':'');
+  var inStock=!!CUR.stock && (vr?((vr.stock||0)>0):true);
+  document.getElementById('pStock').innerHTML=inStock?'<span style="color:var(--green);font-weight:700"><i class="fa-solid fa-circle-check"></i> স্টকে আছে</span>':'<span style="color:var(--red);font-weight:700"><i class="fa-solid fa-circle-xmark"></i> স্টক শেষ</span>';
+  var ab=document.getElementById('addBtn'); if(ab) ab.disabled=!inStock;
+  var bb=document.getElementById('buyBtn'); if(bb) bb.disabled=!inStock;
 }
-window.submitReview=function(e){ e.preventDefault(); var n=document.getElementById('rvName').value.trim(), t=document.getElementById('rvText').value.trim(); if(!n||!t){ toast('নাম ও মতামত লিখুন'); return; } var saved=JSON.parse(localStorage.getItem('sg_reviews_'+CUR.id)||'[]'); saved.unshift({n:n,r:5,t:t}); localStorage.setItem('sg_reviews_'+CUR.id, JSON.stringify(saved)); renderReviews(); toast('ধন্যবাদ! আপনার মতামত সংরক্ষিত হয়েছে।'); e.target.reset(); };
+function loadReviews(){
+  var box=document.getElementById('reviewList'); if(!box || !CUR) return;
+  box.innerHTML='<p style="color:var(--muted)">মতামত লোড হচ্ছে…</p>';
+  if(!window.SG_API){ box.innerHTML='<p style="color:var(--muted)">সার্ভারের সাথে সংযোগ নেই — মতামত দেখা যাচ্ছে না।</p>'; return; }
+  SG_API.ready.then(function(ok){
+    if(!ok){ box.innerHTML='<p style="color:var(--muted)">সার্ভারের সাথে সংযোগ নেই — মতামত দেখা যাচ্ছে না।</p>'; return null; }
+    return SG_API.getReviews(CUR.slug);
+  }).then(function(res){
+    if(!res) return;
+    var list=res.data||[];
+    if(!list.length){ box.innerHTML='<p style="color:var(--muted)">এখনো কোনো মতামত নেই। প্রথম মতামত দিন!</p>'; return; }
+    box.innerHTML=list.map(function(r){
+      return '<div class="border rounded p-3 mb-2"><div class="stars">'+stars(r.rating||5)+'</div><strong>'+(r.authorName||'গ্রাহক')+'</strong>'+(r.title?'<div>'+r.title+'</div>':'')+'<p class="mb-0">'+(r.comment||'')+'</p></div>';
+    }).join('');
+  }).catch(function(){
+    box.innerHTML='<p style="color:var(--muted)">মতামত লোড করা যায়নি — পরে আবার চেষ্টা করুন।</p>';
+  });
+}
+window.addToCartSilent=function(id,qty,variant){ var p=getProduct(id); if(p && !variant && p.variants && p.variants.length){ variant=p.variants[0].type+': '+p.variants[0].options[0]; } var cart=SG.cart; var ex=cart.find(function(c){ return c.id===Number(id)&&(c.variant||'')===(variant||''); }); if(ex) ex.qty+=qty; else cart.push({id:Number(id),qty:qty,variant:variant||''}); SG.cart=cart; updateBadges(); renderMiniCart(); };
+window.setMain=function(el,i){ window._mi=i; document.getElementById('pMain').src=CUR.images[i]; document.querySelectorAll('.thumb').forEach(function(t){ t.classList.remove('active'); }); el.classList.add('active'); };
+window.pickVariant=function(el,v){ SEL.variant=v; document.querySelectorAll('#variantBox .size-pill').forEach(function(b){ b.classList.remove('active'); }); el.classList.add('active'); document.getElementById('selVariant').textContent='নির্বাচিত: '+v; updatePriceStock(); };
+window.chQty=function(d){ SEL.qty=Math.max(1, Math.min(10, SEL.qty+d)); document.getElementById('qtyVal').textContent=bn(SEL.qty); };
+window.submitReview=function(e){
+  e.preventDefault();
+  var f=e.target;
+  var nm=document.getElementById('rvName').value.trim(), t=document.getElementById('rvText').value.trim();
+  var rt=document.getElementById('rvRating').value, em=document.getElementById('rvEmail').value.trim();
+  if(!nm||!t){ toast('নাম ও মতামত লিখুন'); return; }
+  if(!CUR || !CUR.documentId){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return; }
+  var payload={ product: CUR.documentId, authorName: nm, rating: Number(rt)||5, comment: t };
+  if(em) payload.reviewerEmail=em;
+  if(!window.SG_API){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return; }
+  SG_API.ready.then(function(ok){
+    if(!ok){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return null; }
+    return SG_API.submitReview(payload);
+  }).then(function(res){
+    if(!res) return;
+    toast('ধন্যবাদ! আপনার মতামত যাচাইয়ের পর প্রকাশ করা হবে।');
+    f.reset(); loadReviews();
+  }).catch(function(err){ toast(err && err.message ? err.message : 'মতামত জমা হয়নি — আবার চেষ্টা করুন।'); });
+};
+document.addEventListener('DOMContentLoaded', function(){ renderProductDetail(); });
+
+
 """)
 w('assets/js/cart.js', r"""
-/* Cart page */
-function totals(){ var sub=cartSubtotal(); var cp=SG.coupon; var disc=0; if(cp){ var c=(window.SIGNORA_CONFIG.coupons||{})[cp]; if(c) disc = c.type==='percent'? Math.round(sub*c.value/100) : Math.min(c.value, sub); } return {sub:sub, disc:disc}; }
+
+/* Cart page — discounts come ONLY from the server (coupon validated via API);
+   delivery charges come from the site settings loaded from the API. */
+function totals(){ var sub=cartSubtotal(); var disc=(SG.coupon && typeof SG.coupon==='object') ? (SG.coupon.discount||0) : 0; return {sub:sub, disc:disc}; }
 window.renderCartPage=function(){
   var box=document.getElementById('cartItems'); if(!box) return;
   var cart=SG.cart;
   if(!cart.length){ box.innerHTML='<div class="empty"><div class="ic"><i class="fa-solid fa-bag-shopping"></i></div><h3>আপনার কার্ট খালি</h3><p>পছন্দের পণ্য যোগ করে কেনাকাটা শুরু করুন।</p><a class="btn btn-primary" href="shop.html">কেনাকাটা করুন</a></div>'; }
-  else { box.innerHTML=cart.map(function(c){ var p=getProduct(c.id); if(!p) return ''; return '<div class="row align-items-center border-bottom py-3"><div class="col-3 col-md-2"><img src="'+p.images[0]+'" class="rounded w-100" style="height:80px;object-fit:cover" alt="'+p.name+'"></div><div class="col-9 col-md-4"><a href="product.html?id='+p.id+'"><strong>'+p.name+'</strong></a>'+(c.variant?'<div style="font-size:.88rem;color:var(--muted)">'+c.variant+'</div>':'')+'<div>'+fmt(p.price)+'</div></div><div class="col-6 col-md-3 mt-2 mt-md-0"><span class="qty"><button onclick="chCartQty('+p.id+',\''+(c.variant||'').replace(/\'/g,'')+'\',-1)" aria-label="কমিয়ে দিন"><i class="fa-solid fa-minus"></i></button><input value="'+bn(c.qty)+'" readonly><button onclick="chCartQty('+p.id+',\''+(c.variant||'').replace(/\'/g,'')+'\',1)" aria-label="বাড়িয়ে দিন"><i class="fa-solid fa-plus"></i></button></span></div><div class="col-4 col-md-2 mt-2 mt-md-0"><strong>'+fmt(p.price*c.qty)+'</strong></div><div class="col-2 col-md-1 text-end"><button class="btn btn-sm btn-outline" onclick="removeFromCart('+p.id+',\''+(c.variant||'').replace(/\'/g,'')+'\')" aria-label="সরান"><i class="fa-solid fa-xmark"></i></button></div></div>'; }).join(''); }
+  else { box.innerHTML=cart.map(function(c){ var p=getProduct(c.id); if(!p) return ''; return '<div class="row align-items-center border-bottom py-3"><div class="col-3 col-md-2"><img src="'+p.images[0]+'" class="rounded w-100" style="height:80px;object-fit:cover" alt="'+p.name+'"></div><div class="col-9 col-md-4"><a href="product.html?id='+p.id+'"><strong>'+p.name+'</strong></a>'+(c.variant?'<div style="font-size:.88rem;color:var(--muted)">'+c.variant+'</div>':'')+'<div>'+fmt(unitPrice(p,c))+'</div></div><div class="col-6 col-md-3 mt-2 mt-md-0"><span class="qty"><button onclick="chCartQty('+p.id+',\''+(c.variant||'').replace(/\'/g,'')+'\',-1)" aria-label="কমিয়ে দিন"><i class="fa-solid fa-minus"></i></button><input value="'+bn(c.qty)+'" readonly><button onclick="chCartQty('+p.id+',\''+(c.variant||'').replace(/\'/g,'')+'\',1)" aria-label="বাড়িয়ে দিন"><i class="fa-solid fa-plus"></i></button></span></div><div class="col-4 col-md-2 mt-2 mt-md-0"><strong>'+fmt(unitPrice(p,c)*c.qty)+'</strong></div><div class="col-2 col-md-1 text-end"><button class="btn btn-sm btn-outline" onclick="removeFromCart('+p.id+',\''+(c.variant||'').replace(/\'/g,'')+'\')" aria-label="সরান"><i class="fa-solid fa-xmark"></i></button></div></div>'; }).join(''); }
   var t=totals(); var ship=0;
   var area=document.querySelector('input[name="shipArea"]:checked'); if(area && cart.length){ ship = area.value==='inside'? SIGNORA_CONFIG.delivery.insideDhaka : SIGNORA_CONFIG.delivery.outsideDhaka; if(t.sub-t.disc >= SIGNORA_CONFIG.delivery.freeAbove) ship=0; }
   document.getElementById('ctSub').textContent=fmt(t.sub);
   document.getElementById('ctDisc').textContent='− '+fmt(t.disc);
   document.getElementById('ctShip').textContent=cart.length? fmt(ship) : fmt(0);
   document.getElementById('ctTotal').textContent=fmt(t.sub - t.disc + (cart.length?ship:0));
-  var cp=document.getElementById('couponMsg'); if(cp && SG.coupon) cp.textContent='কুপন প্রযোজ্য: '+SG.coupon;
+  var cp=document.getElementById('couponMsg'); if(cp && SG.coupon && SG.coupon.code) cp.textContent='কুপন প্রযোজ্য: '+SG.coupon.code+' (− '+fmt(SG.coupon.discount||0)+')';
 };
 window.chCartQty=function(id,variant,d){ var cart=SG.cart; var it=cart.find(function(c){ return c.id===Number(id)&&(c.variant||'')===(variant||''); }); if(!it) return; it.qty+=d; if(it.qty<1) it.qty=1; if(it.qty>10) it.qty=10; SG.cart=cart; updateBadges(); renderMiniCart(); renderCartPage(); };
-window.applyCoupon=function(e){ e.preventDefault(); var code=document.getElementById('couponInput').value.trim().toUpperCase(); var c=(SIGNORA_CONFIG.coupons||{})[code]; var m=document.getElementById('couponMsg'); if(!c){ m.textContent='দুঃখিত, কুপন কোডটি সঠিক নয়।'; m.style.color='var(--red)'; return; } SG.coupon=code; m.textContent='কুপন প্রযোজ্য হয়েছে: '+c.label; m.style.color='var(--green)'; renderCartPage(); toast('কুপন প্রযোজ্য হয়েছে'); };
+window.applyCoupon=function(e){
+  e.preventDefault();
+  var code=document.getElementById('couponInput').value.trim().toUpperCase();
+  var m=document.getElementById('couponMsg');
+  if(!code){ SG.coupon=null; m.textContent='কুপন মুছে ফেলা হয়েছে।'; m.style.color='var(--muted)'; renderCartPage(); return; }
+  m.textContent='যাচাই করা হচ্ছে…'; m.style.color='var(--muted)';
+  if(!window.SG_API){ m.textContent='সার্ভারের সাথে সংযোগ নেই — কুপন যাচাই করা যাচ্ছে না।'; m.style.color='var(--red)'; return; }
+  SG_API.ready.then(function(ok){
+    if(!ok){ m.textContent='সার্ভারের সাথে সংযোগ নেই — কুপন যাচাই করা যাচ্ছে না।'; m.style.color='var(--red)'; return null; }
+    return SG_API.validateCoupon(code, cartSubtotal());
+  }).then(function(res){
+    if(!res) return;
+    if(res.valid){ SG.coupon={ code: code, discount: res.discount||0 }; m.textContent='কুপন প্রযোজ্য হয়েছে: '+code+' (− '+fmt(res.discount||0)+')'; m.style.color='var(--green)'; toast('কুপন প্রযোজ্য হয়েছে'); }
+    else { SG.coupon=null; m.textContent=res.message || 'দুঃখিত, কুপন কোডটি সঠিক নয়।'; m.style.color='var(--red)'; }
+    renderCartPage();
+  }).catch(function(err){
+    SG.coupon=null;
+    m.textContent=(err && err.message) || 'কুপন যাচাই করা যায়নি — আবার চেষ্টা করুন।'; m.style.color='var(--red)';
+    renderCartPage();
+  });
+};
 document.addEventListener('DOMContentLoaded', function(){ renderCartPage(); document.querySelectorAll('input[name="shipArea"]').forEach(function(el){ el.addEventListener('change', renderCartPage); }); });
+
+
 """)
 w('assets/js/checkout.js', r"""
-/* Checkout */
+
+/* Checkout — real orders via the local Strapi backend. COD ONLY.
+   Order maths (discount, delivery, total) comes from the server response.
+   If the backend is down, checkout is BLOCKED — no demo order is ever made. */
 document.addEventListener('DOMContentLoaded', function(){
-  var box=document.getElementById('orderItems'); if(!box) return;
-  if(!SG.cart.length){ box.innerHTML='<p style="color:var(--muted)">কার্ট খালি — প্রথমে পণ্য যোগ করুন। <a href="shop.html">শপে যান</a></p>'; }
-  else { box.innerHTML=SG.cart.map(function(c){ var p=getProduct(c.id); return p?'<div class="d-flex justify-content-between py-1"><span>'+p.name+' × '+bn(c.qty)+'</span><span>'+fmt(p.price*c.qty)+'</span></div>':''; }).join(''); }
+  renderCheckoutItems();
   updateSummary();
   document.querySelectorAll('input[name="delivery"]').forEach(function(el){ el.addEventListener('change', updateSummary); });
-  document.querySelectorAll('input[name="payment"]').forEach(function(el){ el.addEventListener('change', function(){ document.querySelectorAll('.pay-fields').forEach(function(f){ f.style.display='none'; }); var f=document.getElementById('pay-'+el.value); if(f) f.style.display='block'; }); });
+  if(window.SG_API){
+    SG_API.ready.then(function(ok){
+      if(!ok){
+        var b=document.getElementById('coSubmit'); if(b) b.disabled=true;
+        showCoError('সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — এখন অর্ডার করা যাবে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।');
+      } else { updateSummary(); renderCheckoutItems(); }
+    });
+  }
 });
+function renderCheckoutItems(){
+  var box=document.getElementById('orderItems'); if(!box) return;
+  if(!SG.cart.length){ box.innerHTML='<p style="color:var(--muted)">কার্ট খালি — প্রথমে পণ্য যোগ করুন। <a href="shop.html">শপে যান</a></p>'; }
+  else { box.innerHTML=SG.cart.map(function(c){ var p=getProduct(c.id); return p?'<div class="d-flex justify-content-between py-1"><span>'+p.name+' × '+bn(c.qty)+'</span><span>'+fmt(unitPrice(p,c)*c.qty)+'</span></div>':''; }).join(''); }
+}
 function updateSummary(){
-  var sub=cartSubtotal(); var cp=SG.coupon; var disc=0; if(cp){ var c=(SIGNORA_CONFIG.coupons||{})[cp]; if(c) disc=c.type==='percent'?Math.round(sub*c.value/100):Math.min(c.value,sub); }
-  var area=document.querySelector('input[name="delivery"]:checked'); var ship=0; if(area){ ship=area.value==='inside'?SIGNORA_CONFIG.delivery.insideDhaka:SIGNORA_CONFIG.delivery.outsideDhaka; if(sub-disc>=SIGNORA_CONFIG.delivery.freeAbove) ship=0; }
-  document.getElementById('coSub').textContent=fmt(sub); document.getElementById('coDisc').textContent='− '+fmt(disc); document.getElementById('coShip').textContent=fmt(ship); document.getElementById('coTotal').textContent=fmt(sub-disc+ship);
+  var sub=cartSubtotal();
+  var disc=(SG.coupon && typeof SG.coupon==='object') ? (SG.coupon.discount||0) : 0;
+  var area=document.querySelector('input[name="delivery"]:checked'); var ship=0;
+  if(area){ ship=area.value==='inside'?SIGNORA_CONFIG.delivery.insideDhaka:SIGNORA_CONFIG.delivery.outsideDhaka; if(sub-disc>=SIGNORA_CONFIG.delivery.freeAbove) ship=0; }
+  document.getElementById('coSub').textContent=fmt(sub);
+  document.getElementById('coDisc').textContent='− '+fmt(disc);
+  document.getElementById('coShip').textContent=fmt(ship);
+  document.getElementById('coTotal').textContent=fmt(sub-disc+ship);
   window._coTotal=sub-disc+ship; window._coShip=ship; window._coDisc=disc;
+}
+function showCoError(msg){ var e=document.getElementById('coError'); if(e){ e.textContent=msg; e.style.display='block'; } }
+function bnToEn(s){ return String(s||'').replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); }
+function getIdemKey(){
+  try{
+    var k=sessionStorage.getItem('sg_idem_key');
+    if(!k){ k=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('idem-'+Date.now()+'-'+Math.floor(Math.random()*1e9)); sessionStorage.setItem('sg_idem_key',k); }
+    return k;
+  }catch(e){ return 'idem-'+Date.now(); }
 }
 function err(id,msg){ var e=document.getElementById(id); if(e){ e.textContent=msg; } }
 window.submitOrder=function(e){
   e.preventDefault();
-  if(!SG.cart.length){ toast('কার্ট খালি — প্রথমে পণ্য যোগ করুন'); return; }
-  var name=document.getElementById('fName').value.trim(), mob=document.getElementById('fMobile').value.trim().replace(/[^0-9]/g,''), addr=document.getElementById('fAddress').value.trim(), div=document.getElementById('fDivision').value, dist=document.getElementById('fDistrict').value.trim(), thana=document.getElementById('fThana').value.trim();
+  var btn=document.getElementById('coSubmit'); if(btn) btn.disabled=true;
+  showCoError('');
+  var coErr=document.getElementById('coError'); if(coErr) coErr.style.display='none';
+  if(!SG.cart.length){ toast('কার্ট খালি — প্রথমে পণ্য যোগ করুন'); if(btn) btn.disabled=false; return; }
+  var name=document.getElementById('fName').value.trim();
+  var mob=bnToEn(document.getElementById('fMobile').value.trim()).replace(/[^0-9]/g,'');
+  var addr=document.getElementById('fAddress').value.trim(), div=document.getElementById('fDivision').value;
+  var dist=document.getElementById('fDistrict').value.trim(), thana=document.getElementById('fThana').value.trim();
+  var email=document.getElementById('fEmail').value.trim();
   var ok=true;
   err('eName',''); err('eMobile',''); err('eAddress',''); err('eDistrict',''); err('eThana','');
   if(name.length<3){ err('eName','সঠিক পূর্ণ নাম লিখুন'); ok=false; }
@@ -562,28 +919,122 @@ window.submitOrder=function(e){
   if(addr.length<5){ err('eAddress','বিস্তারিত ঠিকানা লিখুন'); ok=false; }
   if(!dist){ err('eDistrict','জেলা লিখুন'); ok=false; }
   if(!thana){ err('eThana','এলাকা / থানা লিখুন'); ok=false; }
-  var pay=document.querySelector('input[name="payment"]:checked').value;
-  if(pay!=='cod'){ var pf=document.querySelector('#pay-'+pay+' input'); if(pf && !/^01[3-9]\d{8}$/.test(pf.value.trim().replace(/[^0-9]/g,''))){ toast('পেমেন্টের জন্য সঠিক মোবাইল নম্বর দিন'); ok=false; } }
-  if(!ok){ toast('অনুগ্রহ করে লাল চিহ্নিত ঘরগুলো ঠিক করুন'); return; }
-  var now=new Date(); var oid='SG-'+now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
-  var order={id:oid, date:now.toISOString(), name:name, mobile:mob, email:document.getElementById('fEmail').value.trim(), address:addr+', '+thana+', '+dist+', '+div, delivery:document.querySelector('input[name="delivery"]:checked').value, payment:pay, items:SG.cart, subtotal:cartSubtotal(), discount:window._coDisc||0, shipping:window._coShip||0, total:window._coTotal||cartSubtotal(), status:'received'};
-  var orders=SG.orders; orders.unshift(order); SG.orders=orders;
-  SG.cart=[]; SG.coupon=null; updateBadges(); renderMiniCart();
-  localStorage.setItem('sg_last_order', oid);
-  location.href='order-success.html?id='+oid;
+  if(!ok){ toast('অনুগ্রহ করে লাল চিহ্নিত ঘরগুলো ঠিক করুন'); if(btn) btn.disabled=false; return; }
+  if(!window.SG_API){ showCoError('সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — এখন অর্ডার করা যাবে না।'); if(btn) btn.disabled=false; return; }
+  SG_API.ready.then(function(online){
+    if(!online){
+      showCoError('সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — এখন অর্ডার করা যাবে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।');
+      toast('সার্ভারের সাথে সংযোগ নেই — অর্ডার করা যায়নি');
+      if(btn) btn.disabled=false; return null;
+    }
+    var items=SG.cart.map(function(c){
+      var p=getProduct(c.id);
+      var it={ slug: p.slug, quantity: c.qty };
+      var v=c.variant || ((p.variants && p.variants.length) ? p.variants[0].type+': '+p.variants[0].options[0] : '');
+      if(v) it.variant=v;
+      return it;
+    });
+    var zone=document.querySelector('input[name="delivery"]:checked').value==='inside' ? 'inside_dhaka' : 'outside_dhaka';
+    var payload={ customerName: name, mobile: mob, address: addr+', '+thana+', '+dist+', '+div,
+      division: div, district: dist, area: thana, deliveryZone: zone,
+      items: items, paymentMethod: 'cash_on_delivery', idempotencyKey: getIdemKey() };
+    if(email) payload.email=email;
+    if(SG.coupon && SG.coupon.code) payload.couponCode=SG.coupon.code;
+    return SG_API.createOrder(payload);
+  }).then(function(res){
+    if(!res) return;
+    var d=res.data;
+    var order={ id: d.orderNumber, date: d.createdAt||new Date().toISOString(), name: d.customerName,
+      mobile: d.mobile, email: email, address: d.address,
+      delivery: d.deliveryZone==='inside_dhaka'?'inside':'outside', payment: 'cod',
+      items: SG.cart.slice(), subtotal: d.subtotal, discount: d.discount,
+      shipping: d.deliveryCharge, total: d.total, status: d.status||'received' };
+    var orders=SG.orders; orders.unshift(order); SG.orders=orders;
+    SG.cart=[]; SG.coupon=null;
+    try{ sessionStorage.removeItem('sg_idem_key'); }catch(e2){}
+    localStorage.setItem('sg_last_order', d.orderNumber);
+    updateBadges(); renderMiniCart();
+    location.href='order-success.html?id='+encodeURIComponent(d.orderNumber);
+  }).catch(function(er){
+    var msg=(er && er.message) ? er.message : 'অর্ডার পাঠানো যায়নি — আবার চেষ্টা করুন।';
+    showCoError(msg);
+    toast(msg);
+    if(btn) btn.disabled=false;
+  });
 };
+
+
 """)
 w('assets/js/account.js', r"""
-/* Demo account */
-function demoLogin(e){ e.preventDefault(); var em=document.getElementById('lEmail').value.trim(), pw=document.getElementById('lPass').value; if(!em.includes('@')||pw.length<4){ toast('সঠিক ইমেইল ও পাসওয়ার্ড দিন'); return; } SG.user={name:em.split('@')[0], email:em}; toast('স্বাগতম! লগইন সম্পন্ন হয়েছে (ডেমো)'); location.href='index.html'; }
-function demoRegister(e){ e.preventDefault(); var n=document.getElementById('rName').value.trim(), em=document.getElementById('rEmail').value.trim(), pw=document.getElementById('rPass').value; if(n.length<3||!em.includes('@')||pw.length<4){ toast('সব ঘর সঠিকভাবে পূরণ করুন'); return; } SG.user={name:n, email:em}; toast('অ্যাকাউন্ট তৈরি হয়েছে (ডেমো)'); location.href='index.html'; }
-document.addEventListener('DOMContentLoaded', function(){});
+
+/* Real auth via the local Strapi backend. JWT is stored as sg_token.
+   The old demo login (any email + 4-char password) no longer works. */
+function realLogin(e){
+  e.preventDefault();
+  var em=document.getElementById('lEmail').value.trim(), pw=document.getElementById('lPass').value;
+  if(!em.includes('@')||pw.length<6){ toast('সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন'); return; }
+  if(!window.SG_API){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return; }
+  SG_API.login(em, pw).then(function(res){
+    SG.token=res.jwt; SG.user=res.user;
+    toast('স্বাগতম! লগইন সম্পন্ন হয়েছে');
+    location.href='index.html';
+  }).catch(function(err){ toast(err && err.message ? err.message : 'লগইন হয়নি — ইমেইল ও পাসওয়ার্ড যাচাই করুন'); });
+}
+function realRegister(e){
+  e.preventDefault();
+  var nm=document.getElementById('rName').value.trim(), em=document.getElementById('rEmail').value.trim(), pw=document.getElementById('rPass').value;
+  if(nm.length<3||!em.includes('@')||pw.length<6){ toast('সব ঘর সঠিকভাবে পূরণ করুন — পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে'); return; }
+  if(!window.SG_API){ toast('সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।'); return; }
+  SG_API.register(em, em, pw).then(function(res){
+    SG.token=res.jwt; SG.user=res.user;
+    toast('অ্যাকাউন্ট তৈরি হয়েছে — স্বাগতম!');
+    location.href='index.html';
+  }).catch(function(err){ toast(err && err.message ? err.message : 'অ্যাকাউন্ট তৈরি হয়নি — আবার চেষ্টা করুন'); });
+}
+window.renderMyOrders=function(){
+  var boxes=[document.getElementById('myOrders'), document.getElementById('myOrdersBox')].filter(Boolean);
+  if(!boxes.length) return;
+  if(!SG.token || !SG.user){
+    boxes.forEach(function(b){
+      if(b.id==='myOrdersBox'){ b.style.display='none'; }
+      else { b.innerHTML='<div class="filter-box"><p class="mb-2">লগইন করলে আপনার আগের অর্ডারগুলো এখানে দেখা যাবে।</p><a class="btn btn-outline btn-sm" href="login.html">লগইন করুন</a></div>'; }
+    });
+    return;
+  }
+  boxes.forEach(function(b){ if(b.id==='myOrdersBox') b.style.display='block'; });
+  if(!window.SG_API) return;
+  SG_API.myOrders().then(function(res){
+    var list=(res && res.data) || [];
+    var html='<div class="filter-box"><div class="d-flex justify-content-between align-items-center"><h3 style="font-size:1.15rem">আমার অর্ডার</h3><button class="btn btn-outline btn-sm" onclick="SG_logout()">লগআউট</button></div>';
+    if(!list.length){ html+='<p style="color:var(--muted)">এখনো কোনো অর্ডার নেই।</p>'; }
+    else {
+      html+=list.map(function(o){
+        return '<div class="d-flex justify-content-between flex-wrap gap-2 py-2 border-bottom"><span><strong>'+o.orderNumber+'</strong><br><small style="color:var(--muted)">'+orderStatusBn(o.status)+' • '+fmt(o.total)+'</small></span><a class="btn btn-outline btn-sm" href="track-order.html?id='+encodeURIComponent(o.orderNumber)+'">বিস্তারিত</a></div>';
+      }).join('');
+    }
+    html+='</div>';
+    boxes.forEach(function(b){ b.innerHTML=html; });
+  }).catch(function(){
+    boxes.forEach(function(b){ b.innerHTML='<div class="filter-box"><p style="color:var(--muted)">অর্ডারের তালিকা লোড করা যায়নি — সার্ভারের সাথে সংযোগ যাচাই করুন।</p></div>'; });
+  });
+};
+document.addEventListener('DOMContentLoaded', function(){
+  renderMyOrders();
+  var li=document.getElementById('loggedInBox');
+  if(li && SG.user){
+    li.style.display='block';
+    var em=document.getElementById('liEmail'); if(em) em.textContent=SG.user.email||SG.user.username||'';
+    var fb=document.getElementById('loginFormBox'); if(fb) fb.style.display='none';
+  }
+});
+
+
 """)
 print("page js done")
 
 # ---------- HTML ----------
 HEAD = """<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} | সিগনোরা — SIGNORA</title><meta name="description" content="{desc}">
+<title>{title} | সিগনোরা শপ — SIGNORA SHOP</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
@@ -593,14 +1044,15 @@ HEAD = """<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name=
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/common.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/products.js"></script><script src="assets/js/api.js"></script><script src="assets/js/common.js"></script>
 {extra}
 </body></html>"""
 def page(name, title, desc, body, extra=""):
     w(name, HEAD.format(title=title, desc=desc, body=body, extra=extra))
 def H(img): return f"https://images.unsplash.com/photo-{img}?auto=format&fit=crop&w=1200&q=80"
-def blog_card(i, t, d):
-    return f'''<div class="col-md-4"><article class="blog-card reveal"><img loading="lazy" src="{H(POOL[(i*3)%len(POOL)])}" alt="{t}"><div class="body"><small style="color:var(--muted)">{d}</small><h3 style="font-size:1.1rem;margin-top:6px">{t}</h3><a href="blog-details.html" class="fw-bold" style="color:var(--maroon)">আরও পড়ুন <i class="fa-solid fa-arrow-right"></i></a></div></article></div>'''
+def blog_card(i, t, d, s=''):
+    link = f'blog-details.html?slug={s}' if s else 'blog-details.html'
+    return f'''<div class="col-md-4"><article class="blog-card reveal"><img loading="lazy" src="{H(POOL[(i*3)%len(POOL)])}" alt="{t}"><div class="body"><small style="color:var(--muted)">{d}</small><h3 style="font-size:1.1rem;margin-top:6px">{t}</h3><a href="{link}" class="fw-bold" style="color:var(--maroon)">আরও পড়ুন <i class="fa-solid fa-arrow-right"></i></a></div></article></div>'''
 
 # INDEX
 index_body = f"""
@@ -608,8 +1060,8 @@ index_body = f"""
 <div class="col-lg-6"><p class="eyebrow text-start"><i class="fa-solid fa-sparkles"></i> প্রিমিয়াম বিউটি কেয়ার</p><h1>আপনার রূপের যত্নে<br><span>সেরা প্রসাধনী,</span><br>এখন এক ঠিকানায়</h1>
 <p class="lead" style="color:var(--muted)">ত্বকের যত্ন, মেকআপ, চুলের যত্ন ও পারফিউম — মানসম্মত পণ্য, সহজ অর্ডার এবং সারা দেশে ক্যাশ অন ডেলিভারি।</p>
 <div class="d-flex gap-2 flex-wrap"><a class="btn btn-primary" href="shop.html">এখনই কেনাকাটা করুন</a><a class="btn btn-outline" href="shop.html?filter=sale">বিশেষ ছাড় দেখুন</a></div>
-<div class="d-flex gap-4 mt-4"><div><strong style="font-size:1.3rem">৩৬+</strong><br><small style="color:var(--muted)">মানসম্মত পণ্য</small></div><div><strong style="font-size:1.3rem">৪.৮ <i class="fa-solid fa-star" style="color:#E8A93D;font-size:1rem"></i></strong><br><small style="color:var(--muted)">গ্রাহক রেটিং</small></div><div><strong style="font-size:1.3rem">৬৪ জেলা</strong><br><small style="color:var(--muted)">ডেলিভারি</small></div></div></div>
-<div class="col-lg-6 position-relative"><img class="hero-img" src="{H('1596462502278-27bfdc403348')}" alt="সিগনোরা প্রিমিয়াম প্রসাধনী পণ্য"><div class="hero-card"><img src="{H('1620916566398-39f1143ab7be')}" alt="ভিটামিন সি সিরাম"><div><strong>ভিটামিন সি সিরাম</strong><br><span style="color:var(--maroon);font-weight:700">৳৮৯০</span> <del style="color:var(--muted)">৳১,১৫০</del></div><a class="btn btn-primary btn-sm ms-2" href="product.html?id=2">কিনুন</a></div></div>
+<div class="d-flex gap-4 mt-4"><div><strong style="font-size:1.3rem">৩৬+</strong><br><small style="color:var(--muted)">মানসম্মত পণ্য</small></div><div><strong style="font-size:1.3rem">ক্যাশ অন ডেলিভারি</strong><br><small style="color:var(--muted)">সারা দেশে</small></div><div><strong style="font-size:1.3rem">৬৪ জেলা</strong><br><small style="color:var(--muted)">ডেলিভারি</small></div></div></div>
+<div class="col-lg-6 position-relative"><img class="hero-img" src="{H('1596462502278-27bfdc403348')}" alt="সিগনোরা শপ প্রিমিয়াম প্রসাধনী পণ্য"><div class="hero-card"><img src="{H('1620916566398-39f1143ab7be')}" alt="ভিটামিন সি সিরাম"><div><strong>ভিটামিন সি সিরাম</strong><br><span style="color:var(--maroon);font-weight:700">৳৮৯০</span> <del style="color:var(--muted)">৳১,১৫০</del></div><a class="btn btn-primary btn-sm ms-2" href="product.html?id=2">কিনুন</a></div></div>
 </div></div></section>
 
 
@@ -617,15 +1069,15 @@ index_body = f"""
 
 <section class="section pt-0"><div class="container"><p class="eyebrow">সেরা বিক্রিত</p><h2 class="section-title">সেরা বিক্রিত পণ্য</h2><div class="row g-4" id="bestGrid"></div><div class="text-center mt-4"><a class="btn btn-outline" href="shop.html?filter=best">সব সেরা বিক্রিত দেখুন</a></div></div></section>
 
-<section class="section pt-0"><div class="container"><div class="promo reveal"><div class="row align-items-center"><div class="col-lg-7"><p style="color:#F3D9A4;font-weight:700">সীমিত সময়ের অফার</p><h2>প্রথম অর্ডারে ১০% ছাড়!</h2><p>কুপন কোড <strong style="background:#fff;color:var(--maroon);padding:2px 10px;border-radius:8px">SIGNORA10</strong> ব্যবহার করুন। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</p><a class="btn mt-2" href="shop.html">অফারটি নিন</a></div><div class="col-lg-5 text-center"><img src="{H('1596462502278-27bfdc403348')}" class="rounded-4 mt-3 mt-lg-0" style="height:220px;width:100%;object-fit:cover" alt="বিশেষ ছাড়"></div></div></div></div></section>
+<section class="section pt-0"><div class="container"><div class="promo reveal"><div class="row align-items-center"><div class="col-lg-7"><p style="color:#F3D9A4;font-weight:700">সীমিত সময়ের অফার</p><h2>২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি!</h2><p>সারা দেশে ক্যাশ অন ডেলিভারি — পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।</p><a class="btn mt-2" href="shop.html">অফারটি নিন</a></div><div class="col-lg-5 text-center"><img src="{H('1596462502278-27bfdc403348')}" class="rounded-4 mt-3 mt-lg-0" style="height:220px;width:100%;object-fit:cover" alt="বিশেষ ছাড়"></div></div></div></div></section>
 
 <section class="section pt-0"><div class="container"><p class="eyebrow">ত্বকের সমস্যা অনুযায়ী</p><h2 class="section-title">ত্বকের যত্ন, সমস্যা অনুযায়ী</h2><div class="row g-4">
-<a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1556228720-195a672e8a03')}" alt="ব্রণের যত্ন"><span>ব্রণের যত্ন</span></a>
-<a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1556228720-195a672e8a03')}" alt="শুষ্ক ত্বক"><span>শুষ্ক ত্বক</span></a>
-<a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1571781926291-c477ebfd024b')}" alt="তৈলাক্ত ত্বক"><span>তৈলাক্ত ত্বক</span></a>
-<a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1586495777744-4413f21062fa')}" alt="ত্বকের উজ্জ্বলতা"><span>ত্বকের উজ্জ্বলতা</span></a>
-<a class="col-6 col-md-4 concern-card" href="shop.html" style="height:190px"><img src="{H('1608248543803-ba4f8c70ae0b')}" alt="ত্বকের আর্দ্রতা"><span>ত্বকের আর্দ্রতা</span></a>
-<a class="col-6 col-md-4 concern-card" href="shop.html?filter=new" style="height:190px"><img src="{H('1522335789203-aabd1fc54bc9')}" alt="নতুন পণ্য"><span>নতুন পণ্য দেখুন</span></a>
+<div class="col-6 col-md-4"><a class="concern-card" href="shop.html" style="height:190px"><img src="{H('1556228720-195a672e8a03')}" alt="ব্রণের যত্ন"><span>ব্রণের যত্ন</span></a></div>
+<div class="col-6 col-md-4"><a class="concern-card" href="shop.html" style="height:190px"><img src="{H('1556228720-195a672e8a03')}" alt="শুষ্ক ত্বক"><span>শুষ্ক ত্বক</span></a></div>
+<div class="col-6 col-md-4"><a class="concern-card" href="shop.html" style="height:190px"><img src="{H('1571781926291-c477ebfd024b')}" alt="তৈলাক্ত ত্বক"><span>তৈলাক্ত ত্বক</span></a></div>
+<div class="col-6 col-md-4"><a class="concern-card" href="shop.html" style="height:190px"><img src="{H('1586495777744-4413f21062fa')}" alt="ত্বকের উজ্জ্বলতা"><span>ত্বকের উজ্জ্বলতা</span></a></div>
+<div class="col-6 col-md-4"><a class="concern-card" href="shop.html" style="height:190px"><img src="{H('1608248543803-ba4f8c70ae0b')}" alt="ত্বকের আর্দ্রতা"><span>ত্বকের আর্দ্রতা</span></a></div>
+<div class="col-6 col-md-4"><a class="concern-card" href="shop.html?filter=new" style="height:190px"><img src="{H('1522335789203-aabd1fc54bc9')}" alt="নতুন পণ্য"><span>নতুন পণ্য দেখুন</span></a></div>
 </div></div></section>
 
 <section class="section pt-0"><div class="container"><p class="eyebrow">বিশেষ ছাড়</p><h2 class="section-title">বিশেষ ছাড়ের পণ্য</h2><div class="row g-4" id="saleGrid"></div></div></section>
@@ -641,16 +1093,17 @@ index_body = f"""
 <div class="col-md-4"><div class="testi reveal"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><p>“দাম অনুযায়ী মান ভালো। গ্রাহক সেবা থেকে দ্রুত উত্তর পেয়েছি।”</p><strong>— ফারহানা রহমান, সিলেট</strong></div></div>
 </div></div></section>
 
-<section class="section pt-0"><div class="container"><p class="eyebrow">বিউটি টিপস</p><h2 class="section-title">বিউটি টিপস ও ব্লগ</h2><div class="row g-4">
-{blog_card(1,'শীতকালে ত্বকের যত্নের সহজ রুটিন','৭ ডিসেম্বর, ২০২৬')}
-{blog_card(4,'ভিটামিন সি সিরাম ব্যবহারের সঠিক নিয়ম','৫ ডিসেম্বর, ২০২৬')}
-{blog_card(7,'প্রতিদিনের মেকআপে যে ভুলগুলো এড়াবেন','২ ডিসেম্বর, ২০২৬')}
+<section class="section pt-0"><div class="container"><p class="eyebrow">বিউটি টিপস</p><h2 class="section-title">বিউটি টিপস ও ব্লগ</h2><div class="row g-4" id="homeBlogGrid">
+{blog_card(1,'শীতকালে ত্বকের যত্নের সহজ রুটিন','৭ ডিসেম্বর, ২০২৬','shitkale-toker-jotno')}
+{blog_card(4,'ভিটামিন সি সিরাম ব্যবহারের সঠিক নিয়ম','৫ ডিসেম্বর, ২০২৬','vitamin-c-serum-niyom')}
+{blog_card(7,'প্রতিদিনের মেকআপে যে ভুলগুলো এড়াবেন','২ ডিসেম্বর, ২০২৬','makeup-bhul-eraben')}
 </div></div></section>
+<script>document.addEventListener('DOMContentLoaded',function(){{ if(!window.SG_API) return; SG_API.ready.then(function(ok){{ if(!ok) return null; return SG_API.getBlogPosts(); }}).then(function(res){{ if(!res||!res.data||!res.data.length) return; var g=document.getElementById('homeBlogGrid'); if(!g) return; g.innerHTML=res.data.slice(0,3).map(function(p){{ return SG_API.blogCardHTML(p); }}).join(''); }}).catch(function(){{}}); }});</script>
 
 
 <section class="section pt-0"><div class="container"><div class="newsletter reveal"><h2>নতুন অফার ও পণ্যের খবর পান</h2><form class="d-flex gap-2 justify-content-center flex-wrap" onsubmit="newsletterSubmit(event,this)"><input class="form-control" style="max-width:340px" type="email" required placeholder="আপনার ইমেইল ঠিকানা"><button class="btn btn-primary">সাবস্ক্রাইব করুন</button></form></div></div></section>
 """
-page('index.html','হোম — প্রিমিয়াম প্রসাধনী অনলাইন শপ','সিগনোরা — বাংলাদেশের প্রিমিয়াম প্রসাধনী অনলাইন শপ। ত্বকের যত্ন, মেকআপ, চুলের যত্ন ও পারফিউম।', index_body, '<script src="assets/js/app.js"></script>')
+page('index.html','হোম — প্রিমিয়াম প্রসাধনী অনলাইন শপ','সিগনোরা শপ — বাংলাদেশের প্রিমিয়াম প্রসাধনী অনলাইন শপ। ত্বকের যত্ন, মেকআপ, চুলের যত্ন ও পারফিউম।', index_body, '<script src="assets/js/app.js"></script>')
 
 # SHOP (shared layout used by shop/category/search)
 def shop_layout(title_id='shopTitle', show_search=False):
@@ -673,11 +1126,11 @@ def shop_layout(title_id='shopTitle', show_search=False):
 <div class="text-center mt-4"><button class="btn btn-primary" id="loadMore">আরও পণ্য দেখুন</button></div></div>
 </div></div></section>
 """
-page('shop.html','শপ — সকল পণ্য','সিগনোরার সব প্রসাধনী পণ্য — ফিল্টার, সাজানো ও ছাড়সহ।', shop_layout(), '<script src="assets/js/shop.js"></script>')
-page('category.html','ক্যাটাগরি','ক্যাটাগরি অনুযায়ী সিগনোরার পণ্য।', shop_layout(), '<script src="assets/js/shop.js"></script>')
-page('search.html','খুঁজুন','সিগনোরায় পণ্য খুঁজুন।', shop_layout(show_search=True), '<script src="assets/js/shop.js"></script>')
+page('shop.html','শপ — সকল পণ্য','সিগনোরা শপের সব প্রসাধনী পণ্য — ফিল্টার, সাজানো ও ছাড়সহ।', shop_layout(), '<script src="assets/js/shop.js"></script>')
+page('category.html','ক্যাটাগরি','ক্যাটাগরি অনুযায়ী সিগনোরা শপের পণ্য।', shop_layout(), '<script src="assets/js/shop.js"></script>')
+page('search.html','খুঁজুন','সিগনোরা শপে পণ্য খুঁজুন।', shop_layout(show_search=True), '<script src="assets/js/shop.js"></script>')
 for slug, bn in [('skincare','ত্বকের যত্ন'),('makeup','মেকআপ'),('haircare','চুলের যত্ন'),('bodycare','বডি কেয়ার'),('perfume','পারফিউম')]:
-    page(f'{slug}.html', f'{bn} — সিগনোরা', f'সিগনোরার {bn} পণ্য।', shop_layout(), f'<script>window.__PRESET_CAT="{slug}";</script><script src="assets/js/shop.js"></script>')
+    page(f'{slug}.html', f'{bn} — সিগনোরা শপ', f'সিগনোরা শপের {bn} পণ্য।', shop_layout(), f'<script>window.__PRESET_CAT="{slug}";</script><script src="assets/js/shop.js"></script>')
 
 # PRODUCT
 prod_body = """
@@ -686,17 +1139,17 @@ prod_body = """
 <div class="col-lg-6"><span id="pCat" style="color:var(--muted)"></span><h1 id="pName" class="mt-1"></h1><div id="pStars" class="stars"></div><small id="pSku" style="color:var(--muted)"></small><div id="pPrice" class="my-3"></div><p id="pShort"></p><div id="pStock" class="mb-3"></div>
 <div id="variantBox" class="mb-3"></div><p id="selVariant" style="color:var(--muted);font-size:.9rem"></p>
 <div class="d-flex gap-2 align-items-center flex-wrap mb-3"><span class="qty"><button onclick="chQty(-1)" aria-label="কমিয়ে দিন"><i class="fa-solid fa-minus"></i></button><span id="qtyVal" style="min-width:42px;text-align:center;font-weight:700">১</span><button onclick="chQty(1)" aria-label="বাড়িয়ে দিন"><i class="fa-solid fa-plus"></i></button></span><button id="addBtn" class="btn btn-primary flex-grow-1">কার্টে যোগ করুন</button><button id="buyBtn" class="btn btn-rose flex-grow-1">এখনই কিনুন</button><button id="wishBtn" class="wish-btn" style="position:static" aria-label="পছন্দের তালিকা"><i class="fa-regular fa-heart"></i></button></div>
-<div class="border rounded p-3" style="background:#fff"><strong>ডেলিভারি ও পেমেন্ট</strong><ul class="mb-0 mt-2" style="color:#5b4a45"><li>ঢাকার ভিতরে ডেলিভারি চার্জ ৳৬০, ঢাকার বাইরে ৳১২০। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</li><li>ক্যাশ অন ডেলিভারি, বিকাশ, নগদ ও রকেটে পেমেন্ট করা যায় (ডেমো)।</li><li>পণ্য সম্পর্কে তথ্য ডেমো ক্যাটালগের — আসল পণ্যের বিবরণ প্যাকেজিংয়ে দেখে নিন।</li></ul></div></div></div>
+<div class="border rounded p-3" style="background:#fff"><strong>ডেলিভারি ও পেমেন্ট</strong><ul class="mb-0 mt-2" style="color:#5b4a45"><li>ঢাকার ভিতরে ডেলিভারি চার্জ ৳৬০, ঢাকার বাইরে ৳১২০। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</li><li>পেমেন্ট শুধু ক্যাশ অন ডেলিভারি — পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।</li></ul></div></div></div>
 <div class="mt-5"><div class="border-bottom"><button class="tab-btn active" onclick="showTab(event,'tabDesc')">বিবরণ</button><button class="tab-btn" onclick="showTab(event,'tabIng')">উপাদান</button><button class="tab-btn" onclick="showTab(event,'tabHow')">ব্যবহারবিধি</button><button class="tab-btn" onclick="showTab(event,'tabRev')">মতামত</button></div>
 <div id="tabDesc" class="tab-pane py-3"><p id="pDesc"></p></div><div id="tabIng" class="tab-pane py-3" style="display:none"><p id="pIng"></p></div><div id="tabHow" class="tab-pane py-3" style="display:none"><p id="pHow"></p><p style="color:var(--muted)">কোনো চিকিৎসা দাবি করা হয় না; ত্বকে অস্বস্তি হলে ব্যবহার বন্ধ করুন।</p></div>
-<div id="tabRev" class="tab-pane py-3" style="display:none"><div id="reviewList"></div><form onsubmit="submitReview(event)" class="border rounded p-3 mt-3" style="background:#fff"><h3 style="font-size:1.1rem">আপনার মতামত লিখুন</h3><input id="rvName" class="form-control mb-2" placeholder="আপনার নাম"><textarea id="rvText" class="form-control mb-2" rows="3" placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন"></textarea><button class="btn btn-primary btn-sm">মতামত জমা দিন</button></form></div></div>
+<div id="tabRev" class="tab-pane py-3" style="display:none"><div id="reviewList"></div><form onsubmit="submitReview(event)" class="border rounded p-3 mt-3" style="background:#fff"><h3 style="font-size:1.1rem">আপনার মতামত লিখুন</h3><input id="rvName" class="form-control mb-2" placeholder="আপনার নাম"><input id="rvEmail" type="email" class="form-control mb-2" placeholder="ইমেইল (ঐচ্ছিক)"><select id="rvRating" class="form-select mb-2"><option value="5">৫ তারকা</option><option value="4">৪ তারকা</option><option value="3">৩ তারকা</option><option value="2">২ তারকা</option><option value="1">১ তারকা</option></select><textarea id="rvText" class="form-control mb-2" rows="3" placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন"></textarea><button class="btn btn-primary btn-sm">মতামত জমা দিন</button><small style="color:var(--muted)">মতামত যাচাইয়ের পর প্রকাশ করা হবে।</small></form></div></div>
 <h2 class="section-title mt-5">একসাথে কেনা হয়</h2><div class="row g-4" id="fbtGrid"></div>
 <h2 class="section-title mt-5">সম্পর্কিত পণ্য</h2><div class="row g-4" id="relGrid"></div>
 </div></section>
 <div class="sticky-mobile-cta"><button class="btn btn-outline" onclick="document.getElementById('addBtn').click()">কার্টে যোগ করুন</button><button class="btn btn-primary" onclick="document.getElementById('buyBtn').click()">এখনই কিনুন</button></div>
 <script>function showTab(e,id){document.querySelectorAll('.tab-pane').forEach(function(p){p.style.display='none';});document.getElementById(id).style.display='block';document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});e.target.classList.add('active');}</script>
 """
-page('product.html','পণ্যের বিস্তারিত','সিগনোরার পণ্যের বিস্তারিত বিবরণ, দাম ও মতামত।', prod_body, '<script src="assets/js/product.js"></script>')
+page('product.html','পণ্যের বিস্তারিত','সিগনোরা শপের পণ্যের বিস্তারিত বিবরণ, দাম ও মতামত।', prod_body, '<script src="assets/js/product.js"></script>')
 
 # CART
 cart_body = """
@@ -705,7 +1158,7 @@ cart_body = """
 <div class="mt-4"><h3 style="font-size:1.1rem">ডেলিভারি এলাকা</h3><label class="me-3"><input type="radio" name="shipArea" value="inside" checked> ঢাকার ভিতরে (৳৬০)</label><label><input type="radio" name="shipArea" value="outside"> ঢাকার বাইরে (৳১২০)</label></div>
 <div class="mt-3"><a class="btn btn-outline" href="shop.html"><i class="fa-solid fa-arrow-left"></i> কেনাকাটা চালিয়ে যান</a></div></div>
 <div class="col-lg-4"><div class="filter-box"><h3>অর্ডার সারাংশ</h3>
-<form onsubmit="applyCoupon(event)" class="d-flex gap-2 mb-2"><input id="couponInput" class="form-control" placeholder="কুপন কোড (যেমন: SIGNORA10)"><button class="btn btn-outline btn-sm">প্রয়োগ</button></form><small id="couponMsg" style="color:var(--muted)">ডেমো কুপন: SIGNORA10, WELCOME50</small>
+<form onsubmit="applyCoupon(event)" class="d-flex gap-2 mb-2"><input id="couponInput" class="form-control" placeholder="কুপন কোড লিখুন"><button class="btn btn-outline btn-sm">প্রয়োগ</button></form><small id="couponMsg" style="color:var(--muted)">কুপন কোড থাকলে লিখুন — সার্ভার থেকে যাচাই করা হবে।</small>
 <hr><div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span id="ctSub">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ছাড়</span><span id="ctDisc">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span id="ctShip">৳০</span></div><hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong id="ctTotal">৳০</strong></div>
 <a class="btn btn-primary w-100 mt-3" href="checkout.html">অর্ডার সম্পন্ন করুন</a></div></div></div>
 <h2 class="section-title mt-5">আপনার পছন্দ হতে পারে</h2><div class="row g-4" id="suggGrid"></div></div></section>
@@ -715,7 +1168,7 @@ page('cart.html','শপিং ব্যাগ','আপনার কার্ট
 
 # CHECKOUT
 chk_body = """
-<section class="page-hero"><div class="container"><h1>অর্ডার সম্পন্ন করুন</h1><p style="color:var(--muted)">তথ্য দিন — এটি একটি ডেমো চেকআউট, কোনো আসল পেমেন্ট নেওয়া হয় না।</p></div></section>
+<section class="page-hero"><div class="container"><h1>অর্ডার সম্পন্ন করুন</h1><p style="color:var(--muted)">তথ্য দিন — অর্ডারটি সরাসরি আমাদের সার্ভারে পাঠানো হবে। পেমেন্ট শুধু ক্যাশ অন ডেলিভারি।</p></div></section>
 <section class="section"><div class="container"><form onsubmit="submitOrder(event)" novalidate><div class="row g-4">
 <div class="col-lg-7"><div class="filter-box"><h3>গ্রাহকের তথ্য</h3>
 <div class="mb-3"><label class="form-label">পূর্ণ নাম *</label><input id="fName" class="form-control" placeholder="যেমন: আয়েশা সিদ্দিকা"><small class="invalid-feedback" id="eName"></small></div>
@@ -728,28 +1181,22 @@ chk_body = """
 <div class="filter-box"><h3>ডেলিভারি</h3><label class="d-block"><input type="radio" name="delivery" value="inside" checked> ঢাকার ভিতরে — ৳৬০</label><label class="d-block"><input type="radio" name="delivery" value="outside"> ঢাকার বাইরে — ৳১২০</label><small style="color:var(--muted)">২০০০ টাকার বেশি অর্ডারে ডেলিভারি ফ্রি।</small></div>
 <div class="filter-box"><h3>পেমেন্ট মাধ্যম</h3>
 <label class="d-block"><input type="radio" name="payment" value="cod" checked> ক্যাশ অন ডেলিভারি</label>
-<label class="d-block"><input type="radio" name="payment" value="bkash"> বিকাশ</label>
-<label class="d-block"><input type="radio" name="payment" value="nagad"> নগদ</label>
-<label class="d-block"><input type="radio" name="payment" value="rocket"> রকেট</label>
-<div class="pay-fields mt-3" id="pay-bkash" style="display:none"><label class="form-label">বিকাশ নম্বর (ডেমো)</label><input id="payNum" class="form-control" placeholder="০১XXXXXXXXX"></div>
-<div class="pay-fields mt-3" id="pay-nagad" style="display:none"><label class="form-label">নগদ নম্বর (ডেমো)</label><input class="form-control" placeholder="০১XXXXXXXXX"></div>
-<div class="pay-fields mt-3" id="pay-rocket" style="display:none"><label class="form-label">রকেট নম্বর (ডেমো)</label><input class="form-control" placeholder="০১XXXXXXXXX"></div>
-<p class="mt-2" style="color:var(--muted);font-size:.9rem">ডেমো চেকআউট — কোনো আসল পেমেন্ট গেটওয়ের সাথে সংযুক্ত নয়।</p></div></div>
+<div class="cod-note mt-3">পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।</div></div></div>
 <div class="col-lg-5"><div class="filter-box"><h3>অর্ডার সারাংশ</h3><div id="orderItems"></div><hr>
 <div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span id="coSub">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ছাড়</span><span id="coDisc">৳০</span></div><div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span id="coShip">৳০</span></div><hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong id="coTotal">৳০</strong></div>
-<button class="btn btn-primary w-100 mt-3" type="submit">অর্ডারটি সম্পন্ন করুন</button><a class="btn btn-outline w-100 mt-2" href="cart.html">কার্টে ফিরে যান</a></div></div>
+<div id="coError" class="alert alert-danger mt-3" style="display:none" role="alert"></div><button id="coSubmit" class="btn btn-primary w-100 mt-3" type="submit">অর্ডারটি সম্পন্ন করুন</button><a class="btn btn-outline w-100 mt-2" href="cart.html">কার্টে ফিরে যান</a></div></div>
 </div></form></div></section>
 """
-page('checkout.html','অর্ডার সম্পন্ন করুন','সিগনোরা চেকআউট — ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট।', chk_body, '<script src="assets/js/checkout.js"></script>')
+page('checkout.html','অর্ডার সম্পন্ন করুন','সিগনোরা শপ চেকআউট — ক্যাশ অন ডেলিভারি।', chk_body, '<script src="assets/js/checkout.js"></script>')
 
 # ORDER SUCCESS / WISHLIST / TRACK
 succ_body = """
-<section class="section"><div class="container text-center"><div style="font-size:64px;color:var(--green)"><i class="fa-regular fa-circle-check"></i></div><h1>অর্ডারটি সফল হয়েছে!</h1><p style="color:var(--muted)">ধন্যবাদ! আপনার ডেমো অর্ডারটি সংরক্ষিত হয়েছে। এটি কোনো আসল অর্ডার নয় — কোনো সার্ভারে পাঠানো হয়নি।</p>
+<section class="section"><div class="container text-center"><div style="font-size:64px;color:var(--green)"><i class="fa-regular fa-circle-check"></i></div><h1>অর্ডারটি সফল হয়েছে!</h1><p style="color:var(--muted)">ধন্যবাদ! আপনার অর্ডারটি গৃহীত হয়েছে। পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।</p>
 <div class="filter-box mx-auto text-start" style="max-width:560px"><h3>অর্ডারের বিবরণ</h3><p>অর্ডার নম্বর: <strong id="ordId">—</strong></p><div id="ordSummary"></div><p id="ordAddr" style="color:var(--muted)"></p></div>
 <div class="d-flex gap-2 justify-content-center flex-wrap mt-3"><a class="btn btn-primary" href="shop.html">কেনাকাটা চালিয়ে যান</a><a class="btn btn-outline" id="trackLink" href="track-order.html">অর্ডার ট্র্যাক করুন</a></div></div></section>
-<script>document.addEventListener('DOMContentLoaded',function(){var id=new URLSearchParams(location.search).get('id')||localStorage.getItem('sg_last_order');var o=(SG.orders||[]).find(function(x){return x.id===id;});if(!o){document.getElementById('ordId').textContent=id||'—';return;}document.getElementById('ordId').textContent=o.id;document.getElementById('ordSummary').innerHTML=o.items.map(function(c){var p=getProduct(c.id);return p?'<div class="d-flex justify-content-between py-1"><span>'+p.name+' × '+bn(c.qty)+'</span><span>'+fmt(p.price*c.qty)+'</span></div>':'';}).join('')+'<hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong>'+fmt(o.total)+'</strong></div>';document.getElementById('ordAddr').textContent='ডেলিভারি: '+o.address+' • পেমেন্ট: '+(o.payment==='cod'?'ক্যাশ অন ডেলিভারি':o.payment);document.getElementById('trackLink').href='track-order.html?id='+o.id;});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var id=new URLSearchParams(location.search).get('id')||localStorage.getItem('sg_last_order');var o=(SG.orders||[]).find(function(x){return x.id===id;});if(!o){document.getElementById('ordId').textContent=id||'—';return;}document.getElementById('ordId').textContent=o.id;document.getElementById('ordSummary').innerHTML=o.items.map(function(c){var p=getProduct(c.id);return p?'<div class="d-flex justify-content-between py-1"><span>'+p.name+' × '+bn(c.qty)+'</span><span>'+fmt(unitPrice(p,c)*c.qty)+'</span></div>':'';}).join('')+'<hr><div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong>'+fmt(o.total)+'</strong></div>';document.getElementById('ordAddr').textContent='ডেলিভারি: '+o.address+' • পেমেন্ট: ক্যাশ অন ডেলিভারি — পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।';document.getElementById('trackLink').href='track-order.html?id='+o.id;});</script>
 """
-page('order-success.html','অর্ডার সফল হয়েছে','আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে (ডেমো)।', succ_body)
+page('order-success.html','অর্ডার সফল হয়েছে','আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে।', succ_body)
 wish_body = """
 <section class="page-hero"><div class="container"><h1>পছন্দের তালিকা</h1></div></section>
 <section class="section"><div class="container"><div class="row g-4" id="wishGrid"></div></div></section>
@@ -757,71 +1204,193 @@ wish_body = """
 """
 page('wishlist.html','পছন্দের তালিকা','আপনার পছন্দের পণ্যের তালিকা।', wish_body)
 track_body = """
+
 <section class="page-hero"><div class="container"><h1>অর্ডার ট্র্যাক করুন</h1></div></section>
-<section class="section"><div class="container" style="max-width:640px"><form class="filter-box" onsubmit="trackSubmit(event)"><label class="form-label">অর্ডার নম্বর</label><input id="tId" class="form-control mb-3" placeholder="যেমন: SG-20261207-1234"><label class="form-label">মোবাইল নম্বর</label><input id="tMob" class="form-control mb-3" placeholder="০১XXXXXXXXX"><button class="btn btn-primary w-100">খুঁজুন</button></form>
+<section class="section"><div class="container" style="max-width:640px"><div id="myOrders" class="mb-4"></div><form class="filter-box" onsubmit="trackSubmit(event)"><label class="form-label">অর্ডার নম্বর</label><input id="tId" class="form-control mb-3" placeholder="যেমন: SG-20261207-1234"><label class="form-label">মোবাইল নম্বর</label><input id="tMob" class="form-control mb-3" placeholder="০১XXXXXXXXX"><button class="btn btn-primary w-100">খুঁজুন</button></form>
 <div id="trackResult" class="mt-4"></div></div></section>
-<script>function trackSubmit(e){e.preventDefault();var id=document.getElementById('tId').value.trim();var o=(SG.orders||[]).find(function(x){return x.id===id;});var box=document.getElementById('trackResult');var steps=['অর্ডার গৃহীত হয়েছে','প্রস্তুত করা হচ্ছে','পাঠানো হয়েছে','ডেলিভারি সম্পন্ন'];var idx=o?1:1;box.innerHTML='<div class="filter-box"><h3>'+(o?o.id:id||'ডেমো অর্ডার')+'</h3><ul class="timeline">'+steps.map(function(s,i){return '<li class="'+(i<=idx?'done':'')+'"><strong>'+s+'</strong><br><small style="color:var(--muted)">'+(i<=idx?'সম্পন্ন':'অপেক্ষমাণ')+'</small></li>';}).join('')+'</ul><p style="color:var(--muted)">'+(o?'এই অর্ডারটি আপনার ব্রাউজারে সংরক্ষিত ডেমো অর্ডার।':'ডেমো স্ট্যাটাস দেখানো হচ্ছে — এই নম্বরের কোনো সংরক্ষিত অর্ডার পাওয়া যায়নি।')+'</p></div>';}document.addEventListener('DOMContentLoaded',function(){var id=new URLSearchParams(location.search).get('id');if(id){document.getElementById('tId').value=id;trackSubmit(new Event('submit'));}});</script>
+<script>
+function renderTrack(d, mob){
+  var box=document.getElementById('trackResult');
+  var steps=['received','confirmed','processing','shipped','delivered'];
+  var hist=d.statusHistory||[];
+  var curIdx=steps.indexOf(d.status);
+  var tl='';
+  if(hist.length){
+    tl=hist.map(function(h){
+      return '<li class="done"><strong>'+orderStatusBn(h.status)+'</strong><br><small style="color:var(--muted)">'+(h.note||'')+' '+(h.changedAt?('— '+new Date(h.changedAt).toLocaleString('bn-BD',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})):'')+'</small></li>';
+    }).join('');
+  } else {
+    tl=steps.map(function(s,i){ return '<li class="'+(i<=curIdx?'done':'')+'"><strong>'+orderStatusBn(s)+'</strong><br><small style="color:var(--muted)">'+(i<=curIdx?'সম্পন্ন':'অপেক্ষমাণ')+'</small></li>'; }).join('');
+  }
+  var items=(d.items||[]).map(function(it){
+    return '<div class="d-flex justify-content-between py-1"><span>'+it.productName+' × '+bn(it.quantity)+'</span><span>'+fmt(it.lineTotal)+'</span></div>';
+  }).join('');
+  var canCancel=(d.status!=='cancelled' && d.status!=='delivered');
+  box.innerHTML='<div class="filter-box"><h3>'+d.orderNumber+'</h3><p>অবস্থা: <strong>'+orderStatusBn(d.status)+'</strong></p><ul class="timeline">'+tl+'</ul><hr>'+items
+    +'<div class="d-flex justify-content-between py-1"><span>সাবটোটাল</span><span>'+fmt(d.subtotal)+'</span></div>'
+    +'<div class="d-flex justify-content-between py-1"><span>ছাড়</span><span>− '+fmt(d.discount||0)+'</span></div>'
+    +'<div class="d-flex justify-content-between py-1"><span>ডেলিভারি</span><span>'+fmt(d.deliveryCharge||0)+'</span></div><hr>'
+    +'<div class="d-flex justify-content-between"><strong>সর্বমোট</strong><strong>'+fmt(d.total)+'</strong></div>'
+    +'<p class="cod-note mt-3">'+(d.paymentNote||SG_API.COD_NOTE)+'</p>'
+    +(canCancel?'<button class="btn btn-outline mt-2" onclick="cancelTrackedOrder(\''+d.orderNumber+'\',\''+mob+'\')">অর্ডার বাতিল করুন</button>':'')
+    +'</div>';
+}
+function trackSubmit(e){
+  e.preventDefault();
+  var id=document.getElementById('tId').value.trim();
+  var mob=document.getElementById('tMob').value.trim().replace(/[^0-9]/g,'');
+  var box=document.getElementById('trackResult');
+  if(!id||!mob){ box.innerHTML='<div class="alert alert-warning">অর্ডার নম্বর ও মোবাইল নম্বর দিন।</div>'; return; }
+  box.innerHTML='<p style="color:var(--muted)">খোঁজা হচ্ছে…</p>';
+  if(!window.SG_API){ box.innerHTML='<div class="alert alert-danger">সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — পরে আবার চেষ্টা করুন।</div>'; return; }
+  SG_API.ready.then(function(ok){
+    if(!ok){ box.innerHTML='<div class="alert alert-danger">সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — পরে আবার চেষ্টা করুন।</div>'; return null; }
+    return SG_API.trackOrder(id, mob);
+  }).then(function(res){
+    if(!res) return;
+    renderTrack(res.data, mob);
+  }).catch(function(){
+    box.innerHTML='<div class="alert alert-warning">অর্ডার পাওয়া যায়নি।</div>';
+  });
+}
+function cancelTrackedOrder(num, mob){
+  if(!confirm('অর্ডারটি বাতিল করতে চান?')) return;
+  SG_API.cancelOrder(num, mob).then(function(res){
+    toast('অর্ডারটি বাতিল করা হয়েছে');
+    renderTrack(res.data, mob);
+  }).catch(function(err){ toast(err && err.message ? err.message : 'বাতিল করা যায়নি — আবার চেষ্টা করুন।'); });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMyOrders) renderMyOrders();
+  var id=new URLSearchParams(location.search).get('id');
+  if(id){ document.getElementById('tId').value=id; }
+});
+</script>
+
+
 """
-page('track-order.html','অর্ডার ট্র্যাক করুন','আপনার অর্ডারের অবস্থা জানুন।', track_body)
+page('track-order.html','অর্ডার ট্র্যাক করুন','আপনার অর্ডারের অবস্থা জানুন।', track_body, '<script src="assets/js/account.js"></script>')
 
 # ACCOUNT pages
 login_body = """
-<section class="section"><div class="container" style="max-width:480px"><div class="filter-box"><h1 style="font-size:1.5rem">লগইন করুন</h1><p style="color:var(--muted)">ডেমো অ্যাকাউন্ট — কোনো আসল সার্ভারে লগইন হয় না।</p>
-<form onsubmit="demoLogin(event)"><label class="form-label">ইমেইল</label><input id="lEmail" type="email" class="form-control mb-3" placeholder="demo@signora.com.bd" value="demo@signora.com.bd"><label class="form-label">পাসওয়ার্ড</label><input id="lPass" type="password" class="form-control mb-3" value="demo1234"><button class="btn btn-primary w-100">লগইন করুন</button></form>
-<p class="mt-3">অ্যাকাউন্ট নেই? <a href="register.html" style="color:var(--maroon);font-weight:700">রেজিস্টার করুন</a></p><p style="color:var(--muted);font-size:.9rem">ডেমো তথ্য: demo@signora.com.bd / demo1234</p></div></div></section>
+
+<section class="section"><div class="container" style="max-width:480px"><div class="filter-box" id="loginFormBox"><h1 style="font-size:1.5rem">লগইন করুন</h1><p style="color:var(--muted)">আপনার অ্যাকাউন্টে লগইন করে আগের অর্ডারগুলো দেখুন।</p>
+<form onsubmit="realLogin(event)"><label class="form-label">ইমেইল</label><input id="lEmail" type="email" class="form-control mb-3" placeholder="you@example.com"><label class="form-label">পাসওয়ার্ড</label><input id="lPass" type="password" class="form-control mb-3" placeholder="কমপক্ষে ৬ অক্ষর"><button class="btn btn-primary w-100">লগইন করুন</button></form>
+<p class="mt-3">অ্যাকাউন্ট নেই? <a href="register.html" style="color:var(--maroon);font-weight:700">রেজিস্টার করুন</a></p></div>
+<div class="filter-box mt-3" id="loggedInBox" style="display:none"><h2 style="font-size:1.2rem">আপনি লগইন করেছেন</h2><p><span id="liEmail"></span></p><div class="d-flex gap-2"><a class="btn btn-primary btn-sm" href="track-order.html">আমার অর্ডার দেখুন</a><button class="btn btn-outline btn-sm" onclick="SG_logout()">লগআউট</button></div></div>
+<div id="myOrdersBox" class="mt-3" style="display:none"></div></div></section>
+
+
 """
-page('login.html','লগইন','সিগনোরায় লগইন করুন।', login_body, '<script src="assets/js/account.js"></script>')
+page('login.html','লগইন','সিগনোরা শপে লগইন করুন।', login_body, '<script src="assets/js/account.js"></script>')
 reg_body = """
-<section class="section"><div class="container" style="max-width:480px"><div class="filter-box"><h1 style="font-size:1.5rem">রেজিস্টার করুন</h1><p style="color:var(--muted)">ডেমো রেজিস্ট্রেশন — তথ্য শুধু আপনার ব্রাউজারে সংরক্ষিত হয়।</p>
-<form onsubmit="demoRegister(event)"><label class="form-label">পূর্ণ নাম</label><input id="rName" class="form-control mb-3" placeholder="আপনার নাম"><label class="form-label">ইমেইল</label><input id="rEmail" type="email" class="form-control mb-3" placeholder="you@example.com"><label class="form-label">পাসওয়ার্ড</label><input id="rPass" type="password" class="form-control mb-3" placeholder="কমপক্ষে ৪ অক্ষর"><button class="btn btn-primary w-100">অ্যাকাউন্ট তৈরি করুন</button></form>
+
+<section class="section"><div class="container" style="max-width:480px"><div class="filter-box"><h1 style="font-size:1.5rem">রেজিস্টার করুন</h1><p style="color:var(--muted)">নতুন অ্যাকাউন্ট খুলুন — আপনার অর্ডারের ইতিহাস সংরক্ষিত থাকবে।</p>
+<form onsubmit="realRegister(event)"><label class="form-label">পূর্ণ নাম</label><input id="rName" class="form-control mb-3" placeholder="আপনার নাম"><label class="form-label">ইমেইল</label><input id="rEmail" type="email" class="form-control mb-3" placeholder="you@example.com"><label class="form-label">পাসওয়ার্ড</label><input id="rPass" type="password" class="form-control mb-3" placeholder="কমপক্ষে ৬ অক্ষর"><button class="btn btn-primary w-100">অ্যাকাউন্ট তৈরি করুন</button></form>
 <p class="mt-3">ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="login.html" style="color:var(--maroon);font-weight:700">লগইন করুন</a></p></div></div></section>
+
+
 """
-page('register.html','রেজিস্টার','সিগনোরায় নতুন অ্যাকাউন্ট খুলুন।', reg_body, '<script src="assets/js/account.js"></script>')
+page('register.html','রেজিস্টার','সিগনোরা শপে নতুন অ্যাকাউন্ট খুলুন।', reg_body, '<script src="assets/js/account.js"></script>')
 
 # INFO pages
 def info_page(name,title,desc,body): page(name,title,desc,f'<section class="page-hero"><div class="container"><h1>{title}</h1></div></section><section class="section"><div class="container" style="max-width:820px"><div class="filter-box">{body}</div></div></section>')
-info_page('about.html','আমাদের সম্পর্কে','সিগনোরার গল্প ও মূল্যবোধ।','<img src="assets/images/logo-signora.jpg" class="img-fluid rounded-4 mb-3" style="max-width:420px;width:100%" alt="সিগনোরা — SIGNORA লোগো"><p>সিগনোরা একটি প্রিমিয়াম প্রসাধনী ব্র্যান্ড — আমাদের লক্ষ্য মানসম্মত পণ্য, স্বচ্ছ তথ্য এবং সহজ অনলাইন কেনাকাটা।</p><h3>আমাদের লক্ষ্য</h3><p>প্রতিটি গ্রাহকের দৈনন্দিন রূপচর্চা সহজ ও আনন্দময় করা।</p><h3>আমাদের মূল্যবোধ</h3><ul><li>মানসম্মত পণ্য বাছাই</li><li>গ্রাহককে প্রথমে রাখা</li><li>স্বচ্ছ দাম ও ডেলিভারি তথ্য</li><li>সহজ রিটার্ন প্রক্রিয়া</li></ul><p style="color:var(--muted)">এই পাতার তথ্য ডেমো কনটেন্ট — ব্র্যান্ডের আসল ইতিহাস, সনদ বা অর্জনের দাবি এখানে করা হয়নি।</p>')
-info_page('faq.html','সচরাচর জিজ্ঞাসা','অর্ডার, পেমেন্ট ও ডেলিভারি সম্পর্কে প্রশ্নোত্তর।',''.join([f'<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle(\'open\')">{q}<span><i class=\"fa-solid fa-plus\"></i></span></button><div class="faq-a">{a}</div></div>' for q,a in [('কীভাবে অর্ডার করবেন?','পণ্য বেছে কার্টে যোগ করুন, তারপর চেকআউটে নাম, মোবাইল ও ঠিকানা দিয়ে অর্ডার সম্পন্ন করুন।'),('কীভাবে পেমেন্ট করবেন?','ক্যাশ অন ডেলিভারি, বিকাশ, নগদ বা রকেট — চেকআউটে পছন্দমতো মাধ্যম বেছে নিন।'),('ডেলিভারি কত দিনে হবে?','ঢাকার ভিতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিন (ডেমো তথ্য)।'),('অর্ডার বাতিল করা যাবে কি?','পণ্য পাঠানোর আগে অর্ডার বাতিলের অনুরোধ করা যায় — যোগাযোগ পাতা থেকে জানান।'),('রিটার্ন পলিসি কী?','ভুল বা ক্ষতিগ্রস্ত পণ্য পেলে ডেলিভারির ৭ দিনের মধ্যে জানান (বিস্তারিত: ডেলিভারি ও রিটার্ন পাতা)।'),('পণ্য ব্যবহারের নিয়ম কী?','প্রতিটি পণ্যের পাতায় ব্যবহারবিধি দেওয়া আছে; প্যাকেজিংয়ের নির্দেশনা অনুসরণ করুন।')]]))
-info_page('shipping-return.html','ডেলিভারি ও রিটার্ন','ডেলিভারি চার্জ, সময় ও রিটার্ন নীতি।','<h3>ডেলিভারি চার্জ</h3><p>ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</p><h3>ডেলিভারির সময়</h3><p>ঢাকার ভিতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিন (ডেমো তথ্য)।</p><h3>রিটার্ন</h3><p>ভুল বা ক্ষতিগ্রস্ত পণ্য পেলে ৭ দিনের মধ্যে যোগাযোগ করুন। খোলা বা ব্যবহৃত পণ্য রিটার্ন নেওয়া হয় না (ডেমো নীতি)।</p>')
-info_page('privacy-policy.html','গোপনীয়তা নীতি','আপনার তথ্য কীভাবে ব্যবহৃত হয়।','<p>এই ডেমো সাইটে আপনার তথ্য (কার্ট, পছন্দের তালিকা, ডেমো অর্ডার) শুধু আপনার ব্রাউজারের localStorage-এ সংরক্ষিত হয় — কোনো সার্ভারে পাঠানো হয় না।</p><p>আসল সাইটে গোপনীয়তা নীতি এখানে পূর্ণাঙ্গভাবে লেখা হবে।</p>')
-info_page('terms-conditions.html','শর্তাবলি','সিগনোরা ব্যবহারের শর্তাবলি।','<p>এই সাইটটি একটি ফ্রন্টএন্ড ডেমো। এখানে দেখানো দাম, স্টক ও অফার ডেমো ডেটা।</p><p>অর্ডার, পেমেন্ট ও ডেলিভারি সংক্রান্ত চূড়ান্ত শর্ত আসল ব্যবসার নীতিমালা অনুযায়ী নির্ধারিত হবে।</p>')
+info_page('about.html','আমাদের সম্পর্কে','সিগনোরা শপের গল্প ও মূল্যবোধ।','<img src="assets/images/logo-signora.jpg" class="img-fluid rounded-4 mb-3" style="max-width:420px;width:100%" alt="সিগনোরা শপ — SIGNORA SHOP লোগো"><p>সিগনোরা শপ একটি প্রিমিয়াম প্রসাধনী ব্র্যান্ড — আমাদের লক্ষ্য মানসম্মত পণ্য, স্বচ্ছ তথ্য এবং সহজ অনলাইন কেনাকাটা।</p><h3>আমাদের লক্ষ্য</h3><p>প্রতিটি গ্রাহকের দৈনন্দিন রূপচর্চা সহজ ও আনন্দময় করা।</p><h3>আমাদের মূল্যবোধ</h3><ul><li>মানসম্মত পণ্য বাছাই</li><li>গ্রাহককে প্রথমে রাখা</li><li>স্বচ্ছ দাম ও ডেলিভারি তথ্য</li><li>সহজ রিটার্ন প্রক্রিয়া</li></ul>')
+info_page('faq.html','সচরাচর জিজ্ঞাসা','অর্ডার, পেমেন্ট ও ডেলিভারি সম্পর্কে প্রশ্নোত্তর।',''.join([f'<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle(\'open\')">{q}<span><i class=\"fa-solid fa-plus\"></i></span></button><div class="faq-a">{a}</div></div>' for q,a in [('কীভাবে অর্ডার করবেন?','পণ্য বেছে কার্টে যোগ করুন, তারপর চেকআউটে নাম, মোবাইল ও ঠিকানা দিয়ে অর্ডার সম্পন্ন করুন।'),('কীভাবে পেমেন্ট করবেন?','শুধু ক্যাশ অন ডেলিভারি — পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।'),('ডেলিভারি কত দিনে হবে?','ঢাকার ভিতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিন।'),('অর্ডার বাতিল করা যাবে কি?','পণ্য পাঠানোর আগে অর্ডার বাতিলের অনুরোধ করা যায় — যোগাযোগ পাতা থেকে জানান।'),('রিটার্ন পলিসি কী?','ভুল বা ক্ষতিগ্রস্ত পণ্য পেলে ডেলিভারির ৭ দিনের মধ্যে জানান (বিস্তারিত: ডেলিভারি ও রিটার্ন পাতা)।'),('পণ্য ব্যবহারের নিয়ম কী?','প্রতিটি পণ্যের পাতায় ব্যবহারবিধি দেওয়া আছে; প্যাকেজিংয়ের নির্দেশনা অনুসরণ করুন।')]]))
+info_page('shipping-return.html','ডেলিভারি ও রিটার্ন','ডেলিভারি চার্জ, সময় ও রিটার্ন নীতি।','<h3>ডেলিভারি চার্জ</h3><p>ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০। ২০০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি।</p><h3>ডেলিভারির সময়</h3><p>ঢাকার ভিতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিন।</p><h3>রিটার্ন</h3><p>ভুল বা ক্ষতিগ্রস্ত পণ্য পেলে ৭ দিনের মধ্যে যোগাযোগ করুন। খোলা বা ব্যবহৃত পণ্য রিটার্ন নেওয়া হয় না।</p>')
+info_page('privacy-policy.html','গোপনীয়তা নীতি','আপনার তথ্য কীভাবে ব্যবহৃত হয়।','<p>আপনার অর্ডারের তথ্য (নাম, মোবাইল, ঠিকানা) অর্ডার প্রক্রিয়াকরণের জন্য আমাদের সার্ভারে পাঠানো হয়। কার্ট ও পছন্দের তালিকা আপনার ব্রাউজারের localStorage-এ সংরক্ষিত হয়।</p><p>আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।</p>')
+info_page('terms-conditions.html','শর্তাবলি','সিগনোরা ব্যবহারের শর্তাবলি।','<p>এই সাইটে দেখানো দাম ও স্টক সার্ভার থেকে যাচাই করা হয়।</p><p>পেমেন্ট শুধু ক্যাশ অন ডেলিভারি — পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করুন। অর্ডার, পেমেন্ট ও ডেলিভারি সংক্রান্ত চূড়ান্ত শর্ত সিগনোরা শপের নীতিমালা অনুযায়ী নির্ধারিত হবে।</p>')
 info_page('404.html','পাতা পাওয়া যায়নি','দুঃখিত, পাতাটি পাওয়া যায়নি।','<div class="text-center"><h2 style="font-size:3rem">৪০৪</h2><p>দুঃখিত, আপনি যে পাতাটি খুঁজছেন তা পাওয়া যায়নি।</p><a class="btn btn-primary" href="index.html">হোমে ফিরে যান</a> <a class="btn btn-outline" href="shop.html">শপ দেখুন</a></div>')
 
 contact_body = """
 <section class="page-hero"><div class="container"><h1>যোগাযোগ করুন</h1><p style="color:var(--muted)">আমরা সাহায্য করতে প্রস্তুত — সকাল ৯টা থেকে রাত ৯টা।</p></div></section>
 <section class="section"><div class="container"><div class="row g-4"><div class="col-lg-5"><div class="filter-box"><h3>যোগাযোগের তথ্য</h3><p><i class="fa-solid fa-phone"></i> <span id="ctPhone">০১৭০০-০০০০০০</span><br><i class="fa-solid fa-envelope"></i> hello@signora.com.bd<br><i class="fa-solid fa-location-dot"></i> ঢাকা, বাংলাদেশ<br><i class="fa-regular fa-clock"></i> সকাল ৯টা — রাত ৯টা (প্রতিদিন)</p><p style="color:var(--muted)">ফেসবুক / ইনস্টাগ্রাম লিংক config.js-এ বদলানো যায়।</p></div></div>
 <div class="col-lg-7"><div class="filter-box"><h3>বার্তা পাঠান</h3><form onsubmit="contactSubmit(event)"><div class="row"><div class="col-md-6 mb-3"><label class="form-label">নাম *</label><input id="cName" class="form-control"></div><div class="col-md-6 mb-3"><label class="form-label">মোবাইল *</label><input id="cMob" class="form-control" placeholder="০১XXXXXXXXX"></div></div><div class="mb-3"><label class="form-label">ইমেইল</label><input id="cEmail" type="email" class="form-control"></div><div class="mb-3"><label class="form-label">বিষয়</label><input id="cSub" class="form-control" placeholder="যেমন: অর্ডার সম্পর্কে জানতে চাই"></div><div class="mb-3"><label class="form-label">বার্তা *</label><textarea id="cMsg" class="form-control" rows="4"></textarea></div><button class="btn btn-primary">বার্তা পাঠান</button><p id="cNote" class="mt-2" style="color:var(--muted)"></p></form></div></div></div></div></section>
-<script>function contactSubmit(e){e.preventDefault();var n=document.getElementById('cName').value.trim(),m=document.getElementById('cMob').value.trim(),t=document.getElementById('cMsg').value.trim();if(!n||!m||!t){toast('নাম, মোবাইল ও বার্তা লিখুন');return;}document.getElementById('cNote').textContent='ধন্যবাদ! আপনার বার্তাটি ডেমো হিসেবে সংরক্ষিত হয়েছে — আসলে কোথাও পাঠানো হয়নি।';toast('বার্তা সংরক্ষিত হয়েছে (ডেমো)');e.target.reset();}</script>
+<script>function contactSubmit(e){e.preventDefault();var f=e.target;var n=document.getElementById('cName').value.trim(),m=document.getElementById('cMob').value.trim(),em=document.getElementById('cEmail').value.trim(),s=document.getElementById('cSub').value.trim(),t=document.getElementById('cMsg').value.trim();if(!n||!m||!t){toast('নাম, মোবাইল ও বার্তা লিখুন');return;}var msg=(s?s+' — ':'')+t;if(!window.SG_API){document.getElementById('cNote').textContent='সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।';return;}var payload={name:n,mobile:m,message:msg};if(em)payload.email=em;SG_API.ready.then(function(ok){if(!ok){document.getElementById('cNote').textContent='সার্ভারের সাথে সংযোগ নেই — পরে আবার চেষ্টা করুন।';return null;}return SG_API.sendContact(payload);}).then(function(res){if(!res)return;document.getElementById('cNote').textContent='ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে — আমরা শীঘ্রই যোগাযোগ করব।';toast('বার্তা পাঠানো হয়েছে');f.reset();}).catch(function(err){document.getElementById('cNote').textContent=(err&&err.message)||'বার্তা পাঠানো যায়নি — আবার চেষ্টা করুন।';});}</script>
 """
-page('contact.html','যোগাযোগ','সিগনোরার সাথে যোগাযোগ করুন।', contact_body)
+page('contact.html','যোগাযোগ','সিগনোরা শপের সাথে যোগাযোগ করুন।', contact_body)
 
 blog_body = f"""
 <section class="page-hero"><div class="container"><h1>বিউটি ব্লগ</h1></div></section>
-<section class="section"><div class="container"><div class="row g-4">
-{blog_card(1,'শীতকালে ত্বকের যত্নের সহজ রুটিন','৭ ডিসেম্বর, ২০২৬')}
-{blog_card(4,'ভিটামিন সি সিরাম ব্যবহারের সঠিক নিয়ম','৫ ডিসেম্বর, ২০২৬')}
-{blog_card(7,'প্রতিদিনের মেকআপে যে ভুলগুলো এড়াবেন','২ ডিসেম্বর, ২০২৬')}
-{blog_card(10,'সানস্ক্রিন কেন প্রতিদিন দরকার?','২৮ নভেম্বর, ২০২৬')}
-{blog_card(13,'চুলের যত্নে হেয়ার অয়েলের ব্যবহার','২৫ নভেম্বর, ২০২৬')}
-{blog_card(16,'তৈলাক্ত ত্বকের জন্য সঠিক ময়েশ্চারাইজার','২০ নভেম্বর, ২০২৬')}
+<section class="section"><div class="container"><div class="row g-4" id="blogGrid">
+{blog_card(1,'শীতকালে ত্বকের যত্নের সহজ রুটিন','৭ ডিসেম্বর, ২০২৬','shitkale-toker-jotno')}
+{blog_card(4,'ভিটামিন সি সিরাম ব্যবহারের সঠিক নিয়ম','৫ ডিসেম্বর, ২০২৬','vitamin-c-serum-niyom')}
+{blog_card(7,'প্রতিদিনের মেকআপে যে ভুলগুলো এড়াবেন','২ ডিসেম্বর, ২০২৬','makeup-bhul-eraben')}
+{blog_card(10,'সানস্ক্রিন কেন প্রতিদিন দরকার?','২৮ নভেম্বর, ২০২৬','sunscreen-protidin')}
+{blog_card(13,'চুলের যত্নে হেয়ার অয়েলের ব্যবহার','২৫ নভেম্বর, ২০২৬','hair-oil-bebohar')}
+{blog_card(16,'তৈলাক্ত ত্বকের জন্য সঠিক ময়েশ্চারাইজার','২০ নভেম্বর, ২০২৬','toilakto-toker-moisturizer')}
 </div></div></section>
+<script>document.addEventListener('DOMContentLoaded',function(){{ if(!window.SG_API) return; SG_API.ready.then(function(ok){{ if(!ok) return null; return SG_API.getBlogPosts(); }}).then(function(res){{ if(!res||!res.data||!res.data.length) return; var g=document.getElementById('blogGrid'); if(!g) return; g.innerHTML=res.data.map(function(p){{ return SG_API.blogCardHTML(p); }}).join(''); }}).catch(function(){{}}); }});</script>
 """
 page('blog.html','বিউটি ব্লগ','ত্বকের যত্ন, মেকআপ ও বিউটি টিপস।', blog_body)
-info_page('blog-details.html','শীতকালে ত্বকের যত্নের সহজ রুটিন','শীতে ত্বক শুষ্ক হয়ে যায় — সহজ রুটিনে ত্বক রাখুন কোমল।','<p>শীতকালে বাতাস শুষ্ক থাকে, তাই ত্বক সহজে আর্দ্রতা হারায়। সকালে হালকা ফেসওয়াশ, তারপর টোনার ও ময়েশ্চারাইজার ব্যবহার করুন; বাইরে গেলে সানস্ক্রিন লাগান।</p><p>রাতে পরিষ্কার ত্বকে ময়েশ্চারাইজার লাগিয়ে ঘুমান। পর্যাপ্ত পানি পান করুন।</p><p style="color:var(--muted)">এটি ডেমো ব্লগ কনটেন্ট — কোনো চিকিৎসা পরামর্শ নয়।</p><a class="btn btn-outline" href="blog.html"><i class="fa-solid fa-arrow-left"></i> সব ব্লগ দেখুন</a>')
+blog_details_body = """
+<section class="page-hero"><div class="container"><h1 id="bdTitle">শীতকালে ত্বকের যত্নের সহজ রুটিন</h1><p id="bdMeta" style="color:var(--muted)">৭ ডিসেম্বর, ২০২৬</p></div></section>
+<section class="section"><div class="container" style="max-width:820px"><div class="filter-box" id="bdBody">
+<p>শীতকালে বাতাস শুষ্ক থাকে, তাই ত্বক সহজে আর্দ্রতা হারায়। সকালে হালকা ফেসওয়াশ, তারপর টোনার ও ময়েশ্চারাইজার ব্যবহার করুন; বাইরে গেলে সানস্ক্রিন লাগান।</p><p>রাতে পরিষ্কার ত্বকে ময়েশ্চারাইজার লাগিয়ে ঘুমান। পর্যাপ্ত পানি পান করুন।</p><p style="color:var(--muted)">এটি সাধারণ যত্নের পরামর্শ, চিকিৎসা পরামর্শ নয়।</p><a class="btn btn-outline" href="blog.html"><i class="fa-solid fa-arrow-left"></i> সব ব্লগ দেখুন</a>
+</div></div></section>
+<script>document.addEventListener('DOMContentLoaded',function(){
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var m = location.search.match(/[?&]slug=([^&]+)/);
+  if(!m || !window.SG_API) return;
+  var slug = decodeURIComponent(m[1]);
+  SG_API.ready.then(function(ok){
+    if(!ok) return null;
+    return SG_API.getBlogPostBySlug(slug);
+  }).then(function(res){
+    if(!res || !res.data || !res.data.length) return;
+    var p = res.data[0];
+    var t = document.getElementById('bdTitle'); if(t && p.title) t.textContent = p.title;
+    var meta = document.getElementById('bdMeta');
+    if(meta) meta.textContent = SG_API.blogDate(p) + (p.author ? ' • ' + p.author : '') + (p.category ? ' • ' + p.category : '');
+    var body = document.getElementById('bdBody'); if(!body) return;
+    var html = '';
+    if(p.featuredImage) html += '<p><img src="' + esc(SG_API.blogImg(p)) + '" alt="' + esc(p.title || '') + '" class="img-fluid rounded-4 mb-3"></p>';
+    if(p.summary) html += '<p class="lead">' + esc(p.summary) + '</p>';
+    html += SG_API.richtextToHTML(p.content);
+    html += '<p style="color:var(--muted)">এটি সাধারণ যত্নের পরামর্শ, চিকিৎসা পরামর্শ নয়।</p>';
+    html += '<a class="btn btn-outline" href="blog.html"><i class="fa-solid fa-arrow-left"></i> সব ব্লগ দেখুন</a>';
+    body.innerHTML = html;
+    document.title = (p.seoTitle || p.title || 'ব্লগ') + ' | সিগনোরা শপ — SIGNORA SHOP';
+  }).catch(function(){});
+});</script>
+"""
+page('blog-details.html','ব্লগ | সিগনোরা শপ — SIGNORA SHOP','সিগনোরা শপ বিউটি ব্লগ — ত্বকের যত্ন, মেকআপ ও বিউটি টিপস।', blog_details_body)
 
 # README
-README = """# সিগনোরা (SIGNORA) — প্রিমিয়াম প্রসাধনী ই-কমার্স (ফ্রন্টএন্ড ডেমো)
+README = """# সিগনোরা শপ (SIGNORA SHOP) — প্রিমিয়াম প্রসাধনী ই-কমার্স (ফ্রন্টএন্ড + লোকাল Strapi ব্যাকএন্ড)
 
-বাংলাদেশ-ভিত্তিক প্রিমিয়াম প্রসাধনী অনলাইন শপের সম্পূর্ণ স্ট্যাটিক ফ্রন্টএন্ড।
-সব কাস্টমার-মুখী লেখা বাংলায়। কোনো ব্যাকএন্ড / ডেটাবেস / পেমেন্ট গেটওয়ে নেই।
+বাংলাদেশ-ভিত্তিক প্রিমিয়াম প্রসাধনী অনলাইন শপ। সব কাস্টমার-মুখী লেখা বাংলায়।
+ফ্রন্টএন্ড স্ট্যাটিক (HTML/CSS/JS/jQuery); অর্ডার, পণ্য, কুপন, রিভিউ, নিউজলেটার,
+যোগাযোগ ও অ্যাকাউন্ট চলে লোকাল Strapi 5 ব্যাকএন্ডে (~/workspace/signora-backend/)।
 
-## চালানো
+## চালানো (দুটো সার্ভারই লাগবে)
 ```bash
+# ১) ব্যাকএন্ড — Strapi, http://127.0.0.1:1337 (আগে থেকে চলছে; থামাবেন না)
+# ২) ফ্রন্টএন্ড — এই ফোল্ডার থেকে, পোর্ট 8000-ই ব্যবহার করুন (CORS শুধু 8000-কে অনুমতি দেয়)
 cd signora-shop
 python3 -m http.server 8000
-# তারপর ব্রাউজারে: http://localhost:8000/
+# তারপর ব্রাউজারে: http://127.0.0.1:8000/
 ```
-`file://` দিয়েও বেশিরভাগ পাতা খোলে (হেডার/ফুটার common.js দিয়ে DOM-এ বসানো হয়, fetch ব্যবহার করা হয় না)।
+`file://` দিয়ে খুললে API কাজ করবে না (CORS) — তখন শুধু ডেমো ডেটায় ব্রাউজ করা যাবে।
+
+## কীভাবে কাজ করে
+- `assets/js/api.js` — Strapi API ক্লায়েন্ট (base http://127.0.0.1:1337/api, ৮ সেকেন্ড টাইমআউট)।
+  পাতা লোডে পণ্য (৩৬), ক্যাটাগরি (১১) ও সাইট সেটিং (ডেলিভারি চার্জ, অ্যানাউন্সমেন্ট)
+  API থেকে এনে `window.SG_PRODUCTS` / `window.SG_CATEGORIES` / `SIGNORA_CONFIG`-এ বসায়।
+  পণ্যের ছবি Strapi আপলোড (`/uploads/...`) থেকে আসে, না থাকলে Unsplash ফলব্যাক।
+- সার্ভার না পেলে: উপরে লাল ব্যানার দেখায় ("সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না — দাম ও স্টক
+  যাচাই করা হয়নি"), লোকাল `products.js` ডেটায় শুধু ব্রাউজ করা যায়, চেকআউট বন্ধ থাকে।
+- দাম/স্টক/ছাড়/মোট — সব হিসাব সার্ভারের; ব্রাউজার থেকে আসা হিসাবে অর্ডার হয় না।
+- পেমেন্ট শুধু ক্যাশ অন ডেলিভারি (COD)। অর্ডার সফল হলে দেখায়: "পণ্য হাতে পাওয়ার পর
+  ডেলিভারি কর্মীকে টাকা পরিশোধ করুন।"
+- কুপন সার্ভার থেকে যাচাই করা হয় (`POST /api/coupons/validate`); SIGNORA10/WELCOME50/RUPMAYA20
+  ব্যাকএন্ডে INACTIVE, তাই যাচাইয়ে বাতিল হয়।
+- অর্ডার `POST /api/orders` (idempotency key সহ — একই চেকআউট দুবার পাঠালে একই অর্ডার ফেরত আসে)।
+  ট্র্যাকিং `GET /api/orders/track` (অর্ডার নম্বর + মোবাইল), বাতিল `POST /api/orders/:n/cancel`।
+- রিভিউ `POST /api/reviews` — মডারেশন-পরবর্তী (অনুমোদিত মতামতই দেখায়)।
+- লগইন/রেজিস্টার আসল Strapi auth (`/api/auth/local`); JWT `sg_token`-এ থাকে; "আমার অর্ডার"
+  `GET /api/orders/mine` থেকে আসে। ডেমো লগইন (demo@signora.com.bd/demo1234) আর কাজ করে না।
+- ব্লগ: হোম ও ব্লগ পাতা Strapi-র `GET /api/blog-posts` থেকে পোস্ট দেখায়; API খালি/বন্ধ থাকলে হার্ডকোড করা কার্ডগুলো ফলব্যাক হিসেবে থাকে। ব্লগ-বিস্তারিত পাতা `?slug=` দিয়ে Strapi থেকে পোস্ট পড়ে।
 
 ## পাতা (২৬টি)
 index, shop, category (?cat=), skincare, makeup, haircare, bodycare, perfume,
@@ -829,42 +1398,48 @@ product (?id=), cart, checkout, order-success, wishlist, search (?q=),
 login, register, track-order, about, contact, faq,
 shipping-return, privacy-policy, terms-conditions, blog, blog-details, 404
 
-## যা কাজ করে (ফ্রন্টএন্ড)
+## যা কাজ করে
 - কার্ট যোগ/মুছুন/পরিমাণ বদল, মিনি-কার্ট ড্রয়ার, localStorage-এ সংরক্ষণ
 - পছন্দের তালিকা (localStorage), কুইক ভিউ মোডাল, প্রোডাক্ট গ্যালারি + লাইটবক্স
-- ভ্যারিয়েন্ট (শেড/সাইজ) নির্বাচন, সার্চ + অটোকমপ্লিট, ফিল্টার (ক্যাটাগরি/ব্র্যান্ড/ত্বকের ধরন/সমস্যা/দাম/রেটিং/স্টক/ছাড়), সাজানো, Load More
-- কুপন, ডেলিভারি হিসাব (ঢাকা ৳৬০ / বাইরে ৳১২০ / ৳২০০০+ ফ্রি), চেকআউট ভ্যালিডেশন (বাংলাদেশি মোবাইল 01XXXXXXXXX)
-- ডেমো অর্ডার তৈরি (SG-YYYYMMDD-XXXX), অর্ডার সাকসেস, অর্ডার ইতিহাস, ট্র্যাকিং (ডেমো টাইমলাইন)
-- ডেমো লগইন/রেজিস্টার (লগইনের পর হোমে ফেরত), সম্প্রতি দেখা পণ্য, মতামত জমা (লোকাল), FAQ অ্যাকর্ডিয়ন, নিউজলেটার, টোস্ট, ব্যাক-টু-টপ, মোবাইল ড্রয়ার, মেগা মেনু
+- ভ্যারিয়েন্ট (শেড/সাইজ) নির্বাচন — ভ্যারিয়েন্টের দাম/স্টক সার্ভারের; স্টক শেষ হলে যোগ করা যায় না
+- সার্চ + অটোকমপ্লিট, ফিল্টার (ক্যাটাগরি/ব্র্যান্ড/ত্বকের ধরন/সমস্যা/দাম/রেটিং/স্টক/ছাড়), সাজানো, Load More
+- কুপন (সার্ভার-যাচাই), ডেলিভারি হিসাব (ঢাকা ৳৬০ / বাইরে ৳১২০ / ৳২০০০+ ফ্রি), চেকআউট ভ্যালিডেশন
+- আসল অর্ডার তৈরি (SG-YYYYMMDD-XXXX), অর্ডার সাকসেস, ট্র্যাকিং (আসল স্ট্যাটাস + ইতিহাস), অর্ডার বাতিল
+- আসল লগইন/রেজিস্টার, আমার অর্ডার, সম্প্রতি দেখা পণ্য, মতামত জমা (মডারেশন-পরবর্তী),
+  FAQ অ্যাকর্ডিয়ন, নিউজলেটার, টোস্ট, ব্যাক-টু-টপ, মোবাইল ড্রয়ার, মেগা মেনু
 - লোগো: আসল সিগনোরা লোগো (assets/images/logo-signora.jpg — ফুটার/অ্যাবাউট, logo-header.jpg — হেডার); আইকন সব Font Awesome 6; শিরোনামে Noto Serif Bengali, বডিতে Hind Siliguri
 
-## ডেমো কুপন
-- `SIGNORA10` — ১০% ছাড়
-- `WELCOME50` — ৫০ টাকা ছাড়
-- `RUPMAYA20` — ২০% ছাড়
-
-## ডেমো লগইন
-- ইমেইল: `demo@signora.com.bd` / পাসওয়ার্ড: `demo1234` (যেকোনো বৈধ ইমেইল + ৪+ অক্ষরের পাসওয়ার্ডও চলবে — ডেমো)
-
 ## ব্র্যান্ড / দাম / যোগাযোগ বদলাতে
-- `assets/js/config.js` — ব্র্যান্ড নাম (সিগনোরা/SIGNORA), রঙ, ডেলিভারি চার্জ, ফ্রি-ডেলিভারি সীমা, কুপন, ফোন/ইমেইল/ঠিকানা, অ্যানাউন্সমেন্ট। রূপমায়া করতে এখানেই নাম বদলান।
-- `assets/js/products.js` — ৩৬টি পণ্য: নাম, দাম, পুরনো দাম, ছবি, রেটিং, স্টক, ভ্যারিয়েন্ট, বিবরণ।
-- ছবি: Unsplash CDN লিংক; কোনো ছবি না খুললে স্বয়ংক্রিয় ফলব্যাক ছবি দেখায়।
+- সার্ভার চালু থাকলে দাম/স্টক/ডেলিভারি চার্জ Strapi অ্যাডমিন থেকে বদলান — ফ্রন্টএন্ড নিজে থেকে তুলে নেবে।
+- `assets/js/config.js` — ব্র্যান্ড নাম, রঙ, যোগাযোগ (ফলব্যাক মান); `assets/js/products.js` — ৩৬টি পণ্যের
+  লোকাল ফলব্যাক ডেটা (সার্ভার ডাউন থাকলে শুধু ব্রাউজের জন্য)।
+- ছবি: Strapi আপলোড + Unsplash CDN ফলব্যাক; কোনো ছবি না খুললে স্বয়ংক্রিয় ফলব্যাক ছবি দেখায়।
 
 ## সীমাবদ্ধতা (জেনে রাখুন)
-- ফ্রন্টএন্ড-মাত্র: অর্ডার/পেমেন্ট/অ্যাকাউন্ট সব localStorage ডেমো — কোনো আসল অর্ডার বা টাকা লেনদেন হয় না।
-- ছবি Unsplash CDN থেকে আসে — অফলাইনে ছবি দেখাবে না (ফলব্যাকও CDN-নির্ভর)।
-- রিভিউ/অর্ডার শুধু এই ব্রাউজারেই থাকে।
+- লোকাল-মাত্র: ব্যাকএন্ড 127.0.0.1:1337-এ চলে; এই ফ্রন্টএন্ড কোথাও ডেপ্লয় করা হয়নি।
+- পেমেন্ট শুধু COD — বিকাশ/নগদ/রকেট/কার্ড নেই।
+- রেটিং: ব্যাকএন্ডে রেটিং null — পণ্যের কার্ডে "মতামত নেই" দেখায়; অনুমোদিত রিভিউ থাকলে তবেই মতামত দেখায়।
+- ব্লগ পোস্ট Strapi-তে থাকে — নতুন পোস্ট অ্যাডমিন প্যানেল থেকে যোগ করুন (বা `scripts/seed-blog.js` দিয়ে শুরুর ৬টি পোস্ট বসান)।
+- সিড ডেটার অসঙ্গতি (ব্যাকএন্ডের দিকে): p11 (ওয়াটারপ্রুফ আইলাইনার) ও p33 (ময়েশ্চারাইজার — জেল)-এর
+  পণ্য-স্টক 0 কিন্তু ভ্যারিয়েন্ট-স্টক ৫০; অর্ডার এন্ডপয়েন্ট ভ্যারিয়েন্ট থাকলে শুধু ভ্যারিয়েন্ট-স্টকই
+  যাচাই করে। ফ্রন্টএন্ড পণ্য-স্টক 0 হলে "স্টক শেষ" দেখায় (আগের ক্যাটালগের মতো)।
 
-## পরীক্ষার ফলাফল (২০২৬-১২-০৭)
-- সব JS ফাইল `node --check` পাস (৯টি ফাইল)।
-- লোকাল সার্ভারে ১৫টি মূল পাতা HTTP 200।
-- সব অভ্যন্তরীণ .html লিংক যাচাই — ভাঙা লিংক নেই; কোনো পাতায় ডুপ্লিকেট id নেই; lorem ipsum নেই; কাস্টমার-মুখী ইংরেজি লেখা নেই (SIGNORA ওয়ার্ডমার্ক ও কুপন কোড ছাড়া)।
-- পণ্য ডেটা: ৩৬টি পণ্য, ১১ ক্যাটাগরি, দাম/ছবি/স্টক যাচাই পাস; Unsplash-এর ২৬টি distinct ছবি সব HTTP 200 (প্রতিটি পণ্যে ২টি ছবি, পুল থেকে চক্রাকারে)।
-- লাইভ-ব্রাউজার ক্লিক-থ্রু (২০২৬-১২-০৭ ২৩:৩১–২৩:৩৩): শপ ফিল্টার/সর্ট, ভ্যারিয়েন্ট, কার্ট, উইশলিস্ট, কুপন SIGNORA10, চেকআউট COD, ডেমো অর্ডার SG-20261207-8054 (মোট ৳৯৯৬), ট্র্যাকিং — সব পাস। ~৩৯০px মোবাইল ভিউপোর্ট যাচাই হয়নি — আসল ফোনে দেখে নিতে হবে।
-- v2 (২০২৬-১২-০৭): Font Awesome আইকন, আসল লোগো, সেরিফ টাইপোগ্রাফি, বেনিফিট/গ্যালারি/সেকশন-সাবটাইটেল সরানো, ভার্টিকাল কার্ড অ্যাকশন, শপে উপরে দামের ফিল্টার, কুইক ভিউয়ে পরিমাণ স্টেপার, account.html সরানো।
-- v3 (২০২৬-১২-০৮): মোবাইলে ভাসমান রাউন্ডেড বটম ন্যাভিগেশন (হোম/শপ/খুঁজুন/পছন্দ/ব্যাগ, লাইভ ব্যাজ), সেকশন স্পেসিং বাড়ানো (৮৪px ডেস্কটপ / ৫৬px ট্যাবলেট / ৫২px মোবাইল, গ্রিড গ্যাপ g-4), কার্ড অ্যাকশন বোতাম এক লাইনে কমপ্যাক্ট (nowrap, ছোট ফন্ট/প্যাডিং), নিউজলেটার সাবটাইটেল ও হিরো alt ঠিক করা।
-- ছবি নীতি: সাইটে কোনো নারীর ছবি/মডেল/মুখ নেই — সব ছবি পণ্য-মাত্র (প্যাকেজিং, ফ্ল্যাট-লে, বোতল/জার)। ২০২৬-১২-০৭-এ ২৬টি ছবি চোখে দেখে যাচাই করে নারী/হাত/মুখ আছে এমন ৭টি সরানো হয়েছে।
+## পরীক্ষার ফলাফল (২০২৬-১২-০৮, jsdom-এ আসল ফ্রন্টএন্ড JS চালিয়ে + curl)
+- সব JS ফাইল `node --check` পাস (১০টি ফাইল)।
+- লোকাল সার্ভারে (8000) মূল পাতাগুলো HTTP 200; কোনো পাতায় বিকাশ/নগদ/রকেট/ডেমো-অর্ডার কোড নেই।
+- API লোড: ৩৬ পণ্য, ১১ ক্যাটাগরি, ডেলিভারি ৬০/১২০/২০০০ (সাইট সেটিং থেকে); ছবি Strapi `/uploads/` থেকে।
+- আসল অর্ডার (ফ্রন্টএন্ডের `submitOrder` দিয়ে): SG-20261207-0012 — ভিটামিন সি সিরাম (সাইজ: ৫০ মি.লি.) ৳৮৯০
+  + ম্যাট লিপস্টিক (শেড: ন্যাচারাল) ৳৫২০ = সাবটোটাল ৳১,৪১০ + ডেলিভারি ৳৬০ = মোট ৳১,৪৭০, COD।
+  p2 ভ্যারিয়েন্ট স্টক ৫০ → ৪৯; বাতিলের পর আবার ৫০। ভুল মোবাইলে ট্র্যাক → 404 "অর্ডার পাওয়া যায়নি।"
+- কুপন SIGNORA10 যাচাইয়ে বাতিল ("কুপনটি বন্ধ আছে।")। নিউজলেটার সাবস্ক্রাইব, যোগাযোগ বার্তা (201),
+  রিভিউ জমা (isApproved:false — অনুমোদিত তালিকায় দেখায় না) — সব API দিয়ে যাচাই।
+- রেজিস্টার/লগইন (frontend-test-20261208@example.com) ও `/api/orders/mine` (০টি) যাচাই; ভুল পাসওয়ার্ডে 400।
+- অফলাইন মোড (ব্যাকএন্ডের পোর্ট বদলে পরীক্ষা): লাল ব্যানার দেখায়, ফলব্যাক ৩৬ পণ্যে ব্রাউজ চলে,
+  চেকআউট বোতাম নিষ্ক্রিয় + "সার্ভারের সাথে সংযোগ পাওয়া যাচ্ছে না" বার্তা — ডেমো অর্ডার তৈরি হয় না।
+- পণ্য পাতা: নাম/দাম/ছাড়, "মতামত নেই", ভ্যারিয়েন্ট নির্বাচনে দাম/স্টক আপডেট; p11/p33 "স্টক শেষ"।
+  শপ: ৩৬টি পণ্য; হোম: সেরা বিক্রিত ৮, ক্যাটাগরি ১১, ছাড় ৮।
+- লাইভ-ব্রাউজার ক্লিক-থ্রু হয়নি (এই এজেন্টের ব্রাউজার নেই) — হেমালের ব্রাউজারে যাচাই বাকি:
+  আসল চেকআউট → অর্ডার → ট্র্যাকিং, মোবাইল ৩৯০px ভিউ, বটম ন্যাভিগেশন।
 
 ## ডিজাইন রেফারেন্স
 Unimart Cosmetics Beauty Three ডেমোর ভিজ্যুয়াল হায়ারার্কি (মেগা মেনু, প্রোডাক্ট কার্ড, গ্যালারি, কার্ট/চেকআউট) থেকে অনুপ্রাণিত; কোড ও অ্যাসেট সম্পূর্ণ মৌলিক।
